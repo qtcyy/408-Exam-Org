@@ -1,0 +1,27 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\title{考研 408 真题复盘}
+\author{}
+\date{}
+
+% 用法：\begin{review}{题号}{科目}{考点} ... \end{review}
+\newenvironment{review}[3]{%
+  \subsection{第 #1 题：#3}%
+  \noindent\textbf{所属科目}\quad #2\par
+}{}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+% 将 pages/template.tex 复制为 pages/YYYY.tex，填写对应年份。
+% 在此按年份添加 \input{pages/YYYY}。
+\input{pages/2020}
+
+\end{document}
