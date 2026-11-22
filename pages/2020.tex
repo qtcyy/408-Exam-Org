@@ -113,3 +113,39 @@
   因此硬件响应优先级仍为 \(X>Y\)，处理优先级却是 \(Y>X\)，所以 D 正确。
 
 \end{review}
+
+\begin{review}{22}{计算机组成原理}{DMA 传送方式（重点复习）}
+
+  \paragraph{题目}
+  若设备采用周期挪用 DMA 方式进行输入和输出，每次 DMA 传送的数据块大小为 512 字节，相应的 I/O 接口中有一个 32 位数据缓冲寄存器。对于数据输入过程，下列叙述中错误的是（\quad）。
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{\Alph{enumi}.}
+    \item 每准备好 32 位数据，DMA 控制器就发出一次总线请求。
+    \item 相对于 CPU，DMA 控制器的总线使用权的优先级更高。
+    \item 在整个数据块的传送过程中，CPU 不可以访问主存储器。
+    \item 数据块传送结束时，会产生“DMA 传送结束”中断请求。
+  \end{enumerate}
+
+  \paragraph{周期挪用的操作过程}
+  \begin{enumerate}
+    \item 外设把数据送入 I/O 接口的缓冲寄存器。等待数据准备好期间，CPU 可以访问主存。
+    \item 准备好 32 位（4 字节）后，DMA 控制器申请总线。若 CPU 和 DMA 同时申请，DMA 优先获得总线。
+    \item DMA 把这 4 字节写入主存，随即释放总线，CPU 可以在两次 DMA 占用之间访问主存。
+    \item 上述传送重复 \(512 \div 4 = 128\) 次。整个数据块传完后，DMA 控制器发出一次传送结束中断请求。
+  \end{enumerate}
+
+  \paragraph{答案与易错点}
+  选 \textbf{C}。CPU 只在 DMA 占用总线期间暂时不能访问主存，两次传送之间仍可访问。
+  本题的 128 次总线请求用于取得总线使用权，1 次传送结束中断请求用于通知 CPU 整块已传完，因此 A、D 均正确。
+
+  \paragraph{重点复习：三种 DMA 传送方式}
+  \begin{description}
+    \item[停止 CPU 访问主存] DMA 取得总线后占用到整块传完，期间 CPU 无法访问主存。
+    \item[周期挪用] DMA 有数据要传时临时申请总线，占用一个或若干主存周期，传完本次数据随即归还。CPU 可在空隙访问主存。
+    \item[DMA 与 CPU 交替访问主存] 预先划分固定时隙，CPU 和 DMA 在各自的时隙访问主存。例如，可把一个较长的 CPU 周期分成两个主存访问时隙，一个给 CPU，一个给 DMA，无须为每次访问临时仲裁。
+  \end{description}
+
+  \paragraph{复盘}
+  这次遗忘的是三种方式如何分配主存访问时间。复习时先问“CPU 何时可以访问主存”，再判断属于整块传完后、两次挪用之间，还是固定时隙。
+
+\end{review}
