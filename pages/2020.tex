@@ -177,3 +177,30 @@
   本题选对了，复习时记住访问路径：应用程序 \(\rightarrow\) 逻辑设备名 \(\rightarrow\) 操作系统映射 \(\rightarrow\) 物理设备。
 
 \end{review}
+
+\begin{review}{33}{计算机网络}{协议三要素}
+
+  \paragraph{题目}
+  下图描述的协议要素是（\quad）。
+
+  \begin{center}
+    \includegraphics[width=0.48\linewidth]{photos/2020-33.png}
+  \end{center}
+
+  \noindent I.\ 语法 \qquad II.\ 语义 \qquad III.\ 时序
+
+  \noindent A.\ 仅 I \qquad B.\ 仅 II \qquad
+  C.\ 仅 III \qquad D.\ I、II 和 III
+
+  \paragraph{协议三要素}
+  \begin{description}
+    \item[语法] 规定报文的格式，包括字段的位置、长度和排列顺序。例如，前 8 位为报文类型字段。
+    \item[语义] 规定字段取值的含义及收发双方应执行的动作。例如，类型值为 1 表示确认，发送方据此知道上一份数据已被接收。
+    \item[时序] 规定通信事件的先后顺序和时间要求。例如，发送方先发一份数据，收到确认后再发下一份。
+  \end{description}
+
+  \paragraph{答案与复盘}
+  选 \textbf{C}。图中时间从上往下，箭头依次表示发送方发出消息、接收方回送消息、发送方再次发出消息，体现的是收发事件的先后顺序。
+  报文内部的字段顺序属于语法，多条报文之间的收发顺序属于时序。判断回送消息的语义还需要知道它表示确认、差错或其他含义。
+
+\end{review}
