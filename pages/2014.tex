@@ -56,3 +56,48 @@
   判断空管道上的读操作会阻塞还是得到 EOF，关键是是否还有写端打开。
 
 \end{review}
+
+\begin{review}{34}{计算机网络}{交换机地址学习与未知单播泛洪}
+
+  \paragraph{题目}
+  以太网连接及交换机初始转发表见下图。\texttt{00-e1-d5-00-23-a1} 向 \texttt{00-e1-d5-00-23-c1} 发送一帧，后者收到后向前者回复一帧。交换机依次从哪些端口转发这两帧？
+  \begin{center}
+    \begin{tikzpicture}[baseline=(current bounding box.center),x=2.9cm,y=1cm,font=\small,
+      device/.style={draw,rectangle,minimum height=6mm}]
+      \node[device,minimum width=3.65cm] at (0,1.30) {交换机};
+      \foreach \x/\suffix/\port in {-1/a/1,0/b/2,1/c/3}{
+        \node[device,font=\scriptsize\ttfamily] (host\port) at (\x,0) {00-e1-d5-00-23-\suffix1};
+        \draw (\x*.53,1) node[below right,font=\scriptsize]{\port}
+          -- (\x*.53,.70) -| (host\port.north);
+      }
+    \end{tikzpicture}
+    \qquad
+    {\small
+      \begin{tabular}{@{}lc@{}}
+        \hline
+        目的地址 & 端口 \\
+        \hline
+        \texttt{00-e1-d5-00-23-b1} & 2 \\
+        \hline
+      \end{tabular}}
+  \end{center}
+  \noindent A.\ \(\{3\}\) 和 \(\{1\}\) \qquad
+  B.\ \(\{2,3\}\) 和 \(\{1\}\) \qquad
+  C.\ \(\{2,3\}\) 和 \(\{1,2\}\) \qquad
+  D.\ \(\{1,2,3\}\) 和 \(\{1\}\)
+
+  \paragraph{解题过程}
+  交换机用\textbf{源 MAC 地址}和入端口学习转发表，再用\textbf{目的 MAC 地址}查表决定出端口。
+  \begin{enumerate}
+    \item \textbf{第一帧从端口 1 进入。} 交换机学习 \texttt{a1} 在端口 1。
+          初始表中只有 \texttt{b1}，查不到目的地址 \texttt{c1}，于是向除入端口 1 以外的端口泛洪，从 \(\{2,3\}\) 发出。
+    \item \textbf{回复帧从端口 3 进入。} 交换机学习 \texttt{c1} 在端口 3。
+          目的地址 \texttt{a1} 已在第一帧到达时学到，因此只从 \(\{1\}\) 发出。
+  \end{enumerate}
+  两次转发的端口依次为 \(\{2,3\}\) 和 \(\{1\}\)，选 \textbf{B}。
+
+  \paragraph{我的错因}
+  我知道查不到目的 MAC 地址时会泛洪，但把泛洪理解成从所有端口转发，把第一帧的入端口 1 也算进去了，所以误选 D。
+  复盘时记住，\textbf{未知单播泛洪要排除入端口}。这一帧已经从端口 1 所在的链路到达交换机，无需沿原链路发回。
+
+\end{review}
