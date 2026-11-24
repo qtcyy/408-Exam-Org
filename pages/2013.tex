@@ -30,6 +30,48 @@
       \hline
     \end{tabular}
   \end{center}
+
+  下图只画每轮新生成的子树。方框表示合并结点，实心圆点表示补入的零权虚叶。
+  \begin{center}
+    \begin{tabular}{ccc}
+      第 1 轮 & 第 2 轮 & 第 3 轮 \\[3pt]
+      \begin{tikzpicture}[baseline=(root.base), level distance=9mm, sibling distance=8mm]
+        \node[draw] (root) {5}
+          child {node {$0^\bullet$}}
+          child {node {2}}
+          child {node {3}};
+      \end{tikzpicture}
+      &
+      \begin{tikzpicture}[baseline=(root.base), level distance=9mm,
+        level 1/.style={sibling distance=10mm},
+        level 2/.style={sibling distance=8mm}]
+        \node[draw] (root) {14}
+          child {node {4}}
+          child {node {5}}
+          child {node[draw] {5}
+            child {node {$0^\bullet$}}
+            child {node {2}}
+            child {node {3}}};
+      \end{tikzpicture}
+      &
+      \begin{tikzpicture}[baseline=(root.base), level distance=9mm,
+        level 1/.style={sibling distance=12mm},
+        level 2/.style={sibling distance=10mm},
+        level 3/.style={sibling distance=8mm}]
+        \node[draw] (root) {27}
+          child {node {6}}
+          child {node {7}}
+          child {node[draw] {14}
+            child {node {4}}
+            child {node {5}}
+            child {node[draw] {5}
+              child {node {$0^\bullet$}}
+              child {node {2}}
+              child {node {3}}}};
+      \end{tikzpicture}
+    \end{tabular}
+  \end{center}
+
   每次合并时，参与合并的子树中所有叶结点相对新根的深度都增加 1，
   所以本轮增加的 WPL 等于本轮合并得到的权值。
   最小 WPL 为 \(5+14+27=46\)，选 \textbf{B}。
