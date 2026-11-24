@@ -9,6 +9,3 @@
 *.synctex.gz
 *.toc
 *.xdv
-
-# Default PDF output from main.tex
-main.pdf
