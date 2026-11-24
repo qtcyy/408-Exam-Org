@@ -1,0 +1,143 @@
+% !TeX root = ../main.tex
+\section{2015 年真题}
+
+\begin{review}{43}{计算机组成原理}{CPU 单总线数据通路与控制信号}
+
+  \paragraph{题目（13 分）}
+  某 16 位计算机的主存按字节编址，每次存取 16 位，指令字固定为 16 位。CPU 的单总线结构如图，R0～R3 为通用寄存器，T 为暂存器。SR 由 \texttt{SRop} 控制，可直送（\texttt{mov}）、左移一位（\texttt{left}）或右移一位（\texttt{right}），其输出由 \texttt{SRout} 控制。ALU 由 \texttt{ALUop} 选择以下七种操作。
+  \[
+  \begin{array}{c|ccccccc}
+  \text{信号值}&\texttt{mova}&\texttt{add}&\texttt{sub}&\texttt{and}&\texttt{or}&\texttt{not}&\texttt{inc}\\
+  \text{结果}&A&A+B&A-B&A\land B&A\lor B&\lnot A&A+1
+  \end{array}
+  \]
+  \begin{center}
+  \begin{tikzpicture}[x=10mm,y=9mm,font=\small,
+    reg/.style={draw,minimum width=10mm,minimum height=5.5mm,inner sep=2pt},
+    data/.style={-{Latex[length=1.5mm]}},
+    both/.style={{Latex[length=1.4mm]}-{Latex[length=1.4mm]}},
+    ctl/.style={densely dashed,data},
+    dotnum/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.8mm,font=\scriptsize}]
+    \draw (0,0) rectangle (12.35,6.9);
+    \node at (11.05,6.52) {CPU};
+    \draw[densely dashed] (.25,.3) rectangle (6.15,6.58);
+    \draw[<->,>=Latex,line width=1.2pt] (9,6.4)--(9,.5);
+    \draw[<->,>=Latex,line width=1.2pt] (12.65,5.95)--(12.65,.7);
+    \node[align=center,font=\scriptsize] at (7.98,1.83) {CPU\\内总线};
+    \node[align=center,font=\scriptsize] at (13.25,.85) {主存\\总线};
+    \node[reg] (mem) at (13.6,4.85) {主存};
+    \draw[both] (12.65,4.85)--(mem);
+    \foreach \rr/\y in {0/5.40,1/4.55,2/3.70,3/2.85} {
+      \node[reg] (r\rr) at (7.75,\y) {R\rr};
+      \draw[both] (r\rr)--(9,\y);
+    }
+    \node[reg] (mar) at (10.55,5.40) {MAR};
+    \node[reg] (mdr) at (10.55,4.55) {MDR};
+    \node[reg] (pc) at (10.55,3.70) {PC};
+    \node[reg] (ir) at (10.55,2.85) {IR};
+    \node[reg] (cu) at (10.8,1.70) {控制部件};
+    \draw[data] (mar)--(12.65,5.40);
+    \draw[both] (mdr)--(12.65,4.55);
+    \draw[both] (9,4.55)--(mdr);
+    \draw[both] (9,3.70)--(pc);
+    \draw[data] (ir)--(10.55,2.04);
+    \draw[both] (cu.east)--(12.65,1.70);
+    \draw[ctl] (10.25,1.35)--(10.25,.85);
+    \draw[ctl] (11.35,1.35)--(11.35,.85);
+    \node at (10.8,.86) {$\cdots$};
+
+    \node[reg,minimum width=21mm,align=center] (sr) at (2.1,5) {移位寄存器\\SR};
+    \node[reg,densely dashed,minimum width=21mm] (out) at (2.1,6) {\phantom{占位}};
+    \node[reg,minimum width=22mm] (alu) at (2.1,3.93) {ALU};
+    \node[reg,minimum width=7mm] (t) at (1.48,2.56) {T};
+    \node[reg,minimum height=8mm,minimum width=13mm] (mux) at (4.66,1.8) {MUX};
+    \node[font=\scriptsize] at (4.38,1.49) {0};
+    \node[font=\scriptsize] at (4.94,1.49) {1};
+    \draw[data] (alu.north)--(sr.south);
+    \draw[data] (sr.north)--(out.south);
+    \draw[data] (out.north)--(2.1,6.43)-|(8.8,6.39)--(9,6.39);
+    \draw[data] (9,.56)--(1.48,.56)--(t.south);
+    \draw[data] (t.north)--(1.48,3.61) node[above left,font=\scriptsize]{A};
+    \draw[data] (2.72,2.94) node[dotnum,right]{4}--(2.72,3.61) node[above right,font=\scriptsize]{B};
+    \draw[data] (4.38,1.04) node[below,font=\scriptsize,inner sep=0pt]{2}--(4.38,1.34);
+    \draw[data] (4.94,1.12) node[dotnum,below]{9}--(4.94,1.34);
+    \draw[data] (mux.north)--(4.66,2.77) node[dotnum,above]{7};
+    \node[dotnum,above] at (5.75,.56) {6};
+    \fill (5.75,.56) circle (1.1pt);
+    \foreach \num/\xx/\yy/\target/\signal in {
+      1/5.10/6/out.east/SRout,2/5.10/5/sr.east/SRop,3/5.10/3.93/alu.east/ALUop,
+      5/3.05/2.56/t.east/Tin,8/3.18/1.80/mux.west/MUXop}{
+      \node[dotnum] (c\num) at (\xx,\yy) {\num};
+      \draw[ctl] (c\num.west)--node[above,font=\scriptsize\ttfamily]{\signal}(\target);
+    }
+  \end{tikzpicture}
+
+  {\small 题 43 图\quad CPU 单总线数据通路}
+  \end{center}
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{\arabic{enumi}）}
+    \item 哪些寄存器对程序员可见？T 起什么作用？
+    \item \texttt{ALUop} 和 \texttt{SRop} 分别至少多少位？
+    \item \texttt{SRout} 控制的部件是什么，或起什么作用？
+    \item 编号 1～9 的端点中，哪些应接到控制部件的输出？
+    \item 补全数据通路，列出应新增的连线及其数据流向，用端点编号表示。
+    \item 二选一的 MUX 为什么有一路输入为常数 2？
+  \end{enumerate}
+
+  \paragraph{第（1）问：程序员可见的寄存器与 T 的作用}
+  \textbf{R0～R3 和 PC 对程序员可见。} R0～R3 可由指令指定为操作数寄存器，PC 表示取指位置，可通过转移类指令改变。
+  MAR、MDR、IR 和 T 用于 CPU 内部的数据传送或取指执行。从图中可以看到，T 的输出接到 ALU 的 A 端。
+
+  单总线同一时刻只能承载一个值，但双操作数运算要求 ALU 同时看到两个输入。以计算 \(R1-R2\) 为例：
+  \begin{enumerate}
+    \item 先让 R1 驱动总线，同时使 \texttt{Tin} 有效，把 R1 的值锁存到 T。
+    \item 下一步让 R2 驱动总线，MUX 选择来自总线的 1 号输入，把 R2 送到 ALU 的 B 端。T 保持原值，从专用连线向 A 端提供 R1。
+    \item 选择 \texttt{ALUop=sub}，ALU 得到 \(A-B=R1-R2\)。
+  \end{enumerate}
+  因此 T 的作用是暂存第一个操作数，使两个分时送上总线的操作数能同时到达 ALU 的 A、B 两端。
+
+  \paragraph{第（2）问：控制信号的最少位数}
+  \(n\) 位二进制控制信号最多可区分 \(2^n\) 种操作。
+  ALU 有 7 种操作，\(2^2<7\leq 2^3\)，所以 \texttt{ALUop} 至少需要 \textbf{3 位}。
+  SR 有直送、左移、右移 3 种操作，\(2^1<3\leq 2^2\)，所以 \texttt{SRop} 至少需要 \textbf{2 位}。
+
+  \paragraph{第（3）问：SRout 控制什么}
+  \texttt{SRout} 控制 SR 输出端到 CPU 内总线之间的\textbf{三态驱动器}。
+  有效时，驱动器把 SR 的结果送上总线。无效时，输出为高阻态，相当于与总线断开，其他部件就可以驱动总线。
+  \texttt{SRop} 决定 SR 做哪种操作，\texttt{SRout} 决定结果何时上总线。
+
+  \paragraph{第（4）问：接到控制部件输出的端点}
+  图中的虚线表示控制信号。顺着各虚线看它控制的部件，可确定 \textbf{1、2、3、5、8} 应接到控制部件的输出。
+  \begin{center}
+    \begin{tabular}{cll}
+      \hline
+      端点 & 控制信号 & 作用 \\
+      \hline
+      1 & \texttt{SRout} & 使能 SR 到总线的输出 \\
+      2 & \texttt{SRop} & 选择直送、左移或右移 \\
+      3 & \texttt{ALUop} & 选择 ALU 运算 \\
+      5 & \texttt{Tin} & 使 T 锁存总线上的值 \\
+      8 & \texttt{MUXop} & 选择 MUX 的输入通道 \\
+      \hline
+    \end{tabular}
+  \end{center}
+
+  \paragraph{第（5）问：补全数据通路}
+  \begin{itemize}
+    \item \(\boldsymbol{6\to9}\)：端点 6 连在 CPU 内总线上，端点 9 是 MUX 的 1 号输入。补上后，总线上的操作数可以进入 MUX。
+    \item \(\boldsymbol{7\to4}\)：端点 7 是 MUX 的输出，端点 4 接 ALU 的 B 端。补上后，MUX 选出的操作数可以送到 B 端。
+  \end{itemize}
+  两条线连起来就是\(\text{CPU 内总线}\to\text{MUX}\to\text{ALU 的 B 端}\)。
+  MUX 也可选已接好的 0 号输入，把常数 2 送到 B 端。
+
+  \paragraph{第（6）问：MUX 为什么接常数 2}
+  主存按字节编址，一个地址对应 1 字节。指令固定为 16 位，即 2 字节，因此顺序取指时下一条指令的地址为 \(\mathrm{PC}+2\)。
+  用常数 2 完成 PC 更新的数据通路如下：
+  \begin{enumerate}
+    \item 当前 PC 经总线送入 MAR 供本次取指，同时暂存到 T。T 向 ALU 的 A 端提供旧 PC。
+    \item MUX 选 0 号输入，把常数 2 送到 B 端。\texttt{ALUop=add} 得到 \(\mathrm{PC}+2\)。
+    \item \texttt{SRop=mov} 使结果直接通过 SR，再使能 \texttt{SRout} 和 PC 的写入信号，把结果经总线写回 PC。
+  \end{enumerate}
+  ALU 的 \texttt{inc} 只加 1，本题按字节编址时需要加 2，故用常数 2 配合 \texttt{add} 完成。
+
+\end{review}
