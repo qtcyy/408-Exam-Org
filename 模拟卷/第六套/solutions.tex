@@ -1,0 +1,284 @@
+\subsection*{一、单项选择题}
+\begin{center}
+\small
+\begin{tabular}{l*{10}{c}}
+\toprule
+题号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+答案 & B & B & B & C & B & B & D & D & C & C \\
+\midrule
+题号 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\
+答案 & B & C & B & B & C & D & D & C & A & D \\
+\midrule
+题号 & 21 & 22 & 23 & 24 & 25 & 26 & 27 & 28 & 29 & 30 \\
+答案 & C & D & A & B & B & A & B & C & A & D \\
+\midrule
+题号 & 31 & 32 & 33 & 34 & 35 & 36 & 37 & 38 & 39 & 40 \\
+答案 & C & B & A & B & A & C & C & C & D & A \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\solution{1}{B}
+初次调用参数为 5，派生参数为 3 和 1 的两次调用。两条分支各自到达基例，所以共有 $1+2=3$ 次。
+
+\solution{2}{B}
+若存下三角，前五行共占 $1+2+3+4+5=15$ 个地址。第六行第 5 个元素位于地址 20。若存上三角，则读 $a_{56}$：前四行占 $10+9+8+7=34$ 个地址，它是第五行中的第 2 个元素，地址为 36。只有 20 出现在选项中。
+
+\solution{3}{B}
+出队使队首前进至 $(3+1)\bmod6=4$；每次入队只推进 $r$，两次都完成后 $r=(0+2)\bmod6=2$。
+
+\solution{4}{C}
+设有 $n_i$ 个结点度数为 $i$。边数既等于 $n_1+2n_2$，又等于 $n_0+n_1+n_2-1$，所以 $n_2=n_0-1=23$，总数为 75。
+
+\solution{5}{B}
+新结点位于 $A$ 的右孩子 $C$ 的右子树内。对首个失衡点 $A$ 左旋，$C$ 成为根；$A$ 的孩子改为 $B,E$，$D$ 仍只有右孩子 $F$。$A,C$ 的平衡因子为 0，仅 $D$ 的绝对值为 1。
+
+\solution{6}{B}
+完全二叉树按层从左到右填结点。有右孩子的位置一定也有左孩子。链状二叉树给出 A 的反例；两结点且仅有左孩子的完全二叉树高度为 2，其森林只有一棵树。一般多叉树的叶结点若仍有右兄弟，在二叉表示中便会有右孩子，所以叶数未必相等。
+
+\solution{7}{D}
+满二叉树和完全二叉树在给定 $n$ 后形状已定；哈夫曼树无度为 1 的结点，叶数是 $(n+1)/2$。例如三个不同关键字按升序插入只得一个叶子，先插中位数会得到两个叶子。
+
+\solution{8}{D}
+II 可沿 $a\to b\to e\to c$，回到 $e$ 后继续 $d\to f$。III 可沿 $a\to c\to e\to b$，回到 $e$ 后继续 $f\to d$。I 的 $b$ 还有未访问邻点 $e$，不能绕过它先访问 $c$。IV、V 到达 $d$ 后必须先访问 $f$，与题列顺序矛盾。
+
+\solution{9}{C}
+矩阵中有序对位置可以记录弧，邻接表可记录出边，十字链表可以同时串接入弧和出弧。邻接多重表的通常定义针对无向边。
+
+\solution{10}{C}
+从第二项到第五项，前缀分别为 \texttt{a}、\texttt{ac}、\texttt{aca}、\texttt{acab}，最长相等真前后缀长度是 $0,0,1,0$。各加一并补首项 0，得到 \texttt{01121}。
+
+\solution{11}{B}
+前两段并为 $(15,25,35,50)$，第 3、4 段并为 $(20,40,80,85)$。末段找不到配对段，仍为 $(36,70)$。
+
+\solution{12}{C}
+平均 CPI 取决于实际执行的指令组合及停顿。由指令数、CPI 与主频共同决定 CPU 执行时间；实际经过时间还可以包含调度等待或 I/O。
+
+\solution{13}{B}
+\texttt{9E} 是偶数位型，与任何整数相乘后低 8 位仍为偶数，无法得到奇数 \texttt{CF}。算术右移一位恰得 \texttt{CF}；异或 \texttt{51} 或加 \texttt{31} 也各自可得到该位型。
+
+\solution{14}{B}
+I 有误，截去多余位所需操作更少。II 中两个规格化有效数的幅值均在 $[1,2)$，乘积在 $[1,4)$，在常规规格化阶段只可能右移；指数下溢另行处理。III 的对阶使小阶尾数右移。补码规格化要求数符与第一个小数位不同，故 IV 有误。先对临时尾数规格化，再看阶码与舍入结果，故 V 有误。
+
+\solution{15}{C}
+同地址的双读符合题设，I 成立、II 有误。高位选存储体将连续地址成片分配，连续四字未必分属四体。分别选各体的地址后即可让各体的访问周期重叠。
+
+\solution{16}{D}
+虚拟存储主要提供地址空间和内存管理机制。相邻两次访问的最小间隔是存储周期；存取时间描述一次访问的延迟。Cache 的块对应主存地址，程序使用的是同一地址体系。固件 ROM 也可映射到主存地址空间。
+
+\solution{17}{D}
+TLB 存放近期地址翻译，通常用相联或分组并行比较匹配虚页号等字段。未命中时才需要查询主存中的页表。
+
+\solution{18}{C}
+PC 中是要取的指令地址，先给 MAR。主存返回的指令随后进入数据寄存器及 IR，经译码才可将立即数写入目标寄存器。
+
+\solution{19}{A}
+含空操作时两字段分别需至少 9、10 个码字，都要 4 位，故 I 有误。垂直方式每条微指令能表达的并行微操作较少，微程序可能因此更长，III 的结论无法保证。II、IV 是相应方式的定义。
+
+\solution{20}{D}
+地址总线的宽度由物理地址的位数确定。在题设的直接并行模型中，每一位对应 MAR 的一个物理地址位。安装的容量可以小于该位宽能覆盖的最大容量。
+
+\solution{21}{C}
+I 直接符合题设。DMA 可在合适的总线周期取得控制权，不必等指令结束。普通中断在题设中优先级较低，且可屏蔽位对 NMI 不起作用。CPU 一般仍要配置 DMA 并处理完成或异常。
+
+\solution{22}{D}
+操作系统先写好通道程序，CPU 接着启动通道。通道自行解读并执行，完成后通过中断通知 CPU。
+
+\solution{23}{A}
+内核态可以执行特权指令，切换必须通过受控的陷入或异常入口。其他选项中，权限检查通过后相应操作都可由普通用户进程发起。
+
+\solution{24}{B}
+运行者可以因资源未到而主动等待，事件完成后由系统唤醒为就绪。I/O 完成未必立即引发调度；时间片耗尽使尚可执行的进程回到就绪队列。基本模型中，就绪进程不在处理器上执行，不能主动进入等待操作。
+
+\solution{25}{B}
+08:00 只有 $J_1$，执行至 10:00。此时 $J_2,J_3$ 的响应比是 $(1.5+1)/1=2.5$ 和 $(0.5+0.25)/0.25=3$，先执行 $J_3$。三项分别于 10:00、11:15、10:15 完成，周转时间为 $2$、$2.75$、$0.75$ 小时，均值 $5.5/3\approx1.83$ 小时。
+
+\solution{26}{A}
+计数信号量初值代表可用许可数。每次成功进入消耗一个许可，退出释放一个，因此初始取 $m$。
+
+\solution{27}{B}
+由总量减去各进程已分配量可算可用资源，由最大需求减已分配量可算剩余需求。安全检查模拟可满足的进程运行并归还资源，无须预先知道安全所需的最小资源总量。
+
+\solution{28}{C}
+一次翻译先读取页表项，然后访问实际的数据地址。最后一页可以有页内碎片；程序使用虚拟地址，各页可映射到不连续的物理页框，由硬件按页动态翻译。
+
+\solution{29}{A}
+每次访数据前先访问代码页，故换出的总是前一个数据页。第一段程序每次写入换到另一行，共缺页 $128^2$ 次。第二段连续写同一行，第一个元素引起缺页，同一行的其余元素命中，共 128 次。
+
+\solution{30}{D}
+请求分页和请求分段都可能因频繁访问无法同时驻留的页面或段而反复换入换出。按题设，简单段页式不做这种按访问触发的置换。
+
+\solution{31}{C}
+直接指针覆盖 0 至 11，一级间接覆盖 12 至 267，500 落入二级间接区。先读二级索引块，再按其中的地址读一个一级索引块，最后读数据块，共三次。
+
+\solution{32}{B}
+应用面向逻辑设备与统一 I/O 接口。系统或驱动层再选择物理设备、将抽象操作转换为设备指令。
+
+\solution{33}{A}
+以太网首部的 48 位目的字段是 MAC 地址，属于数据链路层的寻址信息。
+
+\solution{34}{B}
+带宽为 $0.4$ MHz，线性信噪比为 31。容量 $B\log_2(1+S/N)=0.4\cdot10^6\cdot\log_2 32=2\cdot10^6$ bit/s。
+
+\solution{35}{A}
+发送端定时器负责检测是否需要重发。接收端比较收到的帧序号与当前期望序号，识别并抑制已经交付过的数据帧。
+
+\solution{36}{C}
+发送 800 bit 用 $0.4$ ms，往返传播历时 $2\cdot1000/20=100$ ms。速率 $800/(0.1004\,\mathrm{s})\approx7.97$ kb/s。
+
+\solution{37}{C}
+原净荷 1480 B。首片容量 $980-20=960$ B，恰是 8 B 的整数倍。剩余净荷 520 B；两片各加 20 B 首部得到 980 B 和 540 B。
+
+\solution{38}{C}
+/20 固定第三字节最高四位，第三字节可取 16 至 31，包含 17。前两个前缀分别只覆盖第三字节的 0 至 7 和 8 至 11，最后一项只覆盖 20 至 23。
+
+\solution{39}{D}
+用 MSS 计，拥塞窗口按 $1,2,4,8,16$ 增长。接收上限为 12 个 MSS，第四次增长后发送窗口首次可取 $\min(16,12)=12$。
+
+\solution{40}{A}
+终端把问题先交给配置的递归解析器 $a$。解析器查询自身缓存，必要时再从根或已知的下层服务器逐级找到权威答案。
+
+\subsection*{二、综合应用题}
+
+\Needspace{16\baselineskip}
+\work{41}
+设 $f_i$ 是以 $i$ 结尾的非空连续区间的最大和。区间要么只含 $A_i$，要么在以 $i-1$ 结尾的最优区间后接上 $A_i$。因此
+\[
+ f_0=A_0,\qquad f_i=\max(A_i,f_{i-1}+A_i)\quad(i>0).
+\]
+同一扫描中记录各个 $f_i$ 的最大值。用首项初始化，对全负数组也能给出正确的负数结果。
+\begin{lstlisting}[language=C++]
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+
+std::int64_t maxSubarray(const std::int64_t *a, std::size_t n) {
+    std::int64_t ending = a[0], best = a[0];
+    for (std::size_t i = 1; i < n; ++i) {
+        // Extend the previous interval only if it increases the sum.
+        ending = ending > 0 ? ending + a[i] : a[i];
+        best = std::max(best, ending);
+    }
+    return best;
+}
+\end{lstlisting}
+每个元素处理一次，时间 $O(n)$，额外空间 $O(1)$。
+
+\Needspace{19\baselineskip}
+\work{42}
+\begin{enumerate}[label=（\arabic*）]
+\item 逻辑结构为以根目录为根的有序树。
+\item 结点用 \texttt{kind} 标出类型、\texttt{metadata} 指向相应元数据，并用首孩子和下一兄弟两个链接表示直接关系。文件的首孩子为空。
+\end{enumerate}
+\begin{lstlisting}[language=C++]
+enum class Kind { directory, file };
+
+struct Entry {
+    char name[64];
+    Kind kind;
+    const void *metadata;  // Interpret according to kind.
+    Entry *firstChild;
+    Entry *nextSibling;
+};
+\end{lstlisting}
+\begin{center}
+\begin{tikzpicture}[x=13mm,y=8mm,>=Latex,
+  entry/.style={draw,minimum width=6mm,minimum height=5mm,inner sep=1pt}]
+  \node[entry] (root) at (0,3) {根};
+  \node[entry] (a) at (0,2) {A}; \node[entry] (b) at (3.5,2) {B};
+  \node (rest) at (5,2) {$\cdots$};
+  \node[entry] (d) at (0,1) {D}; \node[entry] (e) at (1.5,1) {E};
+  \node[entry] (f) at (3.5,1) {F}; \node[entry] (g) at (5,1) {G};
+  \node[entry] (j) at (0,0) {J}; \node[entry] (k) at (1.5,0) {K};
+  \draw[->] (root)--(a) (a)--(d) (b)--(f) (d)--(j);
+  \draw[->] (a)--(b) (b)--(rest) (d)--(e) (f)--(g) (j)--(k);
+  \node[anchor=west,font=\small] at (2.6,3.1) {竖箭头：首孩子};
+  \node[anchor=west,font=\small] at (2.6,2.65) {横箭头：下一兄弟};
+\end{tikzpicture}
+\end{center}
+（3）设有 $l$ 个初始结点。每次取两棵树，合为一棵，增加一个度为 2 的结点，树的棵数减一。由 $l$ 棵并为一棵共需 $l-1$ 次，结点总数为 $l+(l-1)=2l-1$，一定为奇数。
+
+\work{43}
+\begin{enumerate}[label=（\arabic*）]
+\item 索引扇出为 $512/2=256$。直接地址覆盖 10 页，各级间接地址覆盖 $256,256^2,256^3$ 页，共 16\,843\,018 页。这个数量是索引树的理论容量；2 B 物理地址实际至多能区分 $2^{16}$ 个盘块，还须从中扣除目录、FCB 和索引等元数据占用。
+\item J 的路径为 \texttt{/A/D/J}。A 和 D 各只有两项，分别只需读一块；根目录驻留。接着读 J 的 FCB，若落在三级间接部分，再读三层索引及目标页，共 $2+1+3+1=7$ 次。
+\item W 的路径为 \texttt{/C/I/P/U/W}。在最有利情形，各目录都在首块找到下一级，依次读 C、I、P、U，再读 W 的 FCB 及一张由直接地址定位的数据页，共 $4+1+1=6$ 次。
+\item 在常驻根目录中为 W 登记直接指向其 FCB 的目录项，省去所有中间目录读取。最坏是 FCB、三层索引、数据页，合计 5 次。
+\end{enumerate}
+
+\Needspace{18\baselineskip}
+\work{44}
+每个缓冲区分别用一对信号量计空槽与可读记录。同一个缓冲区的写者必须等上一次读取结束才可重用；B 在同时获得输入和输出许可后复制。三个进程并行执行以下代码，完成各自的 $N$ 次操作后退出。
+\begin{lstlisting}
+semaphore empty1 = 1, full1 = 0;
+semaphore empty2 = 1, full2 = 0;
+
+A: repeat N times:
+       P(empty1)
+       read_next_record_into(buffer1)
+       V(full1)
+
+B: repeat N times:
+       P(full1)
+       P(empty2)
+       copy_record(buffer1, buffer2)
+       V(empty1)
+       V(full2)
+
+C: repeat N times:
+       P(full2)
+       print_record(buffer2)
+       V(empty2)
+\end{lstlisting}
+B 等待缓冲区 2 时，C 能独立消费该区已有的记录。两个单记录缓冲区都按读写交替推进，A 的读取次序因此传到打印端。
+
+\work{45}
+\begin{enumerate}[label=（\arabic*）]
+\item $a$ 为主存数据寄存器 MDR，$b$ 为指令寄存器 IR，$c$ 为主存地址寄存器 MAR，$d$ 为程序计数器 PC。
+\item $\mathrm{PC}\to\mathrm{MAR}$ 后发主存读命令，$\mathrm{M}[\mathrm{MAR}]\to\mathrm{MDR}\to\mathrm{IR}$。控制器根据 IR 中的操作码等字段生成控制信号。
+\item 先读主存，将 $\mathrm{M}[\mathrm{MAR}]\to\mathrm{MDR}$。MDR 和 AC 给 ALU 提供操作数，结果送 AC，相关标志送状态寄存器。AC 再把结果送 MDR，启动写命令写入同一地址 $\mathrm{M}[\mathrm{MAR}]$。
+\item 顺序执行单字指令时，PC 递增 1；转移实际生效时，将计算出的目标地址装入 PC。未满足条件的转移保留顺序地址。
+\end{enumerate}
+
+\Needspace{15\baselineskip}
+\work{46}
+\begin{enumerate}[label=（\arabic*）]
+\item 主存有 $2^{20}$ 个地址，块内偏移占低 8 位。Cache 有 $2^{16}/(2\cdot2^8)=2^7$ 组，组号占中间 7 位，余下高 5 位为标记。
+\item 四个地址均选中第 1 组。访问详情如下，偏移用十六进制。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+主存地址 & 标记 & 结果 & 路号 & 块内偏移 \\
+\midrule
+\texttt{20124} & \texttt{00100} & 命中 & 0 & \texttt{24} \\
+\texttt{58100} & \texttt{01011} & 命中 & 1 & \texttt{00} \\
+\texttt{60140} & \texttt{01100} & 缺失 & --- & \texttt{40} \\
+\texttt{60138} & \texttt{01100} & 命中 & 0 & \texttt{38} \\
+\bottomrule
+\end{tabular}
+\end{center}
+第 3 次访问按 LRU 淘汰较久未用的路 0，填入标记 \texttt{01100}。第 4 次命中该路。最终路 0 有标记 \texttt{01100} 且最近使用，路 1 保留 \texttt{01011}。
+\item $h=5000/5200=25/26$，按题设的并行查找模型，
+\[
+ T_{\rm avg}=\tfrac{25}{26}\cdot40+\tfrac{1}{26}\cdot160
+             \approx44.615\ \mathrm{ns},\qquad
+ e=\frac{40}{T_{\rm avg}}\approx89.66\%.
+\]
+\end{enumerate}
+
+\work{47}
+TCP 累积确认号指向连续接收区间之后的第一个待接收字节。
+\begin{enumerate}[label=（\arabic*）]
+\item 两段分别覆盖序号 90 至 119 和 120 至 149，各有 30 B。
+\item 前两段连续到 149，确认 150。
+\item 第三段从 150 起并连续到 199，长度为 $200-150=50$ B。
+\item 缺失处从 120 开始。即使第三段已到，累积确认仍为 120。
+\end{enumerate}
+
+\medskip
+{\small 据\href{https://csgraduates.com/study_methods/408simulate/6/}{计算机考研杂货铺《模拟卷 6》}重述题目并重新编写解析。
+第 2 题保留原下标并改正选项 B；第 8 题补写原网页缺失的五个 DFS 序列；
+第 19 题补明空操作并修正误项组合，第 30 题更正为 D；
+第 31 题明确每索引块的有效槽数和访盘终点。
+第 42 题原卷未标分，本卷计 11 分。
+第 43 题区分索引覆盖上限和物理容量，读取 W 时计入 FCB；第 46 题用路、组、偏移表示位置。\par}
