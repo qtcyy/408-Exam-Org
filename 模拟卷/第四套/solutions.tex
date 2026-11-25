@@ -1,0 +1,272 @@
+{\small 题源：\href{https://csgraduates.com/study_methods/408simulate/4/}{计算机考研杂货铺《模拟卷 4》}。本卷重述题面并重写解析。第 12 题按原解析将指令数改为 $4\times10^9$，第 41、42 题原卷未标分，本卷分别计 9 分和 12 分。第 38 题按三层转发重绘网络。第 41 题按原图边权重算两棵生成树，第 44 题按所给数据通路补全 AC1 写回 AC0。\par}
+
+\subsection*{一、单项选择题}
+\begin{center}
+\small
+\begin{tabular}{l*{10}{c}}
+\toprule
+题号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+答案 & C & C & A & A & C & A & C & B & C & C \\
+\midrule
+题号 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\
+答案 & C & B & D & C & B & D & D & C & C & B \\
+\midrule
+题号 & 21 & 22 & 23 & 24 & 25 & 26 & 27 & 28 & 29 & 30 \\
+答案 & D & B & C & D & B & A & B & A & D & C \\
+\midrule
+题号 & 31 & 32 & 33 & 34 & 35 & 36 & 37 & 38 & 39 & 40 \\
+答案 & C & C & D & A & C & C & D & C & A & C \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\solution{1}{C}
+从首元素走 $L-1$ 步到队尾，故从 $r$ 逆向走 $L-1$ 步并取模。减去整整一圈 $m$ 不改变模 $m$ 的余数。
+
+\solution{2}{C}
+空栈的标记在数组高端之外。第一次压入应当写入 $V[n]$，之后每次压栈占用一个更小的下标，故先递减指针再写入。
+
+\solution{3}{A}
+第五层填满，有 16 个结点。最底层的 3 个孩子占用其中第 1、2 个父结点，因此共 $16-2+3=17$ 个叶结点。
+
+\solution{4}{A}
+中序按左子树、根、右子树的次序输出。根以后恰好是右子树的中序遍历结果，可能为空。
+
+\solution{5}{C}
+后序末尾给出根 $A$，中序把左右部分分成 $BD$ 与 $ECF$。右子树的根为 $C$，而 $C$ 的右孩子为 $F$。在左孩子、右兄弟表示下，沿根的右链 $A,C,F$ 可依次找到三棵树的根。
+
+\solution{6}{A}
+连通图若只有 $n-1$ 条边，本身就是唯一的生成树。MST 并列意味着存在更多边，且并列树的总权值相同。比如三角形的边权为 $1,2,2$，虽有两棵最小生成树，最小权边仍只有一条。
+
+\solution{7}{C}
+强连通要求有向路径可达，例如三点有向环就够了。图可以少于 $n$ 条边。子图每条边的两个端点都须出现在子图中。极大连通子图正好给出连通分量。
+
+\solution{8}{B}
+随机插入顺序下，每级子树的规模在期望意义下逐步缩小，随机二叉搜索树的平均成功查找比较次数为 $\Theta(\log n)$，与折半查找同阶。
+
+\solution{9}{C}
+先从下标 4 开始（以下标 1 计），下滤 15 到末端，再分别下滤下标 3 的 10 和下标 2 的 20。此时序列为 $(30,5,1,15,35,10,10,20)$。下滤根结点 30 时先选 1，再选左侧的 10，得到 C。
+
+\solution{10}{C}
+小顶堆每个父结点的值都不超过其孩子，从孩子逐层走向根，序列只能保持不变或减小。
+
+\solution{11}{C}
+简单选择仍把每轮剩余部分扫一遍，总比较次数为 $n(n-1)/2$。给定条件下，直接插入、带提前终止的冒泡以及固定趟数的基数排序均为线性时间。
+
+\solution{12}{B}
+CPU 时间为 $(4\times10^9)\times1.2/(2\times10^9)=2.4\ \mathrm{s}$，占 $2.4/4=60\%$。
+
+\solution{13}{D}
+从 \texttt{a} 到 \texttt{g} 相差 6，得到 \texttt{67H}。低七位共有五个 1，最高位置 1 使八位一共有六个 1。
+
+\solution{14}{C}
+基数 4 的一位相当于两位二进制。规格化要求小数点后第一组两位中至少有一个 1，对应幅度至少为 $1/4$。只有 C 的首组为 01，其余为 00。
+
+\solution{15}{B}
+总空间 $2^{20}\,\mathrm{B}=1024\,\mathrm{KiB}$，ROM 占 $2^{15}\,\mathrm{B}=32\,\mathrm{KiB}$。每片供 16 KiB，得 $(1024-32)/16=62$。
+
+\solution{16}{D}
+设命中率为 $h$，则平均时间为 $100+(1-h)\times1000$ ns。要求该值不超过 115 ns，故 $h\ge98.5\%$，向上取整为 $99\%$。
+
+\solution{17}{D}
+地址段改填寄存器编号，只需编码较少的寄存器。例如 8 个寄存器用 3 位即可区分。
+
+\solution{18}{C}
+RISC 常用较规则的指令编码、较少的寻址形式，以及将访存与算术运算分开的设计。精简的是指令集设计，程序动态执行的指令数仍取决于程序和编译结果。
+
+\solution{19}{C}
+相同时钟下，单条流水每拍最多输出一条，而 $m$ 条独立流水可同时输出 $m$ 条，所以前者稳态峰值更低。
+
+\solution{20}{B}
+请求的发起及撤销、应答的发起及撤销由双方交替确认，时序由握手推进，符合异步全互锁。
+
+\solution{21}{D}
+外设请求触发中断，合法虚页未驻留触发缺页异常，上溢按设置触发陷阱。另两项由硬件或浮点环境直接处理。
+
+\solution{22}{B}
+按题设，DMA 取得总线使用权后，从主存读到自己的缓冲寄存器，再经设备侧接口送出。CPU 不逐字搬运数据。
+
+\solution{23}{C}
+中断向量给出内核的处理入口。即使被打断的是用户程序，正在执行的中断服务例程仍属于内核。
+
+\solution{24}{D}
+题设调度只把新进程加入就绪队列。当前任务的时间片用尽、退出或阻塞时，才要另选可运行任务。
+
+\solution{25}{B}
+轮转把就绪任务依次交给 CPU。任务用完一片仍可运行时回到队尾，其他就绪任务得以响应。
+
+\solution{26}{A}
+记录型信号量的正值表示剩余可用资源。$S=0$ 时已没有可用打印机；$S<0$ 时，$-S$ 表示该信号量上的等待者数量。
+
+\solution{27}{B}
+固定分区可在分区内留下未用空间，分页和段页式可在末页留下未用空间。教材中的按需划定的动态分区及按段分配，典型问题是空闲空间被分割成外部碎片。
+
+\solution{28}{A}
+3 框时第 1、2、3、7、10、12 次缺页，共 6 次。4 框可以保存全部四种页号，只有第 1、2、3、7 次首次出现造成缺页。两者分别为 $6/12$ 和 $4/12$。
+
+\solution{29}{D}
+不同介质可采用不同文件组织。同一路径下的名称解析才要求基本名唯一于其父目录。调度优先级并非普通文件授权条件，访问控制矩阵用于授权，内容损坏后需要备份等恢复手段。
+
+\solution{30}{C}
+树形目录允许运用父目录路径区分重名。例如两个用户的主目录可各自包含一个独立的同名文件。
+
+\solution{31}{C}
+把 100 除以 32 得商 3、余数 4，分别对应字索引和字内偏移。
+
+\solution{32}{C}
+通道运行期间 CPU 可以做其他工作。通道程序完成后，以中断通知 CPU 查询结果并继续后续任务。
+
+\solution{33}{D}
+端系统可用序号辨识缺失和重复、用确认反馈、用重传弥补丢失，从而在尽力而为的底层上向应用提供可靠交付语义。
+
+\solution{34}{A}
+GBN 的接收窗口只有一个序号。5 虽通过校验，仍是失序帧；接收方丢弃它，并可以重复发送对最后一个按序帧的确认。
+
+\solution{35}{C}
+设发送一帧需时 $T$，则利用率为 $T/(T+40\,\mathrm{ms})$。至少达到一半时 $T\ge40\,\mathrm{ms}$，帧长至少为 $4000\times0.04=160$ bit。
+
+\solution{36}{C}
+掩码是 /26，最后一个八位组划成长度 64 的地址块。135 落在 128 至 191，网络地址末段为 128，普通主机地址有 $64-2=62$ 个。
+
+\solution{37}{D}
+R2 的通告分别加一得到 4、5、4。第一项直连更优，保留距离 0；后两项的原下一跳就是 R2，采用经 R2 的新距离 5 和 4。
+
+\solution{38}{C}
+A 在本地以太网上把帧交给网关 R1，目的 MAC 应是 R1 面向以太网 1 的接口地址。IP 首部仍指向最终接收方 B。
+
+\solution{39}{A}
+普通路由转发连接不同广播域，链路层的 ARP 广播不会跨越路由器。网桥、同 VLAN 的交换机与集线器都延伸该链路的广播范围。
+
+\solution{40}{C}
+客户端需定位服务器，服务器可由进入连接获知对端地址。普通 HTTP 的默认服务端口为 80，客户端用独立的本地端口。服务器可在已经建立的连接上回复客户端，因此 I、II、IV 有误。
+
+\subsection*{二、综合应用题}
+
+\work{41}
+\begin{enumerate}[label=（\arabic*）]
+\item 反设存在两棵不同的最小生成树 $T_1,T_2$。在只属于其中一棵树的边中取权最小的一条 $e$，不妨设 $e\in T_1$。将 $e$ 加入 $T_2$ 所成的环上，必存在 $f\in T_2\setminus T_1$，否则 $T_1$ 本身含环。边权互异且 $e$ 是候选中最轻的边，故 $w(e)<w(f)$。用 $e$ 交换 $T_2$ 的 $f$，得到权更小的生成树，矛盾。
+\item 不一定。并列候选边可能有不同的选择顺序。例如三条边等权的三角形，Prim 可生成 $ab,ac$，Kruskal 可生成 $ab,bc$，总权值一致。
+\item $de$ 是跨越割 $\{e\}$ 的唯一最轻边，$ac$ 是跨越割 $\{a\}$ 的唯一最轻边；跨越割 $\{a,c\}$ 的唯一最轻边为 $cd$。这三条边必选。剩余的 $b$ 可通过同权的 $bd$ 或 $be$ 接入，两种总权值均为 180。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[x=15mm,y=9mm,vertex/.style={draw,circle,minimum size=5.5mm,inner sep=0pt}]
+  \foreach \offset/\side in {0/d,5.5/e} {
+    \begin{scope}[xshift=\offset cm]
+      \node[vertex] (a) at (0,0) {$a$};
+      \node[vertex] (c) at (1,0) {$c$};
+      \node[vertex] (d) at (2,0) {$d$};
+      \node[vertex] (e) at (3,0) {$e$};
+      \node[vertex] (b) at (2.5,-1.3) {$b$};
+      \draw (a)--node[above]{60}(c)--node[above]{60}(d)--node[above]{20}(e);
+      \draw (b)--node[below,sloped]{40}(\side);
+    \end{scope}
+  }
+\end{tikzpicture}
+\end{center}
+
+\Needspace{17\baselineskip}
+\work{42}
+扫描每个右端点 $j$，维护它前面的最大值 $M$。以 $j$ 为右端点时，最大差就是 $M-a_j$。先检查差值再更新 $M$，避免把同一个位置同时用作左右端点。即使数组递增，也要返回真实的负差值。
+\begin{lstlisting}[language=C++]
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+
+// Precondition: n >= 2.
+std::int64_t maxDifference(const std::int32_t *a, std::size_t n) {
+    std::int32_t leftMax = a[0];
+    std::int64_t best = static_cast<std::int64_t>(a[0]) - a[1];
+    for (std::size_t j = 1; j < n; ++j) {
+        // Widen before subtraction so even extreme values fit.
+        const auto diff = static_cast<std::int64_t>(leftMax) - a[j];
+        best = std::max(best, diff);
+        leftMax = std::max(leftMax, a[j]);
+    }
+    return best;
+}
+\end{lstlisting}
+单趟遍历，时间为 $O(n)$，辅助空间为 $O(1)$。
+
+\work{43}
+\begin{enumerate}[label=（\arabic*）]
+\item 负数对 256 取模，$256-68=188$，$256-80=176$。因此 $A=\texttt{BCH}$，$B=\texttt{B0H}$。
+\item $\texttt{BC}_{16}+\texttt{B0}_{16}=\texttt{16C}_{16}$，故 $C=\texttt{6CH}$。和的真实值为 $-148$，超出八位补码范围，$\mathrm{OF}=1$。保留结果最高位为 0，$\mathrm{SF}=0$；加法产生进位，$\mathrm{CF}=1$。
+\item $-y=80=\texttt{50H}$，$\texttt{BC}_{16}+\texttt{50}_{16}=\texttt{10C}_{16}$。保留 $D=\texttt{0CH}$，等于真实值 12，故 $\mathrm{OF}=0$、$\mathrm{SF}=0$。按题设取加法器进位，$\mathrm{CF}=1$。
+\end{enumerate}
+
+\Needspace{17\baselineskip}
+\work{44}
+\begin{enumerate}[label=（\arabic*）]
+\item IM 有 $2^{14}$ 个字，故 PC、IAR 均为 14 位。IR、IDR 保存一条指令，均为 18 位。DM 有 $2^{16}$ 个字，所以 DAR 为 16 位；DDR、AC0、AC1 和全部通用寄存器均为 16 位。
+\item 下表按先后排列。读存储器时等待其数据有效，再装入数据寄存器。ALU 的输出先落在 AC1，下一步才经 BUS1 写回 AC0。
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}clX@{}}
+\toprule
+步骤 & 数据流向 & 控制 \\
+\midrule
+1 & $\mathrm{PC}\to\mathrm{IAR}$ & PC out（BUS1）、IAR in \\
+2 & $\mathrm{IM}[\mathrm{IAR}]\to\mathrm{IDR}$ & 读 IM、IDR in \\
+3 & $\mathrm{IDR}\to\mathrm{IR}$ & IDR out（BUS2）、IR in \\
+4 & $\mathrm{PC}+1\to\mathrm{PC}$ & PC 自增 \\
+5 & $R_1+\mathrm{IR}[X]\to\mathrm{AC1}$ & $R_1$ out（BUS1）、$X$ out（BUS2）、ALU 加、AC1 in \\
+6 & $\mathrm{AC1}\to\mathrm{DAR}$ & AC1 out（BUS1）、DAR in \\
+7 & $\mathrm{DM}[\mathrm{DAR}]\to\mathrm{DDR}$ & 读 DM、DDR in \\
+8 & $\mathrm{AC0}+\mathrm{DDR}\to\mathrm{AC1}$ & AC0 out（BUS1）、DDR out（BUS2）、ALU 加、AC1 in \\
+9 & $\mathrm{AC1}\to\mathrm{AC0}$ & AC1 out（BUS1）、AC0 in \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{enumerate}
+
+\Needspace{15\baselineskip}
+\work{45}
+给三组各配置一个初值为 0 的信号量 $\mathrm{offer}[i]$，店员只通知已经拥有第三种物品的组。再设初值为 0 的 $\mathrm{finished}$，用于保证当轮播放结束后才投放下一对物品。
+\begin{lstlisting}
+Seller:
+    repeat:
+        put one pair of distinct items on the table
+        i = group that already owns the missing item
+        V(offer[i])
+        P(finished)
+
+A listener in group i:
+    P(offer[i])
+    take both items and play one track
+    V(finished)
+\end{lstlisting}
+一次 $V(\mathrm{offer}[i])$ 只允许一名对应听众通过。其他听众仍等待，店员也必须等待完成信号。若以进程表示整组，则把听众部分放入循环，每轮选择当组下一位听众。
+
+\work{46}
+每圈 $10\,\mathrm{ms}$，每块经过磁头用 $t_b=10/9\,\mathrm{ms}$。
+\begin{enumerate}[label=（\arabic*）]
+\item 相邻块紧跟前块，开始处理时下一块已经到达，须等该块下一圈再来。相邻两条记录的读开始时刻相差 $10+t_b$，所以总时间为 $8(10+t_b)+t_b+2.5=92.5\,\mathrm{ms}$。
+\item 读一块后仍需 2.5 ms，要求连续两条记录的读开始至少相差 $t_b+2.5$。最小可行间隔是 $4t_b$，因为 $3t_b<t_b+2.5$。将 A 放在槽 1，依次每次前进 4 槽并取模，可走遍 9 个槽，因为 $\gcd(4,9)=1$。按磁头遇到各槽的次序，布局为
+\[
+  \begin{array}{c|ccccccccc}
+     \text{槽号} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+     \text{记录} & A & H & F & D & B & I & G & E & C
+  \end{array}
+\]
+总耗时 $8\cdot4t_b+t_b+2.5\approx39.17\,\mathrm{ms}$，每一对开始间隔均达到下界。
+\end{enumerate}
+
+\work{47}
+\begin{enumerate}[label=（\arabic*）]
+\item 地址末段 132 落在 /28 项的 128 至 143 之间，也匹配 /16。/30 项只覆盖末段 128 至 131，/24 项的第三段为 64。最长匹配是 /28，因此选 B。
+\item 新增 \texttt{142.150.71.132/32}，下一跳 A。这条主机路由只覆盖该单个地址。
+\item 新增默认路由 \texttt{0.0.0.0/0}，下一跳 E，匹配优先级低于原有各项。
+\item 借用两个主机位，得到 /26，掩码为 \texttt{255.255.255.192}。每个区间都去掉首个网络地址与末个广播地址。
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+子网 & 可分配主机范围 \\
+\midrule
+\texttt{142.150.64.0/26} & \texttt{142.150.64.1} 至 \texttt{142.150.64.62} \\
+\texttt{142.150.64.64/26} & \texttt{142.150.64.65} 至 \texttt{142.150.64.126} \\
+\texttt{142.150.64.128/26} & \texttt{142.150.64.129} 至 \texttt{142.150.64.190} \\
+\texttt{142.150.64.192/26} & \texttt{142.150.64.193} 至 \texttt{142.150.64.254} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{enumerate}

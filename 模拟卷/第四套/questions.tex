@@ -1,0 +1,348 @@
+\subsection*{一、单项选择题}
+本部分有 40 题，每题 2 分，合计 80 分。每题选出一项。
+
+\begin{question}{1}
+用下标 $0$ 至 $m-1$ 的数组保存循环队列。已知非空队列的长度为 $L$，最后一个元素的下标为 $r$。取模结果限定在 $[0,m-1]$。首元素下标怎么求？
+\twocoloptions{$r-L$}{$(r-L+m)\bmod m$}{$(r+1-L-m)\bmod m$}{$(r-L-1)\bmod m$}
+\end{question}
+
+\begin{question}{2}
+顺序栈使用 $V[1\ldots n]$，栈顶下标初始为 $n+1$，非空时指向顶元素。栈未满时，应如何压入 $x$？
+\twocoloptions{先将栈顶下标加一，再写入 $x$}{先写入 $x$，再将栈顶下标加一}{先将栈顶下标减一，再写入 $x$}{先写入 $x$，再将栈顶下标减一}
+\end{question}
+
+\begin{question}{3}
+一棵完全二叉树有六层，根在第一层，最底层有三个结点。叶结点总数是多少？
+\options{17}{18}{19}{20}
+\end{question}
+
+\begin{question}{4}
+对非空二叉树输出中序序列。根结点之后的部分由哪些结点组成？
+\twocoloptions{右子树的全部结点}{右子树的一部分结点}{左子树的一部分结点}{左子树的全部结点}
+\end{question}
+
+\begin{question}{5}
+一棵二叉树的中序序列是 \texttt{BDAECF}，后序序列是 \texttt{DBEFCA}。按左孩子、右兄弟规则还原森林，得到几棵树？
+\options{1}{2}{3}{4}
+\end{question}
+
+\begin{question}{6}
+连通无向带权图包含 $n$ 个顶点。如果最小生成树不唯一，则可以断定什么？
+\twocoloptions{图中至少有 $n$ 条边}{最小边权在多条边上出现}{不同的最小生成树可能有不同总权值}{前三项均无法断定}
+\end{question}
+
+\begin{question}{7}
+图的下列性质或定义中，哪一项成立？
+\longoptions{强连通有向图的任意两个互异顶点之间都有直达弧}{图的边数至少等于顶点数，这一点可用于区分图和树}{无向图的一个连通分量是该图的极大连通子图}{构造子图时，只要分别从原图选择顶点和边即可，边的端点可以不在所选顶点集中}
+\end{question}
+
+\begin{question}{8}
+将互异关键字按随机排列插入普通二叉搜索树。等概率查找其中的关键字时，期望比较次数与哪种查找同阶？
+\options{顺序查找}{折半查找}{分块查找}{理想散列查找}
+\end{question}
+
+\begin{question}{9}
+对数组 $(30,20,10,15,35,1,10,5)$，从最后一个非叶结点开始，逐个向前做下滤以构建小顶堆，两个孩子一样小时先选左孩子。以下哪一序列是建堆后的数组？
+\twocoloptions{$1,5,15,20,35,10,30,10$}{$1,10,30,10,5,15,35,20$}{$1,5,10,15,35,30,10,20$}{以上均不符合}
+\end{question}
+
+\begin{question}{10}
+在哪种结构中，从任意结点沿父指针走到根，关键字序列一定单调不增？
+\options{二叉排序树}{大顶堆}{小顶堆}{平衡二叉搜索树}
+\end{question}
+
+\begin{question}{11}
+输入关键字全相等。冒泡排序带有无交换即退出的检测，基数位数和基数固定。在输入规模充分大时，以下哪个算法耗时增长最快？
+\options{直接插入}{冒泡排序}{简单选择}{基数排序}
+\end{question}
+
+\begin{question}{12}
+处理器主频为 2 GHz。程序共执行 $4\times10^9$ 条指令，平均 CPI 为 1.2，起止间隔为 4 s。CPU 实际运行该程序的时间约占起止间隔的多少？
+\options{$40\%$}{$60\%$}{$80\%$}{$100\%$}
+\end{question}
+
+\begin{question}{13}
+小写字母 \texttt{a} 的 7 位 ASCII 编码为 \texttt{61H}。把 \texttt{g} 的 ASCII 编码写入一个字节，最高位用作偶校验位。该字节的十六进制值是什么？
+\options{\texttt{66H}}{\texttt{E6H}}{\texttt{67H}}{\texttt{E7H}}
+\end{question}
+
+\begin{question}{14}
+浮点数的指数底为 4，原码尾数的点前一位表示符号，点后是二进制绝对值。哪个尾数已经规格化？
+\options{$1.001101$}{$0.001101$}{$1.011011$}{$0.000010$}
+\end{question}
+
+\begin{question}{15}
+某机器按字节寻址，地址寄存器为 20 位。最低的 \texttt{00000H} 至 \texttt{07FFFH} 留给 ROM，其余地址都由 $16\mathrm{K}\times8$ 位 RAM 芯片覆盖。需要多少片？
+\options{61}{62}{63}{64}
+\end{question}
+
+\begin{question}{16}
+先用 100 ns 查询 Cache，缺失时再额外用 1000 ns 访问主存。平均用时最多为 Cache 查询用时的 $115\%$。命中率下限向上取整到整数百分比是多少？
+\options{$90\%$}{$98\%$}{$95\%$}{$99\%$}
+\end{question}
+
+\begin{question}{17}
+某机的通用寄存器数远少于可直接编址的主存单元数。原指令用地址段指定操作数所在的内存位置，若把操作数改放在 CPU 内部，哪一种寻址方式可以用少量位指定操作数位置？
+\options{立即寻址}{变址寻址}{存储器间接寻址}{寄存器寻址}
+\end{question}
+
+\begin{question}{18}
+以下哪项最符合 RISC 的经典设计思路？
+\longoptions{恢复早期的处理器组织即可实现精简指令集}{为兼容已有二进制程序，只需从原 CISC 指令集中任意删掉部分指令}{精简指令种类和复杂寻址方式，便于流水化执行}{乘除与浮点指令必须是所有 RISC 基础指令集的组成部分}
+\end{question}
+
+\begin{question}{19}
+一条 $m$ 段标量流水线每拍最多完成一条指令。另一处理器有 $m$ 条独立、同速且同等能力的流水线。设 $m>1$，忽略相关和资源冲突，比较两者的稳态峰值吞吐量。
+\twocoloptions{恰好相同}{仅凭所给条件无法比较}{单条流水线更低}{单条流水线更高}
+\end{question}
+
+\begin{question}{20}
+医生伸手表示需要器械，护士递出后仍握住，等医生确认握稳才松手。这种双方先后确认再进入下一步的过程，对应哪种通信控制？
+\twocoloptions{同步通信}{异步全互锁}{异步半互锁}{异步不互锁}
+\end{question}
+
+\begin{question}{21}
+某机器对浮点上溢启用陷阱、屏蔽浮点下溢陷阱；普通 Cache 缺失由硬件完成。以下哪些事件会触发外部中断或处理器异常？
+\par I. 外设发出已启用的中断请求。
+\par II. 普通 Cache 缺失。
+\par III. 访问尚未调入的合法虚页。
+\par IV. 浮点下溢。
+\par V. 浮点上溢。
+\options{I、III、IV}{I、V}{I、II、III}{I、III、V}
+\end{question}
+
+\begin{question}{22}
+某 DMA 控制器具有数据缓冲寄存器，本题设备接口接在控制器一侧。执行从主存到设备的 DMA 传输时，数据经过哪条路径？
+\longoptions{主存 $\to$ 数据总线 $\to$ 外设，绕过控制器缓冲寄存器}{主存 $\to$ 数据总线 $\to$ DMA 控制器缓冲寄存器 $\to$ 外设}{主存 $\to$ CPU 通用寄存器 $\to$ 数据总线 $\to$ 外设}{外设 $\to$ 主存}
+\end{question}
+
+\begin{question}{23}
+常规操作系统进入硬件中断的内核处理例程时，正在执行的例程属于什么？
+\twocoloptions{被中断的用户程序}{由中断前处于用户态还是内核态决定}{操作系统内核}{脱离操作系统独立执行的普通应用}
+\end{question}
+
+\begin{question}{24}
+采用时间片调度，且新进程到达时只进入就绪队列，不触发立即抢占。以下哪个事件本身无须让正在运行的任务交出 CPU？
+\twocoloptions{当前任务用完时间片}{当前任务因不可恢复错误退出}{当前任务阻塞等待事件}{新进程加入就绪队列}
+\end{question}
+
+\begin{question}{25}
+多个终端用户运行交互任务，要求每个就绪任务周期性获得一个短时间片。哪一种调度直接实现这一要求？
+\twocoloptions{短作业优先}{时间片轮转}{按静态优先级抢占}{最高响应比优先}
+\end{question}
+
+\begin{question}{26}
+记录型计数信号量 $S$ 初值为 3，代表三台打印机。每个进程先执行 $P(S)$ 获得一台，用完执行 $V(S)$。以下哪个判断正确？
+\longoptions{若 $S>0$，则可用打印机有 $S$ 台}{$S$ 始终等于已分配的打印机台数}{$S$ 始终等于阻塞进程数}{$S=0$ 表示三台打印机均无需占用}
+\end{question}
+
+\begin{question}{27}
+在常见教材模型中，以下哪些内存管理方式会因把程序分到比所需空间更大的固定单位而产生内部碎片？
+\par I. 固定分区；II. 动态分区；III. 分页。
+\par IV. 分段；V. 段页式；VI. 请求分段。
+\options{I、II}{I、III、V}{IV、V、VI}{III、V}
+\end{question}
+
+\begin{question}{28}
+系统初始未装入任何页。LRU 置换下，访问序列为 $1,3,2,1,1,3,5,1,3,2,1,5$。分配 3 个页框和 4 个页框时，缺页率依次约为多少？
+\options{$50\%,33\%$}{$25\%,100\%$}{$25\%,33\%$}{$50\%,75\%$}
+\end{question}
+
+\begin{question}{29}
+关于文件系统，哪些陈述有误？
+\par I. 同一文件在两种介质上的副本必须采用同一种物理组织。
+\par II. 通常需要把用户调度优先级和访问权限一起纳入文件授权判定。
+\par III. 树形目录要求不同用户的文件具有全局唯一的基本名。
+\par IV. 访问控制矩阵可在系统故障破坏文件以后恢复文件内容。
+\options{I、II、III}{I、III}{I、III、IV}{I、II、III、IV}
+\end{question}
+
+\begin{question}{30}
+同一系统允许两位用户各有一个基本名相同的普通文件。以下哪项机制能让路径查找区分这两个文件？
+\options{重名翻译}{建立磁盘块索引}{树形目录}{使用块指针}
+\end{question}
+
+\begin{question}{31}
+某位图包含 8 个 32 位字，从 0 开始依次给块、字和字内位编号。回收第 100 号块时要修改哪一位？
+\twocoloptions{字 3 的位 5}{字 4 的位 4}{字 3 的位 4}{字 4 的位 5}
+\end{question}
+
+\begin{question}{32}
+只考虑正常完成一次通道程序的情形。哪一时刻，通道通常应向 CPU 发出完成中断？
+\twocoloptions{启动指令被通道拒绝时}{启动请求刚被接受时}{通道程序执行结束时}{读取通道程序的每条指令时}
+\end{question}
+
+\begin{question}{33}
+下层网络提供尽力而为的服务时，以下关于可靠交付的哪一说法成立？
+\longoptions{只提高物理链路质量即可实现可靠交付}{上层无法在不可靠的网络上改善交付结果}{偶尔丢包意味着端系统无法向应用提供可靠的数据流语义}{端系统可用序号、确认和重传等机制实现可靠交付}
+\end{question}
+
+\begin{question}{34}
+采用回退 $N$ 帧协议的接收端当前只等待 4 号帧，却收到了校验正确的 5 号帧。对该帧应如何处理？
+\options{丢弃}{把接收窗口移到 5}{缓存该帧}{向上层交付该帧}
+\end{question}
+
+\begin{question}{35}
+速率为 $4000\,\mathrm{bit/s}$ 的链路用停止等待协议，单向传播延迟为 20 ms。忽略确认的发送时间、处理时间以及误码。要使发送方的信道利用率至少为 $50\%$，帧长至少应是多少？
+\options{40 bit}{80 bit}{160 bit}{320 bit}
+\end{question}
+
+\begin{question}{36}
+主机地址为 \texttt{130.25.3.135}，掩码为 \texttt{255.255.255.192}。求子网网络地址及普通主机可用地址数。
+\twocoloptions{\texttt{130.25.0.0}，30}{\texttt{130.25.3.0}，30}{\texttt{130.25.3.128}，62}{\texttt{130.25.3.255}，126}
+\end{question}
+
+\begin{question}{37}
+R1 与 R2 通过代价为 1 的链路交换距离向量。R1 当前记录与 R2 本次通告如下。按 RIP 更新，R1 三项距离自上而下应该变成什么？
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+目的网络 & R1 距离 & R1 路由 & R2 通告距离 \\
+\midrule
+\texttt{10.0.0.0} & 0 & 直连 & 3 \\
+\texttt{20.0.0.0} & 7 & 经 R2 & 4 \\
+\texttt{30.0.0.0} & 4 & 经 R2 & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\options{$0,4,3$}{$0,4,4$}{$0,5,3$}{$0,5,4$}
+\end{question}
+
+\begin{question}{38}
+A 发往 B 的 IPv4 数据报经过如下网络。R1、R2 提供三层转发，沿路无地址转换。以太网 1 上承载该数据报的帧，其目的 MAC 地址和数据报的目的 IP 地址各属于谁？
+\begin{center}
+\begin{tikzpicture}[x=11mm,y=8mm,device/.style={draw,rounded corners=1pt,minimum height=6mm,minimum width=10mm}]
+  \node[device] (a) at (0,0) {A};
+  \node[device] (r) at (3.1,0) {R1};
+  \node[device] (w) at (5.15,0) {WAN};
+  \node[device] (s) at (7.2,0) {R2};
+  \node[device] (b) at (10.3,0) {B};
+  \draw (a) -- node[above]{以太网 1} (r) -- (w) -- (s) -- node[above]{以太网 2} (b);
+\end{tikzpicture}
+\end{center}
+\twocoloptions{B 的 MAC 与 B 的 IP}{B 的 MAC 与 R1 的 IP}{R1 入站接口的 MAC 与 B 的 IP}{R1 入站接口的 MAC 与 R1 的 IP}
+\end{question}
+
+\begin{question}{39}
+在无特殊配置的网络中，哪类设备能够把 ARP 广播限制在本链路而不向另一条链路转发？
+\options{路由器}{网桥}{同一 VLAN 的二层交换机}{集线器}
+\end{question}
+
+\begin{question}{40}
+以下关于客户/服务器模型和普通 HTTP 通信的陈述，哪些有误？
+\par I. 发起请求前，双方都必须预先配置对方的 IP 地址。
+\par II. 普通 HTTP 的客户端和服务器都默认把本地端口绑定为 80。
+\par III. 浏览器请求网页时，服务器可在响应中返回供渲染的内容。
+\par IV. 即使收到请求，建立连接的服务器也无权通过该连接发出数据。
+\options{I、IV}{II、IV}{I、II、IV}{仅 IV}
+\end{question}
+
+\subsection*{二、综合应用题}
+本部分有 7 题，合计 70 分。
+
+\Needspace{15\baselineskip}
+\problem{41}{9}
+设 $G$ 为连通无向带权图。
+\begin{enumerate}[label=（\arabic*）]
+\item 证明当各边权值互异时，$G$ 的最小生成树唯一。
+\item 若允许边权相同，Prim 与 Kruskal 是否必然返回相同的边集？解释原因。
+\item 画出下面这张图的所有最小生成树。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[x=24mm,y=8mm,vertex/.style={draw,circle,minimum size=6mm,inner sep=0pt},weight/.style={fill=white,inner sep=1pt}]
+  \foreach \id/\x in {a/0,b/1,c/2,d/3,e/4} {\node[vertex] (\id) at (\x,0) {$\id$};}
+  \draw (a) -- node[weight,above]{70} (b) -- node[weight,above]{80} (c)
+        -- node[weight,above]{60} (d) -- node[weight,above]{20} (e);
+  \draw (a) to[bend left=36] node[weight,above]{60} (c);
+  \draw (a) to[bend left=42] node[weight,above]{90} (d);
+  \draw (b) to[bend right=32] node[weight,below]{40} (d);
+  \draw (b) to[bend right=38] node[weight,below]{40} (e);
+\end{tikzpicture}
+\end{center}
+
+\problem{42}{12}
+给定至少 2 个元素的 32 位有符号整数数组 $a$，求 $\max_{0\le i<j<n}(a_i-a_j)$。例如输入 $2,4,1,16,7,5,11,9$ 时，最大差为 11。说明思路，用 C 或 C++ 写出有关键注释的实现，并分析运行时间。
+
+\problem{43}{12}
+四个寄存器 A、B、C、D 均为 8 位。A、B 分别存放 $x=-68$ 和 $y=-80$ 的补码。结果寄存器只保留低八位。OF 为有符号溢出位，SF 为结果最高位，CF 统一取自加法器最高位的进位输出，减法用 $x+\overline{y}+1$ 实现。
+\begin{enumerate}[label=（\arabic*）]
+\item 写出 A 和 B 的十六进制内容。
+\item 若 C 接收 $x+y$，求 C 的内容和 OF、SF、CF。
+\item 若 D 接收 $x-y$，求 D 的内容和 OF、SF、CF。
+\end{enumerate}
+
+\Needspace{16\baselineskip}
+\problem{44}{12}
+一台双总线处理器把指令存储器 IM 和数据存储器 DM 分开。IM 按字编址，容量为 16\,384 字，每字 18 位；DM 同样按字编址，容量 65\,536 字，每字 16 位。图中标出本题所用的读写方向。未画出的控制信号以寄存器名加 $\mathrm{in}$ 或 $\mathrm{out}$ 表示。
+\begin{center}
+\begin{tikzpicture}[x=10mm,y=7mm,>=Latex,device/.style={draw,minimum width=10mm,minimum height=5.5mm,inner sep=2pt}]
+  \draw[very thick] (0,0)--(12.2,0) node[right]{BUS1};
+  \draw[very thick] (0,-4.7)--(12.2,-4.7) node[right]{BUS2};
+  \node[device] (pc) at (.4,1.25) {PC};
+  \node[device] (rg) at (2.45,1.25) {$R_0$--$R_7$};
+  \node[device] (ac0) at (5,1.25) {AC0};
+  \node[device] (ac1) at (8.3,1.25) {AC1};
+  \node[device] (alu) at (11.4,1.25) {ALU};
+  \draw[->] (pc)--(.4,0);
+  \draw[->] (rg)--(2.45,0);
+  \draw[->] (ac0.south west)--(4.67,0);
+  \draw[->] (5.32,0)--(ac0.south east);
+  \draw[->] (ac1)--(8.3,0);
+  \draw[->] (alu)--(ac1);
+  \draw[->] (11.4,0)--(alu.south);
+  \draw[->] (12,-4.7) |- (alu.east);
+  \node[device] (iar) at (1,-.9) {IAR};
+  \node[device] (im) at (1,-2.0) {IM};
+  \node[device] (idr) at (1,-3.1) {IDR};
+  \node[device] (ir) at (4.3,-3.1) {IR（OP、$X$）};
+  \node[device] (dar) at (7.9,-.9) {DAR};
+  \node[device] (dm) at (7.9,-2.0) {DM};
+  \node[device] (ddr) at (7.9,-3.1) {DDR};
+  \draw[->] (1,0)--(iar);
+  \draw[->] (iar)--(im);
+  \draw[->] (im)--(idr);
+  \draw[->] (idr)--(1,-4.7);
+  \draw[->] (3.72,-4.7)--(ir.south west);
+  \draw[->] (ir.south east)--(4.88,-4.7) node[midway,right] {$X$};
+  \draw[->] (7.9,0)--(dar);
+  \draw[->] (dar)--(dm);
+  \draw[->] (dm)--(ddr);
+  \draw[->] (ddr)--(7.9,-4.7);
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 求 PC、IR、AC0、AC1、$R_0$ 至 $R_7$、IAR、IDR、DAR 和 DDR 的位数。
+\item 指令长 18 位，高 8 位是操作码，低 10 位是偏移量 $X$。\texttt{ADD X(R1)} 将 AC0 加上以 $R_1+X$ 为字地址读出的 DM 内容，结果写回 AC0。设 $X$ 已按规定扩展至 16 位、PC 有专用自增部件。列出从取指到写回的微操作序列和控制信号。
+\end{enumerate}
+
+\problem{45}{8}
+三组听众分别已有播放器、磁带、电池中的一种。每轮店员拿出两种不同的物品，只允许正好缺少这两件的一名听众取走。店员必须等这名听众听完一曲，才开始下一轮。假设每组总有等候者。用 $P$、$V$ 操作给出店员和三组听众的同步算法，并写出信号量初值。
+
+\problem{46}{8}
+某道分成 9 个等长块，文件含 9 条等长记录 A 至 I，每条恰占一块。磁盘转速为 $6000\,\mathrm{r/min}$。每次读完一条记录须处理 2.5 ms，这段时间不能读取下一条。第一个记录 A 恰好到达磁头处，忽略其他开销，耗时计到 I 处理完毕。
+\begin{enumerate}[label=（\arabic*）]
+\item 若 A 至 I 按物理次序相邻存放，依序处理整份文件需多久？
+\item 如何安排物理次序可使依序处理整份文件最快？求此时耗时。
+\end{enumerate}
+
+\Needspace{13\baselineskip}
+\problem{47}{9}
+某路由器的 IPv4 路由表如下。
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+网络前缀 & 下一跳 \\
+\midrule
+\texttt{142.150.64.0/24} & A \\
+\texttt{142.150.71.128/28} & B \\
+\texttt{142.150.71.128/30} & C \\
+\texttt{142.150.0.0/16} & D \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 若目的地址是 \texttt{142.150.71.132}，确定下一跳并说明依据。
+\item 加一项，使该目的地址改走 A，同时保持其他目的地址的转发结果。
+\item 加一项，使得未命中原表的分组都走 E。
+\item 将 \texttt{142.150.64.0/24} 等分为四个最大子网，列出掩码及各自的可分配主机地址范围。
+\end{enumerate}
