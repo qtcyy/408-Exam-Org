@@ -1,0 +1,361 @@
+\subsection*{一、单项选择题}
+本部分有 40 题，每题 2 分，合计 80 分。每题选出一项。
+
+\begin{question}{1}
+栈最多容纳 3 个元素，待入栈元素依次为 $1,2,3,4,5$。允许交替执行入栈和出栈，哪个序列可以作为输出？
+\twocoloptions{$3,2,1,5,4$}{$1,5,4,3,2$}{$5,4,3,2,1$}{$4,3,2,1,5$}
+\end{question}
+
+\begin{question}{2}
+元素 $1,2,3,4$ 按该顺序进入双端队列。输入受限时只许一端入队，输出受限时只许一端出队。以下哪个排列在这两种限制下都无法得到？
+\options{1234}{4132}{4231}{4213}
+\end{question}
+
+\begin{question}{3}
+对于固定的左右子树次序，考察遍历所得序列中叶结点之间的相对顺序。哪种遍历有可能和另外三种给出不同的叶序？
+\options{先序}{中序}{后序}{层序}
+\end{question}
+
+\begin{question}{4}
+一棵二叉树的 $n$ 个结点到根的距离总和最小，树高为 $k$，根在第 1 层。以下哪个式子始终等于第 $k$ 层的结点数？
+\options{$n-2^{k-2}+1$}{$n-2^{k-1}+1$}{$n-2^k+n$}{$n-2^{k-1}$}
+\end{question}
+
+\begin{question}{5}
+从空二叉搜索树开始，依次插入 $50,72,43,85,75,20,35,45,65,30$。在生成的树中检索 30，每访问一个结点比较一次，一共比较几次？
+\options{4}{5}{6}{7}
+\end{question}
+
+\begin{question}{6}
+森林含 4 棵有序树，结点数依次为 $30,10,20,5$。用左孩子、右兄弟表示转换为一棵二叉树。二叉树的根先沿右边、再沿左边到达的结点，其子树有多少个结点？
+\options{29}{9}{25}{19}
+\end{question}
+
+\begin{question}{7}
+一个由 $n\ge 3$ 个顶点构成的无向简单环有几棵不同的生成树？
+\options{$n^2$}{$n$}{$n-1$}{1}
+\end{question}
+
+\begin{question}{8}
+带 $n$ 个顶点和 $e$ 条弧的有向图只维护出边邻接表，没有入边索引。扫描邻接表以删除所有以指定顶点为端点的弧，最坏时间量级是多少？
+\options{$O(n)$}{$O(e)$}{$O(n+e)$}{$O(ne)$}
+\end{question}
+
+\begin{question}{9}
+对有序表 $(2,10,25,35,40,65,70,75,81,82,88,100)$ 施行折半查找，区间中点向下取整。查找 75 时依次访问哪些关键字？
+\twocoloptions{$65,82,75$}{$70,82,75$}{$65,81,75$}{$65,81,70,75$}
+\end{question}
+
+\begin{question}{10}
+以序列 $(48,62,35,77,55,14,35,98)$ 建立大顶堆，从最后一个内部结点向前逐一筛选，每步通过实际交换把较大的孩子上移。若父子相等则停止筛选。建堆阶段交换了几次？
+\options{5}{6}{7}{8}
+\end{question}
+
+\begin{question}{11}
+以十进制最低位优先的稳定基数排序处理 $(05,46,13,55,94,17,42)$。仅完成第一趟后得到哪个序列？
+\twocoloptions{$05,46,13,55,94,17,42$}{$05,13,17,42,46,55,94$}{$42,13,94,05,55,46,17$}{$05,13,46,55,17,42,94$}
+\end{question}
+
+\begin{question}{12}
+在经典 CPU 性能模型中，将平均 CPI 和每周期的实际时间视为独立量。下列哪一项改变了一个周期的时长，却不会直接出现在 CPI 的定义中？
+\options{时钟频率}{系统结构}{指令集}{计算机组织}
+\end{question}
+
+\begin{question}{13}
+将 32 位整数 \texttt{12345678H} 按小端序写入四个连续字节。从最低存储地址读到最高地址，看到的字节序列是什么？
+\twocoloptions{\texttt{78 56 34 12}}{\texttt{87 65 43 21}}{\texttt{12 34 56 78}}{\texttt{21 43 65 87}}
+\end{question}
+
+\begin{question}{14}
+把位模式 \texttt{41A4C000H} 按 IEEE 754 单精度浮点数解释，数值为多少？
+\options{4.59375}{$-20.59375$}{$-4.59375$}{20.59375}
+\end{question}
+
+\begin{question}{15}
+主存按字节编址，容量为 1 MiB。直接映射 Cache 容量为 16 KiB，每块含 8 个 32 位字。字节地址 \texttt{35301H} 映射到哪个 Cache 块？块号从 0 起算。
+\options{152}{153}{154}{151}
+\end{question}
+
+\begin{question}{16}
+某地址空间使用 4 KiB 页面，下表给出完整的页框对应关系。物理地址十进制 32773 可由哪个逻辑地址经页表转换得到？
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+虚页号 & 0 & 1 & 2 & 3 & 4 & 5 \\
+页框号 & 2 & 5 & 7 & 8 & 7 & 11 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\options{32773}{42773}{12293}{62773}
+\end{question}
+
+\begin{question}{17}
+只考虑通用机器指令能明确引用的两个数据操作数，判断下列位置组合中哪些可用于二地址指令。
+\par I. 一个主存单元与一个硬件透明的 Cache 单元。
+\par II. 两个数据寄存器。
+\par III. 一个主存单元与一个数据寄存器。
+\par IV. 一个数据寄存器与一个微程序控制存储单元。
+\par V. 一个主存单元与一个外存单元。
+\options{II、III、IV}{II、III}{I、II、III}{I、II、III、V}
+\end{question}
+
+\begin{question}{18}
+某 16 位指令的第 15 至 10 位是操作码，第 9 至 8 位为寻址码 $X$，其余八位为位移 $D$。$X$ 取 \texttt{00}、\texttt{01}、\texttt{10}、\texttt{11} 时，基地址依次为 0、变址寄存器 $X_1$、变址寄存器 $X_2$、PC。设 $PC=\texttt{0234H}$、$X_1=\texttt{0037H}$、$X_2=\texttt{1122H}$，指令字 \texttt{2222H} 的有效地址是多少？
+\options{\texttt{0022H}}{\texttt{1144H}}{\texttt{1256H}}{\texttt{0059H}}
+\end{question}
+
+\begin{question}{19}
+一条 24 位水平型微指令使用字段直接编码和断定下址。四组互斥微操作各有 $5,8,14,3$ 种，每组另留一个不发命令的编码。顺序控制包括 1 位转移方式、2 位测试条件字段（3 个外部条件及 1 个保留编码）和占满剩余位的下址。控制存储器的最大规格是什么？
+\twocoloptions{$256\times24$ 位}{$30\times24$ 位}{$31\times24$ 位}{$24\times24$ 位}
+\end{question}
+
+\begin{question}{20}
+在教材对总线特性的分类中，一次并行传输所承载的数据位数属于哪一类？
+\options{物理特性}{功能特性}{电气特性}{时间特性}
+\end{question}
+
+\begin{question}{21}
+DMA 接口中专门负责发出程序中断请求的部件，承担下列哪些工作？
+\par I. 搬运数据。II. 请求总线控制权。
+\par III. 向 CPU 报告一批传输完成。IV. 对数据进行差错检测。
+\options{仅 III}{III、IV}{I、III、IV}{I、II}
+\end{question}
+
+\begin{question}{22}
+四种中断编号为 1 至 4。现用新屏蔽字改变服务优先级。屏蔽字从左到右对应编号 1 至 4，1 表示屏蔽（含屏蔽本级）。级别 1、2、3、4 的屏蔽字分别为 \texttt{1101}、\texttt{0100}、\texttt{1111}、\texttt{0101}。哪项给出了从高到低的新顺序？
+\twocoloptions{$1\to2\to3\to4$}{$3\to1\to4\to2$}{$1\to3\to4\to2$}{$2\to1\to3\to4$}
+\end{question}
+
+\begin{question}{23}
+将常见操作系统服务移出内核、改由用户态服务器提供。以下哪个目标不会自然成为这种微内核组织的优势？
+\twocoloptions{通过消除进程间通信来降低服务开销}{新增某些服务时可保留现有内核}{减小高特权代码规模}{限制部分服务故障波及其他模块}
+\end{question}
+
+\begin{question}{24}
+记录型信号量经过 28 次 $P$ 和 18 次 $V$ 后，当前计数为 0。此后只有三次 $V$，问完成后等待队列中有多少进程？
+\options{2}{0}{3}{7}
+\end{question}
+
+\begin{question}{25}
+哪个事件可能直接使当前运行进程进入阻塞状态？
+\twocoloptions{执行申请不到资源的 $P$ 操作}{调度器抢占当前进程}{时间片耗尽}{用 $V$ 操作释放资源}
+\end{question}
+
+\begin{question}{26}
+两个进程 $i=0,1$ 共享整数 \texttt{turn}。读写原子且顺序一致，两进程持续申请进入，临界区和剩余区都在有限步内结束。假设每个进程都能反复获得调度。以下代码可以保证什么？
+\begin{lstlisting}
+repeat:
+retry:
+    if turn != i: turn = i
+    if turn != i: goto retry
+    turn = 1 - i
+    critical_section()
+    turn = 0
+    remainder_section()
+\end{lstlisting}
+\twocoloptions{可能破坏互斥，也可能饥饿}{可能破坏互斥，但能保证无饥饿}{能保证互斥，但可能饥饿}{互斥和无饥饿均有保证}
+\end{question}
+
+\begin{question}{27}
+$n$ 个进程共享 $m$ 个同类互斥资源，每个进程最多需要 $w$ 个。进程可逐个申请资源并持有至结束。以下哪组参数允许形成死锁？
+\twocoloptions{$m=2,n=1,w=2$}{$m=2,n=2,w=1$}{$m=4,n=3,w=2$}{$m=4,n=2,w=3$}
+\end{question}
+
+\begin{question}{28}
+下列访问方式哪一种在大数组上可能连续探测彼此相距很远的页面，较难利用顺序访问所提供的空间局部性？
+\twocoloptions{在连续栈顶附近进出栈}{线性扫描数组}{顺序访问连续向量元素}{有序数组上的二分查找}
+\end{question}
+
+\begin{question}{29}
+正常访存需 $1\,\mu\mathrm{s}$。发生缺页时，若淘汰页干净则从触发到完成访问共需 $8\,\mu\mathrm{s}$，若淘汰页已修改则共需 $20\,\mu\mathrm{s}$。被淘汰页中有 70\% 已修改，忽略其他开销。平均访问时间最多 $2\,\mu\mathrm{s}$ 时，可接受的缺页率上限约为多少？
+\options{5.7\%}{11\%}{6.5\%}{50\%}
+\end{question}
+
+\begin{question}{30}
+一台按需分页的主机运行多个任务，CPU 利用率仅为 8\%，交换区使用率为 55\%，而交换磁盘的忙碌时间占 97\%。若根因是工作集装不进物理内存，下列哪些做法能直接缓解工作集压力？
+\par I. 扩大磁盘交换区。II. 增加物理内存。III. 增加处理器。
+\par IV. 换更快的磁盘。V. 减少同时驻留的进程。
+\options{II、III、IV}{II、V}{I、II}{II、III、V}
+\end{question}
+
+\begin{question}{31}
+磁道每圈 20 ms，沿旋转方向先后有 10 个等长块。原来 A 至 J 依次写在这些块中，现将其改为下表所示布局。按 A 至 J 顺序处理，每记录完全读入后，程序用 4 ms 处理，这段时间无法开始读取下一块。两种布局均从 A 刚到磁头时计时，改后节省多少时间？
+\begin{center}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+物理块 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+记录 & A & H & E & B & I & F & C & J & G & D \\
+\bottomrule
+\end{tabular}
+\end{center}
+\options{60 ms}{104 ms}{144 ms}{204 ms}
+\end{question}
+
+\begin{question}{32}
+按教材所述的假脱机技术，虚拟设备如何让多个进程各自获得独立使用设备的接口？
+\longoptions{直接把物理独占设备改成可同时执行多个数据流的硬件}{仅为物理设备增加通用调用名称}{用一个物理设备配合软件提供多个逻辑设备}{要求整份用户程序按设备数量拆分后加载}
+\end{question}
+
+\begin{question}{33}
+电路交换建立连接以后，与通常的存储转发相比，可能具备哪些特征？
+\par I. 中间结点的数据转发时延较小。II. 数据按发送次序交付。
+\par III. 传送前完全没有连接建立过程。IV. 为该连接保留的线路在空闲时可被其他流量充分利用。
+\options{I、II}{II、III}{I、III}{II、IV}
+\end{question}
+
+\begin{question}{34}
+把“接收”定义为检验帧后将其保留等待交付或立即交付。下列哪些协议规定接收端只接受当前期望序号的有效帧？
+\par I. 停止等待。II. 回退 $N$ 帧。III. 选择重传。
+\options{I、II}{I、III}{II、III}{I、II、III}
+\end{question}
+
+\begin{question}{35}
+存在一个待发帧，并已到了协议规定的侦听时刻。以下哪几种 CSMA 在本次侦听为空闲时就开始发送？设 $0<p<1$。
+\par I. 1-坚持。II. $p$-坚持。III. 非坚持。
+\options{仅 I}{I、III}{I、II}{I、II、III}
+\end{question}
+
+\begin{question}{36}
+主机地址为 \texttt{11.1.1.100/8}。某支持 IPv4 转发的设备有四个接口地址，掩码均为 /8。仅按与主机处在同一 IP 子网的要求，哪些可作为默认网关（候选接口均假设二层可达）？
+\par I. \texttt{11.1.1.1}；II. \texttt{11.1.2.1}；III. \texttt{12.1.1.1}；IV. \texttt{13.1.2.1}。
+\options{I、II}{I、III}{I、III、IV}{III、IV}
+\end{question}
+
+\begin{question}{37}
+转发普通单播 IPv4 数据报时，路由器将 TTL 减至 0，且允许发送 ICMP 差错报文。接下来如何处理？
+\twocoloptions{把原报文返回，发源点抑制}{继续转发，发改变路由报文}{丢弃并向源端发时间超过报文}{本地提交并发目的不可达报文}
+\end{question}
+
+\begin{question}{38}
+两个不同子网之间通过路由器和以太网通信，沿途无 NAT 或隧道。以下哪项描述正确？
+\longoptions{每跳重新指定数据报的源 IP 和目的 IP}{每跳都修改目的 IP 和下一跳 MAC 地址}{路由器为发出的帧重新确定源 MAC 和目的 MAC}{源主机广播 ARP 便可直接取得远端主机的 MAC}
+\end{question}
+
+\begin{question}{39}
+以传统三层路由器及二层交换机为背景。以下哪项关于路由的描述成立？
+\longoptions{路由器转发一定比二层交换机快}{路由选择只使用时延，而且同一目的只允许一个路径}{支持多种网络层协议的设备可分别处理各协议的转发}{纯三层转发只需查目的 MAC，便可完成下一跳选择}
+\end{question}
+
+\begin{question}{40}
+采用按轮次更新的 TCP 拥塞控制模型。初始拥塞窗口为 1，门限为 8。慢开始时，下一轮窗口为当前窗口的两倍，但上限为慢开始门限。窗口达到门限后转为拥塞避免。拥塞避免每轮加 1；在窗口为 12 的一轮发生重传超时，门限减至 6、下一轮窗口回到 1。第 12 轮的发送窗口是多少（单位为报文段）？
+\options{5}{6}{7}{8}
+\end{question}
+
+\subsection*{二、综合应用题}
+本部分有 7 题，合计 70 分。
+
+\Needspace{15\baselineskip}
+\problem{41}{10}
+下表是带权有向图各顶点的出边链。每项记作（目标顶点编号，边权），表中次序也是图搜索时的扫描次序。
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+顶点 & 邻接表 \\
+\midrule
+$V_1$ & $(2,33)\to(4,29)\to(6,25)$ \\
+$V_2$ & $(3,36)$ \\
+$V_3$ & 空 \\
+$V_4$ & $(2,30)\to(3,38)\to(5,42)$ \\
+$V_5$ & $(1,10)\to(6,18)$ \\
+$V_6$ & 空 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 根据邻接表画出带权有向图。
+\item 从 $V_1$ 出发给出 BFS 序列和 BFS 树。
+\item 从 $V_1$ 出发给出 DFS 树。
+\item 求 $V_1$ 到 $V_3$ 的最短路径及长度。
+\item 去掉所有弧的方向但保留其权重。从 $V_1$ 开始用 Prim 算法构造最小生成树，写出选边次序。
+\end{enumerate}
+
+\problem{42}{12}
+二叉树用左右孩子指针存储，根位于第 1 层。给定 $k>1$，求恰好位于第 $k$ 层的叶结点数。说明设计思路，给出结点类型与带关键注释的 C 或 C++ 算法，并说明复杂度。
+
+\problem{43}{11}
+按照 IEEE 754 单精度保存 $x=-68$ 和 $y=-8.25$，二者的位串分别放入 A、B 寄存器。单精度加法 $x+y$ 和减法 $x-y$ 的结果分别写入 C、D。给出四个寄存器的 32 位十六进制表示，并说明加减过程如何对阶、规格化。
+
+\Needspace{10\baselineskip}
+\problem{44}{12}
+一条四级流水线依次完成取指、译码并读寄存器、运算、写回。各阶段的组合逻辑延迟为 100 ns、100 ns、80 ns 和 50 ns，忽略流水寄存器开销。考察相邻发出的两条指令：
+\begin{lstlisting}
+ADD R1, R2, R3     # R1 = R2 + R3
+SUB R4, R1, R5     # R4 = R1 - R5
+\end{lstlisting}
+\begin{enumerate}[label=（\arabic*）]
+\item 设计统一的时钟周期。
+\item 若寄存器文件在写回结束后的下一拍才可读到结果，并且没有旁路，SUB 的译码及读数最少要延后几拍？
+\item 若只允许从 ADD 的运算级向下一拍的译码取数级旁路，该级最少还要延后几拍？列出相应流水时序。
+\end{enumerate}
+
+\problem{45}{8}
+两岸之间只有一条绳索。同向的多只猴子可以同时通过，不同方向的猴子一旦同时进入便无法互相越过。每次通过本身可在有限时间完成。用 $P,V$ 操作给出两个方向的通行协议，列出初值，说明它为何避免对向相遇和协议内部死锁。
+
+\Needspace{18\baselineskip}
+\problem{46}{8}
+一种按字节编址的机器用 32 位逻辑地址，高半字为段号，低半字为段内偏移。下表列出各段基址、长度和访问权限，数值均为十六进制。
+\begin{center}
+\begin{tabular}{l*{8}{c}}
+\toprule
+段号 & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+\midrule
+基址 & \texttt{10000} & \texttt{11900} & \texttt{11D00} & \texttt{00000} & \texttt{11F00} & \texttt{00000} & \texttt{00000} & \texttt{13000} \\
+长度 & \texttt{18C0} & \texttt{03FF} & \texttt{01FF} & \texttt{0000} & \texttt{1000} & \texttt{0000} & \texttt{0000} & \texttt{0FFF} \\
+权限 & 只读 & 只读 & 读写 & 禁止 & 读写 & 禁止 & 禁止 & 读写 \\
+\bottomrule
+\end{tabular}
+\end{center}
+代码位于第 0 段，取指算作读取。以下代码左栏是逻辑地址（十六进制）。压入每个值都要先将 SP 减 4，再写入四字节。调用指令压入下一条指令的逻辑地址，然后将 PC 改为子程序入口。汇编使用目的操作数在前的次序。
+\begin{lstlisting}
+0240    push [10108H]      # push x
+0244    call sin
+0248    ...
+...
+0360    mov r2, [sp+4]    # sin
+0364    ...
+0368    ret
+\end{lstlisting}
+\Needspace{6\baselineskip}
+\begin{enumerate}[label=（\arabic*）]
+\item 变量 $x$ 在逻辑地址 \texttt{10108H}，计算其物理地址。
+\item 执行第一条指令前，$\mathrm{SP}=\texttt{70FF0H}$。计算 $x$ 的值压到的物理地址。
+\item 继续执行调用指令，写出压栈值、执行后的 SP 和 PC。
+\item 说明子程序首条指令读到的内容及其用途。
+\end{enumerate}
+
+\Needspace{16\baselineskip}
+\problem{47}{9}
+本机向 \texttt{192.168.0.101} 发出一次分片后的 ICMP Echo Request。同一时间采集到下列 6 个发出方向的 IPv4 报文。列出的是报文的前 40 B，字节按网络次序排列。
+\begin{center}
+\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+编号 & 报文前缀（十六进制） \\
+\midrule
+1 & \texttt{45 00 05 DC\enspace8F 04 20 00\enspace39 01 4B 52\enspace C0 A8 00 15} \\
+  & \texttt{C0 A8 00 65\enspace08 00 32 7E\enspace04 00 C1 04\enspace61 62 63 64} \\
+  & \texttt{65 66 67 68\enspace69 6A 6B 6C} \\
+2 & \texttt{45 00 02 80\enspace8F F9 00 00\enspace71 01 37 1D\enspace C0 A8 00 15} \\
+  & \texttt{C0 A8 00 01\enspace08 00 AF 7D\enspace04 00 CE 04\enspace61 62 63 64} \\
+  & \texttt{65 66 67 68\enspace69 6A 6B 6C} \\
+3 & \texttt{45 00 00 58\enspace8F FA 40 00\enspace80 06 E9 DA\enspace C0 A8 00 15} \\
+  & \texttt{C0 A8 00 02\enspace04 2E 00 16\enspace98 DE BE B3\enspace AC 74 A0 86} \\
+  & \texttt{50 18 3B 08\enspace BC F5 00 F5} \\
+4 & \texttt{45 00 05 DC\enspace8F 04 20 B9\enspace39 01 4A 99\enspace C0 A8 00 15} \\
+  & \texttt{C0 A8 00 65\enspace61 62 63 64\enspace65 66 67 68\enspace69 6A 6B 6C} \\
+  & \texttt{6D 6E 6F 70\enspace71 72 73 74} \\
+5 & \texttt{45 00 05 9B\enspace8F 04 01 72\enspace39 01 6A 21\enspace C0 A8 00 15} \\
+  & \texttt{C0 A8 00 65\enspace69 6A 6B 6C\enspace6D 6E 6F 70\enspace71 72 73 74} \\
+  & \texttt{75 76 77 61\enspace62 63 64 65} \\
+6 & \texttt{45 00 00 58\enspace8F 05 40 00\enspace80 06 E9 CF\enspace C0 A8 00 15} \\
+  & \texttt{C0 A8 00 79\enspace04 2E 00 16\enspace98 DE BF 43\enspace AC 74 E1 A6} \\
+  & \texttt{50 18 3F D0\enspace17 1A 00 00} \\
+\bottomrule
+\end{tabular}
+\end{center}
+IPv4 首部前 20 B 依次由版本与首部长度（同占 1 B）、服务字段（1 B）、总长度（2 B）、标识（2 B）、标志与片偏移（同占 2 B）、TTL（1 B）、协议（1 B）、首部校验和（2 B）、源地址（4 B）、目的地址（4 B）组成。
+\begin{enumerate}[label=（\arabic*）]
+\item 识别属于该次测试的分片，写出根据。
+\item 求本机 IP 地址和这些分片的 TTL。
+\item 确定最后一个分片。求分片前的 IPv4 净荷长度和总长度。
+\end{enumerate}
