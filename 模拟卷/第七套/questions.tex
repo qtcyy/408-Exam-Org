@@ -1,0 +1,345 @@
+\subsection*{一、单项选择题}
+本部分有 40 题，每题 2 分，合计 80 分。每题选出一项。
+
+\begin{question}{1}
+正整数 $n$ 表示输入规模。某算法先置 $i=n^2$，再反复令 $i\gets\lfloor i/2\rfloor$，直到 $i=1$。假定乘法结果可表示且每次整数运算耗时为常数，算法的最紧渐近上界是哪一项？
+\options{$O(\log n)$}{$O(n)$}{$O(\sqrt n)$}{$O(n^2)$}
+\end{question}
+
+\begin{question}{2}
+四个互异元素按 $1,2,3,4$ 的顺序进入同一栈，入栈与出栈可交错。哪组数不可能依次成为第 2 个、第 4 个出栈的元素？
+\options{$2,4$}{$2,1$}{$4,3$}{$3,4$}
+\end{question}
+
+\begin{question}{3}
+函数 $f$ 满足 $f(x)=x f(x-1)$（$x>0$），在 $x\leq0$ 时返回 2。计算 $f(f(1))$。
+\options{2}{4}{8}{递归无法终止}
+\end{question}
+
+\begin{question}{4}
+给定四个互异关键字，从空树开始按任意顺序向二叉搜索树插入。最终能有多少种不同的树形？
+\options{4}{6}{10}{14}
+\end{question}
+
+\begin{question}{5}
+向空 AVL 树依次插入 $27,16,75,38,51$。第一次失衡时，从插入位置往根检查，最先遇到的失衡结点是哪个？
+\options{27}{38}{51}{75}
+\end{question}
+
+\begin{question}{6}
+下列各类结构中，哪些保证所有非叶结点恰有两个孩子？
+\par I. 完全二叉树；II. 满二叉树；III. 平衡二叉树。
+\par IV. 按二叉合并构造的哈夫曼树；V. 二叉搜索树。
+\options{II、IV}{I、III}{II、IV、V}{II、III、IV}
+\end{question}
+
+\begin{question}{7}
+用标准的 $0$--$1$ 邻接矩阵表示一个简单无向图。若图有 $n$ 个顶点和 $e$ 条边，矩阵里有几个零？
+\options{$e$}{$2e$}{$n^2-e$}{$n^2-2e$}
+\end{question}
+
+\begin{question}{8}
+以活动为边建立工程网络，用最长路径长度表示工期。以下哪个判断成立？
+\longoptions{缩短任意一项关键活动一定缩短工期}{单独延长一项当前关键路径上的活动 $\Delta t$，则工期恰好增加 $\Delta t$}{关键活动的工期只要变化，关键路径的集合一定变化}{现有各条关键路径等量缩短后，原来的关键路径一定仍然关键}
+\end{question}
+
+\begin{question}{9}
+在线性探测散列表的常见教材模型中，下列说法有多少项错误？
+\par I. 冲突处理策略不会影响平均查找长度。
+\par II. 查到非空槽位后，通常仍要对关键字做比较。
+\par III. 按教材的平均查找长度近似公式，装填因子固定时，扩大表长本身必然增加成功查找的平均长度。
+\par IV. 删除任意关键字时，直接把对应槽位改为空即可。
+\options{1}{2}{3}{4}
+\end{question}
+
+\begin{question}{10}
+采用升序排序。冒泡每趟从左向右把最大的剩余元素送到右端，选择每趟把最小的剩余元素选到左端。下列哪个算法可能在两趟之后得到 $(2,1,4,9,8,10,6,20)$？快速排序以完成一次非空分区为一趟。
+\options{快速排序}{冒泡排序}{简单选择}{直接插入}
+\end{question}
+
+\begin{question}{11}
+下图是一个小顶堆。删去根结点 11，用末尾元素补位后向下调整，70 最终会落在哪个标记位置？
+\begin{center}
+\begin{tikzpicture}[x=12mm,y=10mm,v/.style={circle,draw,minimum size=6mm,inner sep=0pt},m/.style={v,fill=black!13}]
+\node[v] (n1) at (0,3) {11};
+\node[m,label=left:A] (n2) at (-2.1,2) {25};
+\node[m,label=right:E] (n3) at (2.1,2) {20};
+\node[v] (n4) at (-3.2,1) {26};
+\node[v] (n5) at (-1.05,1) {35};
+\node[v] (n6) at (1.05,1) {33};
+\node[m,label=right:D] (n7) at (3.2,1) {37};
+\node[v] (n8) at (-3.75,0) {46};
+\node[m,label=below:B] (n9) at (-2.65,0) {44};
+\node[v] (n10) at (-1.6,0) {60};
+\node[v] (n11) at (-.5,0) {45};
+\node[m,label=below:C] (n12) at (.5,0) {42};
+\node[v] (n13) at (1.6,0) {70};
+\draw (n1)--(n2) (n1)--(n3) (n2)--(n4) (n2)--(n5) (n3)--(n6) (n3)--(n7)
+(n4)--(n8) (n4)--(n9) (n5)--(n10) (n5)--(n11) (n6)--(n12) (n6)--(n13);
+\end{tikzpicture}
+\end{center}
+\par A. A 处\qquad B. B 处\qquad C. C 处\qquad D. D 处\qquad E. E 处
+\end{question}
+
+\begin{question}{12}
+冯·诺依曼模型下，指令和数据存于同一主存。哪个部件在取指和执行阶段分别组织取指令、取操作数？
+
+\options{系统总线}{控制器}{微程序控制存储器}{运算器}
+\end{question}
+
+\begin{question}{13}
+将十进制整数 $-1088$ 保存为 16 位补码。此位串算术右移 4 位后，对应哪一个十六进制数？
+\options{\texttt{FBC0H}}{\texttt{FFBCH}}{\texttt{0FBCH}}{\texttt{87BCH}}
+\end{question}
+
+\begin{question}{14}
+关于 IEEE 754 二进制浮点格式中的零，下列哪项正确？
+\longoptions{只要发生下溢，处理器一定暂停等待人工处理}{零的阶码字段全为 0，尾数字段也全为 0}{零属于规格化浮点数}{有限非零数只要阶码字段全为 0，尾数字段也一定全为 0}
+\end{question}
+
+\begin{question}{15}
+某直接映射 Cache 有 64 行，主存容量为 Cache 数据容量的 4096 倍，主存块和 Cache 行的数据大小相同。目录每行保存标记和 1 位有效位，忽略脏位等其他状态位。目录总共需要多少位？
+\options{$6\times4097$}{$64\times12$}{$6\times4096$}{$64\times13$}
+\end{question}
+
+\begin{question}{16}
+按顺序访问虚页 $0,1,2,4,2,3,0,2,1,3,2,3,0,1,4$。系统有三个初始为空的页框，采用 FIFO 置换。页面命中率约为多少？
+\options{$20\%$}{$26.7\%$}{$15\%$}{$50\%$}
+\end{question}
+
+\begin{question}{17}
+寄存器 $R$ 的值是 200。内存单元 $M[200]$ 与 $M[300]$ 的值分别是 300 和 400。以下哪些方式实际读得操作数 200？
+\par I. 直接寻址，地址字段为 200。
+\par II. 以 $R$ 做寄存器间接寻址。
+\par III. 一次存储器间接寻址，地址字段为 200。
+\par IV. 直接以 $R$ 为操作数寄存器。
+\options{I、IV}{II、III}{III、IV}{仅 IV}
+\end{question}
+
+\begin{question}{18}
+在将条件码寄存器归入处理器状态部件的教材划分中，以下哪项不划入控制器？
+\options{指令寄存器}{程序计数器}{程序状态字寄存器}{时序产生电路}
+\end{question}
+
+\begin{question}{19}
+取指、分析和执行三段各耗时 $t$。每拍最多进入一条指令，忽略冲突和额外开销。从空流水开始连续处理 10 条指令，直到最后一条完成共需多久？
+\options{$8t$}{$10t$}{$12t$}{$14t$}
+\end{question}
+
+\begin{question}{20}
+总线数据宽度为 32 位，工作频率为 500 MHz。每交付一个 32 位字占用 5 个连续时钟周期。以十进制 MB 为单位，吞吐率是多少？
+\options{200 MB/s}{400 MB/s}{600 MB/s}{800 MB/s}
+\end{question}
+
+\begin{question}{21}
+磁盘以中断方式每次向 CPU 交付 16 位数据，速率为 $50\,000$ 字节每秒，每次中断及传送占 100 个 CPU 周期。CPU 主频 50 MHz。处理磁盘数据所占的 CPU 时间比例是多少？
+\options{$5\%$}{$10\%$}{$15\%$}{$20\%$}
+\end{question}
+
+\begin{question}{22}
+单核、单发射 CPU 和一个 I/O 通道的系统中，通道先由 CPU 启动。随后 CPU 执行其他程序，通道负责驱动外设完成物理读写。以下哪项正确？
+\longoptions{CPU 此时可以在同一物理核心上真正并行执行两个标量程序}{通道的启动和完成处理都可以不经 CPU 参与}{外设进行实际读写时，CPU 可以执行另一项计算}{通道所接的全部设备在任何情况下都可同时传输}
+\end{question}
+
+\begin{question}{23}
+应用程序需要从磁盘文件读出 20 条记录。其运行库通常通过操作系统的哪一类程序接口请求读文件？
+\options{系统调用}{图形菜单}{内核内部原语}{命令行交互}
+\end{question}
+
+\begin{question}{24}
+多个用户线程共享一个内核可见的执行实体。一个线程发起阻塞式系统调用，且运行库没有用异步机制替代它。结果是什么？
+\twocoloptions{同进程的其他线程照常执行}{同进程的其他线程也暂时无法运行}{调用线程被撤销}{整个进程被撤销}
+\end{question}
+
+\begin{question}{25}
+多个进程具有可并行推进的工作。下列哪项会影响它们实际获得 CPU 的先后及相对推进速度？
+\twocoloptions{只由进程源代码布局决定}{进程内部代码可以预定全部外部执行时刻}{系统采用的进程调度策略}{只由创建时刻固定下来}
+\end{question}
+
+\begin{question}{26}
+二元信号量用于保护一个初始无人占用的临界区，另有一个信号量用于同步。两者的初值通常如何确定？
+\twocoloptions{0 和 1}{1 和 0，所有同步场景皆如此}{1 和 1，所有同步场景皆如此}{互斥量为 1，同步量由初始条件决定}
+\end{question}
+
+\begin{question}{27}
+用户内存从 126 KiB 开始，共 386 KiB，初始全空。空闲表按地址递增排列，使用首次适应，从选中分区的高端切割，释放后合并相邻空闲区。依次为作业 1、2、3 申请 80、56、120 KiB；释放作业 1 和 3；再为作业 4、5 申请 156、81 KiB。处理完毕时最小的空闲区多大？
+\options{12 KiB}{13 KiB}{89 KiB}{56 KiB}
+\end{question}
+
+\begin{question}{28}
+关于置换算法和工作集，哪些说法正确？
+\par I. 增加 FIFO 的页框数量有时反而增加缺页次数。
+\par II. LRU 也可能出现这种反常现象。
+\par III. 工作集只要属于虚拟地址空间，即可保证无需从磁盘调入。
+\par IV. 工作集驻留在主存有助于减少频繁缺页。
+\options{I、III}{I、IV}{II、III}{II、IV}
+\end{question}
+
+\begin{question}{29}
+以下哪些情况可在请求分页的访存地址转换期间导致处理器异常？
+\par I. 地址超出其合法范围；II. 合法页面尚未驻留。
+\par III. 所请求的访问权限不足；IV. 无关进程的一次内存分配因可用空间不足而失败。
+\options{I、II}{I、II、III、IV}{仅 II}{I、II、III}
+\end{question}
+
+\begin{question}{30}
+考虑操作系统按文件块建立的磁盘索引。以下哪项正确？
+\longoptions{每个文件块的索引项都必须包含文件正文中记录的检索关键字}{索引分配可以先根据文件元数据定位索引块，再找目标数据块}{三级索引和目标数据块均未缓存时，从已知根索引块地址开始只需读盘三次}{无论顺序还是随机读，索引分配总比连续分配更快}
+\end{question}
+
+\begin{question}{31}
+磁盘文件的物理分配方式通常由哪些因素决定？
+\options{应用本身}{仅介质种类}{仅外存容量}{存储设备和操作系统的文件系统}
+\end{question}
+
+\begin{question}{32}
+设备使用程序中断 I/O，且每传一个字就由 CPU 进入一次中断服务。哪项描述符合这种实现？
+\longoptions{设备准备数据时 CPU 必须持续轮询}{含多个字的块通常需要 CPU 多次进入该中断服务}{响应中断的第一步一定是把整个 PCB 写回内存}{CPU 在设备准备数据的期间无法做其他计算}
+\end{question}
+
+\begin{question}{33}
+在 OSI 的分层中，主要承担端到端传输，并可向上提供流量控制和可靠交付的是哪层？
+\options{数据链路层}{网络层}{传输层}{会话层}
+\end{question}
+
+\begin{question}{34}
+发送窗口容量为 4。发送方已发至 3 号帧，累计确认表明 2 号及之前各帧均已收到，3 号仍未确认。在没有新确认到来前，还能再发送几帧？
+\options{2}{3}{4}{1}
+\end{question}
+
+\begin{question}{35}
+关于经典 CSMA 坚持策略，哪些说法有误？
+\par I. 非坚持型发现忙就等待随机时间再监听，这会杜绝介质空闲浪费。
+\par II. 1-坚持型发现介质转为空闲便立即发送，可避免所有同时等待站之间的冲突。
+\par III. $p$-坚持型即使发现空闲，也必须放弃当前及下一发送时隙。
+\par IV. 在等待的站看到空闲时，1-坚持型会立即尝试发送。
+\options{I、II、III}{II、III}{I、II、IV}{II、IV}
+\end{question}
+
+\begin{question}{36}
+传统半双工以太网采用 CSMA/CD。下面哪个参数不由其最坏冲突检测往返时间直接限定？
+\longoptions{最迟检测到一次冲突的时刻}{为及时检测冲突而规定的最小帧长}{标准规定的最大帧长}{碰撞在正常时限内形成的碎片长度上界}
+\end{question}
+
+\begin{question}{37}
+路由接口地址是 \texttt{172.16.7.131/26}。其所在子网的定向广播地址是什么？
+\twocoloptions{\texttt{172.16.7.191}}{\texttt{172.16.7.129}}{\texttt{172.16.7.255}}{\texttt{172.16.7.252}}
+\end{question}
+
+\begin{question}{38}
+IPv4 数据报采用普通逐跳转发，既无源路由也无集中式路径信息。默认发出方和中间转发设备通过所用的转发表项，能否获知数据报后续经过的每一跳？
+\longoptions{两者都能由本地表项获知完整路径}{只有源主机能够获知完整路径}{只有中间路由器能够获知完整路径}{两者通常都只为本次转发选择下一跳}
+\end{question}
+
+\begin{question}{39}
+TCP 一端发出 FIN，且协议的其他条件允许连接继续工作。FIN 对数据方向有什么含义？
+\longoptions{立即终止整个双向连接}{发送方已结束自身的发送方向，仍可从对端接收数据}{两个方向都立刻无法发送}{用该报文重新建立连接}
+\end{question}
+
+\begin{question}{40}
+以下哪个字段出现在 TCP 首部中，但无对应的 UDP 首部字段？
+\options{源端口}{目的端口}{序号}{校验和}
+\end{question}
+
+\subsection*{二、综合应用题}
+本部分有 7 题，合计 70 分。
+
+\problem{41}{9}
+整数 $1,2,\ldots,n$ 按此顺序进同一个栈，允许随时弹出栈顶。建立合法出栈排列与 $n$ 个结点的有序二叉树形状之间的一一对应。解释对应为什么可逆，并列出 $n=3$ 的全部例子。
+
+\Needspace{13\baselineskip}
+\problem{42}{15}
+一棵二叉树用含数据和两个孩子指针的结点保存。要求判断每个结点两棵子树的高度差绝对值是否都不超过 1。下图是一个符合条件的例子。说明算法设计，用 C 或 C++ 给出关键步骤，并分析开销。
+\begin{center}
+\begin{tikzpicture}[x=12mm,y=8mm,v/.style={draw,minimum size=6mm,inner sep=1pt}]
+\node[v] (n1) at (0,3) {1};
+\node[v] (n2) at (-1.6,2) {2};
+\node[v] (n3) at (1.6,2) {3};
+\node[v] (n4) at (-2.35,1) {4};
+\node[v] (n5) at (-.85,1) {5};
+\node[v] (n6) at (2.35,1) {6};
+\node[v] (n7) at (-1.4,0) {7};
+\draw (n1)--(n2) (n1)--(n3) (n2)--(n4) (n2)--(n5) (n3)--(n6) (n5)--(n7);
+\end{tikzpicture}
+\end{center}
+
+\Needspace{12\baselineskip}
+\problem{43}{10}
+计算机按字编址，指令占一个字。当前指令位于 \texttt{1F05H}，其地址字段为 \texttt{001AH}，变址寄存器内容为 \texttt{23A0H}。以下是计算所需的部分内存内容，数值均用十六进制表示。
+\begin{center}
+\begin{tabular}{l*{5}{c}}
+\toprule
+字地址 & \texttt{001AH} & \texttt{1F05H} & \texttt{1F1FH} & \texttt{23A0H} & \texttt{23BAH} \\
+\midrule
+内容 & \texttt{23A0H} & \texttt{2400H} & \texttt{2500H} & \texttt{2600H} & \texttt{1748H} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 按变址寻址从内存取数，得到什么？
+\item 按一次存储器间接寻址取数，得到什么？
+\item 取指后 PC 自增 1，相对转移按更新后的 PC 加上有符号位移计算目标。求给定位移对应的目标。若目标是 \texttt{23A0H}，应改用什么位移？
+\end{enumerate}
+
+\Needspace{15\baselineskip}
+\problem{44}{13}
+下图流水线从空状态开始，4 条指令按 100 ns 的间隔依次进入。各指令都经过 Cache1、Cache2、A、一个空闲的 B 单元、C。三个 B 单元功能相同，第 4 条可复用 B1。
+\begin{center}
+\begin{tikzpicture}[x=18mm,y=8mm,>=Latex,v/.style={draw,minimum width=14mm,minimum height=6mm}]
+\node[v,label=above:{\small 100 ns}] (c1) at (0,0) {Cache1};
+\node[v,label=above:{\small 100 ns}] (c2) at (1.35,0) {Cache2};
+\node[v,label=above:{\small 100 ns}] (a) at (2.7,0) {A};
+\node[v] (b1) at (4.15,1.05) {B1};
+\node[v] (b2) at (4.15,0) {B2};
+\node[v] (b3) at (4.15,-1.05) {B3};
+\node[v,label=above:{\small 100 ns}] (c) at (5.6,0) {C};
+\draw[->] (c1)--(c2);
+\draw[->] (c2)--(a);
+\foreach \b in {b1,b2,b3}{\draw[->] (a.east)--(\b.west);\draw[->] (\b.east)--(c.west);}
+\node[below,font=\small] at (b3.south) {各 300 ns};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 画出指令与各部件的时空占用图。
+\item 计时从首条进入 Cache1 开始，到末条离开 C 结束。求实际吞吐率和工作总面积占所有物理部件可用总面积的比例。
+\end{enumerate}
+
+\Needspace{13\baselineskip}
+\problem{45}{7}
+余额初值为 0。一次存款或取款都把共享余额读到局部变量，增减 10，再把局部结果写回。把读取和写回分别视为不可分割的操作，两次更新的各步允许交错。
+\begin{enumerate}[label=（\arabic*）]
+\item 两笔存款已经做完，第三笔存款与一笔取款并发。列出结束时可能的余额并说明对应交错。
+\item 用 $P$、$V$ 操作保护这两种更新，说明初值和临界区。
+\end{enumerate}
+
+\Needspace{14\baselineskip}
+\problem{46}{7}
+一个 460 B 的程序采用请求分页，页面大小为 100 B。其访问字节地址依次为
+\[
+10,\ 11,\ 104,\ 170,\ 73,\ 309,\ 185,\ 245,\ 246,\ 434,\ 458,\ 364.
+\]
+系统没有快表，进程获配两个初始为空的页框。
+\begin{enumerate}[label=（\arabic*）]
+\item 从触发时机和恢复方式两方面比较缺页异常与一般外部中断。
+\item 分别求 FIFO、LRU 的缺页次数。
+\item 每次主存访问耗时 10 ms。发现缺页后，平均处理耗时为 25 ms，不含此前失败的查表和随后重试。按一级内存页表查址，要求平均访问时间不超过 22 ms，求缺页率上限。
+\end{enumerate}
+
+\Needspace{15\baselineskip}
+\problem{47}{9}
+A、B、C、D 位于同一以太网广播域，没有 VLAN 隔离或过滤。四台主机都使用 /27 掩码，地址如下。
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+主机 & A & B & C & D \\
+\midrule
+IPv4 & \texttt{192.155.28.112} & \texttt{192.155.28.120} & \texttt{192.155.28.135} & \texttt{192.155.28.202} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 哪些主机可直接进行 IP 单播？哪些组合需要三层转发？标出各自的子网前缀和子网内主机号，并画出可行的连接示意。
+\item 新主机 E 加入同一链路并采用相同掩码。若要求与 D 直接单播，E 可以使用哪些地址？
+\item 把 A 改为 \texttt{192.155.28.168}，仍保持 /27 且不移动接线。求 A 所在子网的定向广播地址及 IPv4 有限广播地址。A 发往有限广播地址时，B、C、D 中谁能在链路层收到该帧？
+\item 保留 IPv4 地址且仍在同一以太网时，如何统一修改掩码，使四台主机可直接单播？
+\end{enumerate}
