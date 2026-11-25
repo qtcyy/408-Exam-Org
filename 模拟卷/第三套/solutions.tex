@@ -1,0 +1,300 @@
+\subsection*{一、单项选择题}
+
+\begin{center}
+\small
+\begin{tabular}{l*{10}{c}}
+\toprule
+题号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+答案 & A & C & A & B & D & D & D & C & D & B \\
+\midrule
+题号 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\
+答案 & A & A & A & D & C & C & C & D & C & A \\
+\midrule
+题号 & 21 & 22 & 23 & 24 & 25 & 26 & 27 & 28 & 29 & 30 \\
+答案 & C & D & D & D & A & B & C & C & A & C \\
+\midrule
+题号 & 31 & 32 & 33 & 34 & 35 & 36 & 37 & 38 & 39 & 40 \\
+答案 & A & D & C & B & D & B & B & A & A & C \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\solution{1}{A}
+执行 $k$ 次乘法后，$i=2\cdot 3^k$。达到退出阈值所需的 $k$ 与 $\log n$ 同阶，而每次迭代为常数开销。
+
+\solution{2}{C}
+可能的五个出栈串是 \texttt{t3\_}、\texttt{t\_3}、\texttt{3t\_}、\texttt{3\_t}、\texttt{\_3t}。除去以数字开头的两个，剩三个。若先弹出下划线，其下的 \texttt{3} 会比 \texttt{t} 先出栈。
+
+\solution{3}{A}
+右括号使加号出栈并去掉配对的左括号。之后的乘号优先级高于栈底减号，直接压栈。读取 $E$ 会输出操作数而不改动栈。
+
+\solution{4}{B}
+每个结点至多有两个孩子，故出度的最大值至多为 2。单结点树和任意单链树分别给出度为 0 和 1 的例子。
+
+\solution{5}{D}
+如果一个结点有左子树，该结点与其左子树根在前序和中序序列中的相对位置相反。没有左子树的树在两种遍历中都按从根向右的顺序访问，单根属于这种情形。
+
+\solution{6}{D}
+先序从根开始，并不排序。BST 要求约束覆盖整个左右子树，例如 10 的左孩子为 5、5 的右孩子为 12 时，直接父子关系虽满足条件，但 12 仍落在 10 的左子树。新结点是叶子却可落在较浅一侧。删去根 2 再插回，在含 1、2、3 的三结点 BST 中也未必恢复原状。
+
+\solution{7}{D}
+设度为 2 的有 $x$ 个。度数和为两倍边数，因此 $5\cdot4+4\cdot3+2x=46$，解得 $x=7$，总数为 $5+4+7=16$。
+
+\solution{8}{C}
+依表向深处走，前三步是 $1\to3\to4$。在 4 先尝试 2，在 2 跳过已访问的 4，再访问 5。因此顺序为 $1,3,4,2,5$。
+
+\solution{9}{D}
+叶层齐平是 B 树的平衡条件。叶结点没有非空子树，内部结点也可以存放要查找的关键字。只有分裂传播到根并生成新根时，树才增高。
+
+\solution{10}{B}
+从右侧先找到 25 填到首位；从左侧找到 32 填它留下的坑。之后从右侧找到 12，把 12 放到 32 留下的位置。两端碰头时，把 28 放在第 4 位。
+
+\solution{11}{A}
+快速排序在枢轴两侧产生独立子问题，归并排序的待归并子序列可以分别排序，希尔排序在同一增量下的各组可分别做插入排序。选择和堆排序的常规流程是依次确定一个元素；最低位优先基数排序依靠依次完成的分配与收集。
+
+\solution{12}{A}
+通常用整数数据通路与寄存器的典型宽度来描述处理器位数。外部地址总线及可运行的系统还要看实际架构和实现。
+
+\solution{13}{A}
+转换后的 16 位无符号模式仍为 \texttt{A1B6H}，逻辑右移一位为 \texttt{50DBH}。大端格式把 \texttt{50} 放在较低地址。
+
+\solution{14}{D}
+补码可以连同符号位参加运算。浮点乘除一般对指数分别做加减，对有效数做乘除及规格化；加减法也需要对有效数运算。结果符号由其符号位表达。
+
+\solution{15}{C}
+四片并行组成一个 $8\,\mathrm K\times32$ 位的组，共需要四组。组跨度是 \texttt{2000H} 个字，\texttt{41F0H} 在 \texttt{4000H} 至 \texttt{5FFFH} 的一组。
+
+\solution{16}{C}
+共有 $2^{17}/(2^4\cdot 8)=2^{10}$ 组。去掉低 4 位块内偏移和其上 10 位组号，等价于将地址右移 14 位，结果是 \texttt{048DH}。
+
+\solution{17}{C}
+基准地址是 \texttt{2002H}。8 位 \texttt{F7H} 表示 $-9$，相加得到 \texttt{1FF9H}。网页题干的位移缺失负号，本卷用补码字节明确编码。
+
+\solution{18}{D}
+按字寻址，取完双字指令后的下一指令在 \texttt{1002H}，这是压栈的返回地址。只压入一个字，所以新 SP 为 \texttt{00FFH}。
+
+\solution{19}{C}
+第一拍装入 MAR，第二拍读存储器至 MDR 并同时递增 PC，第三拍从 MDR 装入 IR。MAR、MDR 与 IR 之间的数据依赖限制了这三步。
+
+\solution{20}{A}
+第一次读操作由地址线选定读取位置，读出的位模式与普通数据一样走数据总线。随后才把该位模式用作第二次访存的地址。
+
+\solution{21}{C}
+每秒理论数据量等于每次传输的字节数乘以每秒传输次数。它们分别取决于数据位宽、总线频率与每时钟传输次数。
+
+\solution{22}{D}
+中断有硬件响应和软件服务例程。DMA 需要软件初始化及专用控制器搬运，通道需要软件设定任务并由通道硬件组织 I/O。查询则是 CPU 运行程序主动轮询。
+
+\solution{23}{D}
+更换哪一页由操作系统选择。中断请求与响应、时钟节拍、访存时的地址转换分别依赖控制器、定时硬件和地址转换硬件。
+
+\solution{24}{D}
+题目规定有可运行的进程便调度执行，因此 CPU 空闲只可能发生在没有就绪进程时。其余三项均有一个运行进程。
+
+\solution{25}{A}
+两进程的实际服务区间如下，单位为毫秒。A 在 45 至 50 等待 I/O1；B 在 90 至 100 等待 CPU，在 110 至 120 等待 I/O2。
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+资源 & A 的服务区间 & B 的服务区间\\
+\midrule
+CPU & $20$--$45$，$80$--$100$，$120$--$140$ & $0$--$20$，$50$--$70$，$100$--$110$，$140$--$185$\\
+I/O1 & $50$--$80$，$140$--$170$ & $20$--$50$\\
+I/O2 & $100$--$120$ & $70$--$90$，$120$--$140$\\
+\bottomrule
+\end{tabular}
+\end{center}
+所以 A 在 170 完成，比 B 的 185 早。
+
+\solution{26}{B}
+被冲毁的桥当前无法作为通行资源。其他三项可以把停滞归结为互相占用对方继续执行所需的空间或物品。
+
+\solution{27}{C}
+脏位保存页面自装入起是否被写过的信息。置换所选页面时，只有其内容发生过修改才需要写回。
+
+\solution{28}{C}
+最佳适应依次从 250、450、200、600 KiB 的块中取空间。首次适应和循环首次适应都在前两次用掉 450 和 600 KiB 的大块，无法满足最后一次；最坏适应同样会过早切分这两个大块。
+
+\solution{29}{A}
+页大小为 $128\,\mathrm{KiB}/32=4096$ B。虚页 3 对应页框 6，地址为 $6\cdot4096+70=24646$。
+
+\solution{30}{C}
+每个盘块装 $\lfloor512/100\rfloor=5$ 条完整记录。第 22 条在第 5 块。隐式链接只能逐块读取后继位置，所以从第一块开始共读五块。
+
+\solution{31}{A}
+驱动程序知道设备寄存器的位置及位定义，可以直接检查设备的状态。设备无关层使用驱动提供的一致接口。
+
+\solution{32}{D}
+管线自空缓冲区开始，需要完整跑完首块的 $T_1+T_2+T_3$；后续相邻两块的出结果时间相差 $\max(T_1,T_3)$。从第 1 块到第 $n$ 块共 $n-1$ 个间隔。
+
+\solution{33}{C}
+分层把相关功能组织到同层，经相邻层接口逐层使用下层服务。层的职责与对外接口并不规定内部用什么算法实现。
+
+\solution{34}{B}
+数字中继器在物理层恢复波形后转发信号。网桥和路由器分别依据数据链路层和网络层的信息转发。
+
+\solution{35}{D}
+未确认帧数至多为 $W_t=n-W_r\le n-1$，I 错。对于 $k$ 位序号，GBN 最大发送窗口为 $2^k-1$；3 位时上限为 7，要容纳 16 帧至少需要 5 位，II、III 也错。
+
+\solution{36}{B}
+路由器两侧各一个广播域。左侧整个集线器网段是一个冲突域，右侧交换机的五条主机链路和一条上联各形成一个，共七个。
+
+\solution{37}{B}
+各分片沿用相同标识号，以供接收方重组。分片过程中会更新 MF 等标志、片偏移和总长度，变化后的首部须重新计算校验和。
+
+\solution{38}{A}
+第三个字节的 129、130、132、133 都在 128 至 135。对应第三个字节的共同前缀为前 5 位，再加前两个字节的 16 位，得到 \texttt{172.18.128.0/21}。
+
+\solution{39}{A}
+第一次握手发布主动方起始序号 $X$ 并置 SYN 位。对 $X$ 的确认在对端的第二个报文段中，确认号为 $X+1$。
+
+\solution{40}{C}
+缓存命中时代理可以直接交付保存的资源，不必访问源站。仅缓存域名解析结果则仍需另行访问服务器取得内容。
+
+\subsection*{二、综合应用题}
+\setlength{\parskip}{2pt}
+\setlist[enumerate]{topsep=1pt,itemsep=0pt}
+
+\work{41}
+\begin{enumerate}[label=（\arabic*）]
+\item 从 24 开始，根据比较结果逐层下降，直到空指针位置。所得树如下。
+\begin{center}
+\begin{tikzpicture}[every node/.style={circle,draw,inner sep=2pt,minimum size=6.5mm,font=\small},
+ level distance=8mm,level 1/.style={sibling distance=33mm},level 2/.style={sibling distance=17mm},level 3/.style={sibling distance=10mm}]
+ \node{24}
+ child{node{15} child{node{5}} child{node{18} child[missing] child{node{22}}}}
+ child{node{39} child{node{26} child[missing] child{node{31}}} child[missing]};
+\end{tikzpicture}
+\end{center}
+前序 $24,15,5,18,22,39,26,31$。\par
+中序 $5,15,18,22,24,26,31,39$。\par
+后序 $5,22,18,15,31,26,39,24$。
+\item 26 与 39 的初始地址同为 0，探测 1 后装入。31 与 18 的初始地址同为 5，探测 6 后装入。5 的探测次序为 $5,6,4$，装在 4。其余关键字均一次命中。
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l*{16}{c}}
+\toprule
+地址 & 0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15 \\
+关键字 & 39&26&15&--&5&18&31&--&--&22&--&24&--&--&--&-- \\
+\bottomrule
+\end{tabular}
+\end{center}
+八次成功查找共作 $5\cdot1+2\cdot2+3=12$ 次比较，因此 $\mathrm{ASL}=12/8=1.5$。
+\item 结点 26、39 均已满足堆序。下调 15 时依次与 26、22 交换；下调 24 时依次与 39、31 交换。结果的层序数组是
+\[
+(39,26,31,22,18,24,5,15).
+\]
+\end{enumerate}
+
+\Needspace{16\baselineskip}
+\work{42}
+共享计数器记录离目标还差几个结点。每到一个非空结点，先访问自身并减一；若计数到零则返回该结点，否则递归查左、右子树。左子树找到结果便立即向上返回。调用时使用初值为 $k$ 的局部计数器，返回指针所指结点的 \texttt{value} 即所求。最坏时间 $O(n)$，辅助栈深不超过树高。
+\begin{lstlisting}[language=C++]
+struct Node {
+    int value;
+    const Node *left, *right;
+};
+
+const Node *kthPreorder(const Node *node, int &remaining) {
+    if (!node) return nullptr;
+    if (--remaining == 0) return node;  // Visit root before children.
+    if (const Node *found = kthPreorder(node->left, remaining))
+        return found;                  // Stop once the target is found.
+    return kthPreorder(node->right, remaining);
+}
+\end{lstlisting}
+
+\work{43}
+把位串看成无符号数得到 $2^{31}+2^{30}+4$，补码解释要再减 $2^{32}$。浮点解释的符号为负，阶码字段为 128，尾数字段的整数值为 4，所以规格化有效数的幅度为 $M=1+2^{-21}$，阶为 1。
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\toprule
+解释 & $x$ & $x/2$ 的值与编码 & $2x$ 的值与编码 \\
+\midrule
+无符号 & $2^{31}+2^{30}+4$ & $2^{30}+2^{29}+2$ & $2^{32}+2^{31}+8$（溢出）\\
+& & \texttt{60000002H} & \texttt{80000008H}（低 32 位）\\
+补码 & $-2^{30}+4$ & $-2^{29}+2$ & $-2^{31}+8$ \\
+& & \texttt{E0000002H} & \texttt{80000008H} \\
+单精度 & $-2M$ & $-M$ & $-4M$ \\
+& & \texttt{BF800004H} & \texttt{C0800004H} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\work{44}
+\begin{enumerate}[label=（\arabic*）]
+\item 三条均用两个显式地址。\texttt{MOV} 是单字寄存器到寄存器。\texttt{STA} 是双字，把寄存器内容写到按基址、变址和位移求得的内存单元。\texttt{LDA} 同为双字，内存操作数用 20 位直接寻址，结果送寄存器。
+\item 给定模型下，\texttt{MOV} 只取一条指令字且不访存取操作数，最短。两条访存指令取字数与数据访存时延相同，\texttt{STA} 多一次有效地址计算，最长。
+\item 对每条输入，先核对首字高 6 位，再按字数及其余字段译码。
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+输入 & 解释或修正\\
+\midrule
+\texttt{F0F1 3CD2} & 双字 \texttt{LDA}。字低半字节 \texttt{1} 与 \texttt{3CD2} 拼为 \texttt{13CD2H}，读出到 R15。\\
+\texttt{2856} & 单字 \texttt{MOV}，R6 送 R5。\\
+\texttt{6DC6} & 首字为 \texttt{STA} 但缺下一字。改为 \texttt{29C6}，R6 送 R12。\\
+\texttt{01C2} & 无此操作码。改为 \texttt{29C2}，R2 送 R12。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{enumerate}
+
+\work{45}
+按最大需求减已获资源，$P_1$ 至 $P_4$ 的剩余需求依次为 $(2,2,2)$、$(2,0,2)$、$(1,1,3)$、$(4,2,0)$。
+\begin{enumerate}[label=（\arabic*）]
+\item $P_2$ 可先结束，工作向量从 $(2,1,2)$ 增至 $(6,2,3)$。随后可依次让 $P_1,P_3,P_4$ 结束，故当前状态安全。
+\item 先批给 $P_2$，此时可用量和 $P_2$ 的新需求分别为 $(1,1,1)$、$(1,0,1)$，仍可从 $P_2$ 开始找到安全序列。先批给 $P_1$ 时可用量同样变为 $(1,1,1)$，但 $P_1$ 新需求为 $(1,2,1)$，其他各进程也无法满足，故 $P_1$ 的申请应等到资源释放后再重新检查。
+\item 同时批准会把可用量减为 $(0,1,0)$，没有任何进程的最大剩余需求可满足，因此不安全。最大剩余需求是上界，单凭它无法判断进程现在是否已相互阻塞。若四个进程确实都提出全部剩余需求并在等待时继续占有资源，则无一能推进或释放资源，此时死锁。
+\end{enumerate}
+
+\work{46}
+\begin{enumerate}[label=（\arabic*）]
+\item 分解前每块装 8 项，前 31 块装满，末块装 6 项。分解后每块装 32 个检索项，前 7 块装满，末块装 30 项。按每个块的记录数给块序号加权，分解后另外读一次剩余字段：
+\[
+E_0=\frac{8\sum_{i=1}^{31}i+6\times32}{254}=\frac{2080}{127},
+\qquad
+E_1=\frac{32\sum_{i=1}^{7}i+30\times8}{254}+1=\frac{695}{127}.
+\]
+\item 每块满载时目标所在的块序号均匀分布。比较 $(m+1)/2+1$ 与 $(n+1)/2$，要求前者更小，等价于 $m<n-2$。
+\end{enumerate}
+
+\work{47}
+\begin{enumerate}[label=（\arabic*）]
+\item A、B 的前缀长 $24+2=26$ 位，C 为 /24。下表列出网关和主机地址。
+\par\smallskip{\centering\small
+
+\begin{tabular}{@{}llll@{}}
+\toprule
+LAN & 网关接口地址 & 主机地址 & 子网掩码\\
+\midrule
+A & \texttt{202.38.60.65} & \texttt{202.38.60.66} 至 \texttt{202.38.60.75} & \texttt{255.255.255.192}\\
+B & \texttt{202.38.60.129} & \texttt{202.38.60.130} 至 \texttt{202.38.60.137} & \texttt{255.255.255.192}\\
+C & \texttt{202.38.61.1} & \texttt{202.38.61.2} 至 \texttt{202.38.61.6} & \texttt{255.255.255.0}\\
+\bottomrule
+\end{tabular}
+\par}\smallskip
+\item 路由表的一种写法如下。
+\par\smallskip{\centering\small
+
+\begin{tabular}{llc}
+\toprule
+目的前缀 & 下一跳 & 接口 \\
+\midrule
+\texttt{202.38.60.64/26} & 直连 & $a$ \\
+\texttt{202.38.60.128/26} & 直连 & $b$ \\
+\texttt{202.38.61.0/24} & 直连 & $c$ \\
+\texttt{61.60.21.0/24} & 直连 & $d$ \\
+\texttt{0.0.0.0/0} & \texttt{61.60.21.1} & $d$ \\
+\bottomrule
+\end{tabular}
+\par}\smallskip
+\item 把 B 的 6 位主机号全置 1，得 \texttt{202.38.60.191}。
+\item 把 C 的 8 位主机号全置 1，得 \texttt{202.38.61.255}。能否实际传播到 C 还取决于路由器是否允许转发定向广播。
+\end{enumerate}
+
+\smallskip
+{\footnotesize 题源为\href{https://csgraduates.com/study_methods/408simulate/3/}{计算机考研杂货铺《模拟卷 3》}。本卷改写题面、重画图形并重新推导解析。原综合题合计 74 分，第 41、42 题各减 2 分，使全卷为 150 分。第 8、10、17、18、23、35 题修订了选项或补明条件；第 43 题按原解析补足寄存器位宽，第 44 题按解析重建可用的指令格式，第 45 题区分不安全与死锁，第 47 题补设上联前缀和下一跳。\par}

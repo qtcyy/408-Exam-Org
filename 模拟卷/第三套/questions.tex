@@ -1,0 +1,353 @@
+\subsection*{一、单项选择题}
+本部分有 40 题，每题 2 分，合计 80 分。每题选出一项。
+
+\begin{question}{1}
+设 $n$ 为规模参数，忽略整数溢出。求下列循环的渐近时间复杂度。
+\begin{lstlisting}[language=C]
+for (int i = 2; i < n / 3; i *= 3) {
+    /* constant-time work */
+}
+\end{lstlisting}
+\options{$O(\log n)$}{$O(n)$}{$O(\sqrt n)$}{$O(n^3)$}
+\end{question}
+
+\begin{question}{2}
+按 \texttt{t}、\texttt{3}、\texttt{\_} 的顺序压栈，期间可随时弹栈。把弹出的三个字符连成字符串，其中有多少种符合 C 标识符的词法规则？
+\options{4}{5}{3}{6}
+\end{question}
+
+\begin{question}{3}
+用运算符栈将 $A-(B+C)\times E$ 转为后缀式。读到 $E$ 时，尚未开始清空栈。栈内运算符自底向顶依次是什么？
+\options{$-\;\times$}{$-\;(\;\times$}{$-\;+$}{$-\;(\;+$}
+\end{question}
+
+\begin{question}{4}
+设树的度为结点出度的最大值。下列对非空二叉树的描述，哪一项正确？
+\twocoloptions{树的度恒为 2}{树的度可以小于 2}{至少一个结点有两个孩子}{树的度必为 2 而且左右孩子有别}
+\end{question}
+
+\begin{question}{5}
+假定各结点标识不同。下列哪些树的前序和中序遍历序列一定相同？
+\par I. 只有根的树。
+\par II. 根没有右孩子的树。
+\par III. 每个非叶结点只有左孩子的树。
+\par IV. 每个非叶结点只有右孩子的树。
+\options{只 I}{I、II、IV}{I、III}{I、IV}
+\end{question}
+
+\begin{question}{6}
+对关键字互异的二叉排序树，下列有几项错误？
+\par I. 前序遍历总会输出降序序列。
+\par II. 只要所有父子关键字分别满足左小、右大，整棵树就是二叉排序树。
+\par III. 每个新插入结点一定与插入后全树最深的结点同层。
+\par IV. 删除任一结点，再插回同一关键字，一定能恢复树形。
+\options{1}{2}{3}{4}
+\end{question}
+
+\begin{question}{7}
+一个无向图有 23 条边，其中 5 个顶点度数为 4、4 个顶点度数为 3，其他顶点度数均为 2。该图有多少个顶点？
+\options{11}{12}{15}{16}
+\end{question}
+
+\begin{question}{8}
+有向图中各顶点的出邻接表从左往右如下。按该顺序尝试访问未访问过的邻接点，从 1 出发做深度优先遍历，得到的发现序列是哪一项？
+\[
+\begin{array}{c|l}
+\text{顶点} & \text{出邻接点}\\ \hline
+1&3,2,4\\
+2&4,5\\
+3&4\\
+4&2,4\\
+5&2
+\end{array}
+\]
+\options{$1,2,3,5,4$}{$1,2,3,4,5$}{$1,3,4,2,5$}{$1,4,3,5,2$}
+\end{question}
+
+\begin{question}{9}
+关于 $m$ 阶 B 树，哪些陈述成立？
+\par I. 每个结点都有至少两棵非空子树。
+\par II. 所有关键字检索都必须走到叶层。
+\par III. 叶结点同层。
+\par IV. 插入导致任一结点分裂时，树高必然加一。
+\options{I、II}{II、III}{III、IV}{只 III}
+\end{question}
+
+\begin{question}{10}
+对序列 $28,16,32,12,60,25,72$ 做快速排序的首趟划分。取首元素为枢轴，采用挖坑法，先从右侧找较小项，再从左侧找较大项，交替填坑。结果是哪一项？
+\twocoloptions{$16,25,12,28,60,32,72$}{$25,16,12,28,60,32,72$}{$25,12,16,28,60,32,72$}{$25,16,12,28,32,60,72$}
+\end{question}
+
+\begin{question}{11}
+按下列排序算法的常规过程，哪些会自然产生可以独立排序的子表？这里的独立子任务是对整个子表继续执行比较排序。
+\par I. 简单选择排序 \quad II. 快速排序 \quad III. 堆排序
+\par IV. 最低位优先基数排序 \quad V. 归并排序 \quad VI. 希尔排序
+\twocoloptions{II、V、VI}{II、III、V}{II、III、IV、V}{I、II、III、IV、V}
+\end{question}
+
+\begin{question}{12}
+关于通常所说的 32 位微处理器，哪项可由这一称呼合理推知？
+\twocoloptions{通用寄存器通常为 32 位}{外部地址总线必有 32 根线}{必能原生运行 64 位操作系统}{以上均不成立}
+\end{question}
+
+\begin{question}{13}
+某机的有符号及无符号整数类型均为 16 位，采用补码和大端存储。先将位模式 \texttt{A1B6H} 解释为有符号数，再转换成 16 位无符号整数并右移一位。结果由低地址到高地址存放哪两个字节？
+\options{\texttt{50 DB}}{\texttt{BD 05}}{\texttt{A1 B6}}{\texttt{D0 DB}}
+\end{question}
+
+\begin{question}{14}
+关于定点与浮点运算，哪些说法正确？
+\par I. 定点补码加法应将符号位排除在加法之外。
+\par II. 浮点运算包含阶码和尾数的处理。
+\par III. 浮点乘除对指数的基本运算是加减。
+\par IV. 浮点数的正负由指数正负决定。
+\par V. 尾数部件无须支持加减。
+\options{I、II、III}{I、II、V}{II、III、IV}{II、III}
+\end{question}
+
+\begin{question}{15}
+用 $8\,\mathrm{K}\times 8$ 位芯片构成 $32\,\mathrm{K}\times32$ 位存储器。存储体按字编址，从 0 起连续映射。包含地址 \texttt{41F0H} 的芯片组覆盖到哪个最高字地址？
+\options{\texttt{0000H}}{\texttt{4FFFH}}{\texttt{5FFFH}}{\texttt{7FFFH}}
+\end{question}
+
+\begin{question}{16}
+Cache 数据容量为 $128\,\mathrm{KiB}$，块长 16 字节，八路组相联。字节地址 \texttt{1234567H} 对应缓存行的标记字段是多少？
+\options{\texttt{1234H}}{\texttt{2468H}}{\texttt{048DH}}{\texttt{12345H}}
+\end{question}
+
+\begin{question}{17}
+在 \texttt{2000H} 存放一条双字节相对跳转指令。第一个字节是操作码，第二个字节是有符号 8 位位移 \texttt{F7H}，每取一字节 PC 加一。以取完指令后的 PC 为基准，求跳转后的 PC。
+\options{\texttt{1FF7H}}{\texttt{1FF8H}}{\texttt{1FF9H}}{\texttt{1FFAH}}
+\end{question}
+
+\begin{question}{18}
+一台按字寻址的机器从 \texttt{1000H} 执行双字长的直接调用指令，入口为 \texttt{5000H}，调用时压入返回地址。栈向低地址增长，压入一个字时先令 SP 减 1。原 SP 为 \texttt{0100H}，旧栈顶为 \texttt{1234H}。调用后的 SP 与新栈顶分别是多少？
+\twocoloptions{\texttt{00FFH, 1000H}}{\texttt{0101H, 1000H}}{\texttt{00FEH, 1002H}}{\texttt{00FFH, 1002H}}
+\end{question}
+
+\begin{question}{19}
+CPU 取指时依次需要将 PC 送到 MAR、将存储器读出的指令送入 MDR、更新 PC、将 MDR 送到 IR。MAR 稳定后读存储器，读操作一拍完成并使用外部总线，PC 可用独立的增量电路更新。合理安排并行微操作后，至少需要多少拍？
+\options{1}{2}{3}{4}
+\end{question}
+
+\begin{question}{20}
+执行存储器间接寻址时，CPU 第一次读主存以取得有效地址。这个作为读出内容的地址通过哪部分系统总线返回？
+\options{数据总线}{地址总线}{控制总线}{总线控制器}
+\end{question}
+
+\begin{question}{21}
+哪些因素直接决定总线的标称数据带宽？
+\par I. 总线的数据位宽 \quad II. CPU 数据字长 \quad III. 总线频率
+\par IV. 每时钟可传输的数据次数 \quad V. 相连设备总数
+\options{I、II、V}{I、II、III、IV}{I、III、IV}{I、II、III、IV、V}
+\end{question}
+
+\begin{question}{22}
+以下哪组 I/O 方式依赖软件与专用控制逻辑协作？本题将 CPU 反复读状态寄存器的程序查询归为纯程序控制。
+\par I. 程序查询 \quad II. 程序中断 \quad III. DMA \quad IV. 通道
+\options{I、II}{II、III}{II、IV}{II、III、IV}
+\end{question}
+
+\begin{question}{23}
+中断响应、系统时钟、访存时的地址变换、选择牺牲页四项功能中，哪些不要求专门的硬件机构直接完成？
+\twocoloptions{系统时钟和地址变换}{系统时钟和页面置换决策}{中断和页面置换决策}{只有页面置换决策}
+\end{question}
+
+\begin{question}{24}
+单处理机上有 $n>2$ 个进程。系统遵循有就绪进程便不空转的调度规则，且当前不处在调度切换中。哪种状态分布不可能出现？
+\longoptions{运行 1 个，就绪 0 个，其余均阻塞}{运行 1 个，就绪 $n-1$ 个}{运行 1 个，就绪 1 个，其余均阻塞}{运行 0 个，就绪 2 个，其余均阻塞}
+\end{question}
+
+\begin{question}{25}
+两进程同时就绪，共用一颗 CPU 和两台可并行工作的 I/O 设备。CPU 非抢占，在多个进程就绪时优先派给 B；同一设备一次只服务一个请求，各操作之间的切换开销忽略。各进程依次使用下表中的资源，括号内是毫秒数。哪个先完成？
+\begin{center}
+\small
+\begin{tabular}{@{}l*{7}{c}@{}}
+\toprule
+A & CPU(25)& I/O1(30)&CPU(20)&I/O2(20)&CPU(20)&I/O1(30)&--\\
+B & CPU(20)& I/O1(30)&CPU(20)&I/O2(20)&CPU(10)&I/O2(20)&CPU(45)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\options{A 先}{B 先}{同时}{无法确定}
+\end{question}
+
+\begin{question}{26}
+哪一情形的停滞来自资源已失效，而不是多个参与者循环等待？
+\longoptions{一车道桥面已有两列相向车辆，双方都要求对方先让行}{暴风雨冲毁了公路上的桥梁，车辆因此无法前进}{两列列车在同一段单轨上相向停住，双方都等待对方退出}{两名木工分别独占锤子和钉子，都只在拿到另一件后才肯交出手中物品}
+\end{question}
+
+\begin{question}{27}
+在请求分页中，页表的脏位主要在何时决定是否需要把页面写回外存？
+\options{应用改写数据时}{首次分配页框时}{置换该页时}{从外存读入该页时}
+\end{question}
+
+\begin{question}{28}
+动态分区的空闲块按地址递增为 $100,450,250,200,600$ KiB，循环首次适应的搜索指针起初位于最低地址。按 $212,417,112,426$ KiB 的次序分配，过程中无释放，分配使用空闲块的低址部分，哪种算法能完成全部请求？
+\options{首次适应}{循环首次适应}{最佳适应}{最坏适应}
+\end{question}
+
+\begin{question}{29}
+主存 $128\,\mathrm{KiB}$ 分为 32 个等长页框。某作业虚页 0 至 4 分别映射到页框 $3,8,4,6,9$。访问虚页 3 上偏移 70 字节处，得到的物理字节地址（十进制）是多少？
+\options{24646}{24576}{24070}{670}
+\end{question}
+
+\begin{question}{30}
+磁盘的块大小为 512 B。记录文件以隐式链接串接盘块，每条定长记录 100 B，盘块中的记录连续存放，同一条记录不跨块。目录已在内存，盘块未缓存。自第 1 条计数，顺链读取第 22 条记录需读多少盘块？
+\options{3}{4}{5}{6}
+\end{question}
+
+\begin{question}{31}
+在典型四层 I/O 软件结构中，哪个层次直接通过设备控制器查询就绪状态？
+\twocoloptions{设备驱动}{用户层 I/O 软件}{设备无关软件}{中断处理例程}
+\end{question}
+
+\begin{question}{32}
+双缓冲顺序处理 $n$ 块数据。每块的磁盘读取、缓冲区到用户区的复制、CPU 处理时间分别为 $T_1,T_2,T_3$，其中 $T_2$ 很小。按教材简化模型，首块的三个阶段先后发生，之后的块以磁盘读取和 CPU 处理中的较慢者决定流水间隔，复制的影响只计入首块。总时间为多少？
+\twocoloptions{$n(T_1+T_2+T_3)$}{$n\max(T_2,T_3)+T_1$}{$n\max(T_1,T_2,T_3)$}{$(n-1)\max(T_1,T_3)+T_1+T_2+T_3$}
+\end{question}
+
+\begin{question}{33}
+哪项最贴切地说明网络体系结构为什么划分协议层？
+\longoptions{让每层直接操纵传输介质}{让不同体系的层名和职责完全一致}{在同层组织相关功能，并向相邻上层提供服务}{在体系结构中规定每一层内部的程序实现细节}
+\end{question}
+
+\begin{question}{34}
+数字信号经过过长的链路衰减，需要在物理层对信号整形再生以延长链路。应使用哪一设备？
+\options{仅做幅度放大的放大器}{中继器}{路由器}{网桥}
+\end{question}
+
+\begin{question}{35}
+关于滑动窗口，指出错误的陈述。本题的 $W_t,W_r$ 分别是发送和接收窗口的大小。
+\par I. 若 $W_t+W_r=n$ 且 $W_r\ge1$，发送方允许同时有 $n$ 帧尚未确认。
+\par II. 帧序号占 3 位时，回退 $N$ 帧协议的最大发送窗口是 4。
+\par III. 回退 $N$ 帧协议要开 16 帧发送窗口，4 位序号就够用。
+\options{I、II}{只 III}{I、III}{I、II、III}
+\end{question}
+
+\begin{question}{36}
+下图各链路均采用半双工以太网，交换机各端口位于同一 VLAN。网络共有几个广播域、几个冲突域？
+\begin{center}
+\begin{tikzpicture}[host/.style={draw,minimum width=7mm,minimum height=5mm,inner sep=1pt,font=\small},
+  device/.style={draw,rounded corners=2pt,minimum height=6mm,font=\small}]
+  \node[device] (r) at (0,2.4) {路由器};
+  \node[device] (h) at (-3,1.3) {集线器};
+  \node[device] (s) at (3,1.3) {交换机};
+  \draw (r) -- node[above left,font=\scriptsize]{e1} (h);
+  \draw (r) -- node[above right,font=\scriptsize]{e0} (s);
+  \foreach \i in {1,...,5} {
+    \node[host] (a\i) at ({-5.2+0.73*\i},0) {\i};
+    \node[host] (b\i) at ({0.8+0.73*\i},0) {\i};
+    \draw (h.south) -- (a\i.north);
+    \draw (s.south) -- (b\i.north);
+  }
+\end{tikzpicture}
+\end{center}
+\options{$2,2$}{$2,7$}{$2,6$}{$3,6$}
+\end{question}
+
+\begin{question}{37}
+IPv4 数据报在出接口处需要分片。与原首部相比，下列哪些字段可能在其某个分片首部中取不同值？
+\par I. 标识号 \quad II. 标志位 \quad III. 片偏移 \quad IV. 总长度 \quad V. 首部校验和
+\options{I、II、III}{II、III、IV、V}{II、III、IV}{II、III}
+\end{question}
+
+\begin{question}{38}
+有四条 /24 路由，网络号依次为 \texttt{172.18.129.0}、\texttt{172.18.130.0}、\texttt{172.18.132.0}、\texttt{172.18.133.0}。下列哪一条聚合路由可覆盖全部？
+\twocoloptions{\texttt{172.18.128.0/21}}{\texttt{172.18.128.0/22}}{\texttt{172.18.130.0/22}}{\texttt{172.18.132.0/23}}
+\end{question}
+
+\begin{question}{39}
+TCP 主动打开方选初始序号 $X$，另一端选 $Y$。主动打开方发出的第一个报文段应有哪些字段取值？
+\twocoloptions{SYN 为 1，序号为 $X$}{SYN 为 1，序号为 $X+1$ 且 ACK 置位}{SYN 为 1，序号为 $Y$}{SYN 为 1，序号为 $Y$ 且 ACK 置位}
+\end{question}
+
+\begin{question}{40}
+若某网页资源能被本地代理重复使用，哪种方法可以让随后请求直接从近端获取该内容，省去到源站的访问？
+\twocoloptions{增加广域链路带宽}{升级源站硬件}{设置 Web 缓存}{设置本地域名服务器}
+\end{question}
+
+\subsection*{二、综合应用题}
+本部分有 7 题，合计 70 分。
+
+\problem{41}{11}
+给定依次到来的关键字 $24,15,39,26,18,31,5,22$。
+\begin{enumerate}[label=（\arabic*）]
+\item 逐个插入初始为空的二叉排序树，画出结果并给出前序、中序、后序序列。
+\item 表长 16，初始地址 $h(k)=k\bmod13$，二次探测的偏移依次为 $0,+1,-1,+4,-4,\ldots$，按表长取模。填写散列表，并求查找各关键字等概率时的成功 ASL。
+\item 将原序列看作完全二叉树的层序存储，自最后一个非叶结点开始逐个向下调整，给出建成的大根堆。
+\end{enumerate}
+
+\problem{42}{11}
+在含 $n$ 个结点的二叉链表中，取出前序遍历序列中从 1 计的第 $k$ 个结点的值，其中 $1\le k\le n$。说明查找过程，给出结点结构及带关键注释的 C 或 C++ 实现。
+
+\problem{43}{12}
+32 位寄存器中是位模式 \texttt{C0000004H}。分别视其为无符号整数、补码有符号整数和 IEEE 754 单精度浮点数，求原值 $x$、数学值 $x/2$ 和 $2x$，并写出两项运算结果存入 32 位寄存器时的编码。整数结果超出范围时说明溢出并写出低 32 位。
+
+\problem{44}{12}
+某机字长为 16 位，设有 16 个通用寄存器及 4 个 20 位基址寄存器。操作码在首字高 6 位。下表以十六进制写操作码，字段按位编号。\texttt{MOV} 的 $[9:8]$ 位在本题中为任意值，不参与译码；\texttt{STA} 需将基址、变址和扩展字中的位移相加。
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lclX@{}}
+\toprule
+指令 & 操作码 & 长度 & 其余信息 \\
+\midrule
+\texttt{MOV} & \texttt{0A} & 1 字 & $[7:4]$ 是目标寄存器，$[3:0]$ 是源寄存器 \\
+\texttt{STA} & \texttt{1B} & 2 字 & $[9:8]$ 选基址寄存器，$[7:4]$ 选源寄存器，$[3:0]$ 选变址寄存器，次字为位移 \\
+\texttt{LDA} & \texttt{3C} & 2 字 & $[7:4]$ 选目标寄存器，$[3:0]$ 与次字拼成 20 位绝对地址 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 说明每种指令的地址数及操作数寻址方式。
+\item 假设读写存储器耗时相同，计算有效地址另占时间，比较三种指令执行所需时间。
+\item 四条独立输入依次为 \texttt{F0F1 3CD2}、\texttt{2856}、\texttt{6DC6}、\texttt{01C2}。译出合法指令；对非法输入，保留低 10 位，仅修改操作码使其变为与字长一致的合法指令。
+\end{enumerate}
+
+\problem{45}{8}
+在某时刻系统尚可分配三类资源各 $(2,1,2)$ 个。各进程的上界和当前分配量见表。
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+进程 & 最大需求 & 已分配 \\ \midrule
+$P_1$ & $(3,2,2)$ & $(1,0,0)$ \\
+$P_2$ & $(6,1,3)$ & $(4,1,1)$ \\
+$P_3$ & $(3,1,4)$ & $(2,0,1)$ \\
+$P_4$ & $(4,2,2)$ & $(0,0,2)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 判断此时状态是否安全。若是，请给出一条安全序列。
+\item $P_1$ 和 $P_2$ 各请求 $(1,0,1)$。用银行家算法说明应如何回应。
+\item 若立即批准两项请求，判断新状态是否安全。现有信息能否断定发生了实际死锁？假设随后四个进程均提出全部剩余需求，并必须等待请求满足才会释放已占资源，此时又如何？
+\end{enumerate}
+
+\problem{46}{7}
+在磁盘上按块扫描目录，盘块为 512 B。原格式的每个文件控制块占 64 B，其中的文件名占 8 B。改为分解存储时，检索项（文件名及内部号）占 16 B，剩余信息连同内部号另存为一个 48 B 记录。记录不跨块，找到检索项后可用内部号直接读取其余字段，计一次磁盘访问。查找时各目标等概率且初始未缓存。
+\begin{enumerate}[label=（\arabic*）]
+\item 目录中有 254 项时，算出分解前后检索一个完整 FCB 的平均读盘次数。
+\item 若分解前目录占 $n$ 块，分解后的检索项占 $m$ 块，并假设两种格式所计的盘块都装满，求分解后平均读盘次数严格减少的条件。
+\end{enumerate}
+
+\problem{47}{9}
+三个局域网分别接到路由器接口 $a,b,c$，上联接口 $d$ 使用 \texttt{61.60.21.80/24}，同链路的上级路由器为 \texttt{61.60.21.1}。A 和 B 都从 \texttt{202.38.60.0/24} 划分，取最后一个字节的最高两位作为子网号，A 用二进制 01，B 用 10。C 使用 \texttt{202.38.61.0/24}。
+\begin{center}
+\begin{tikzpicture}[device/.style={draw,rounded corners=2pt,minimum height=6.5mm,font=\small}]
+  \node[device] (r) at (0,0) {路由器};
+  \node[device] (a) at (-3.5,0.1) {A：10 台主机};
+  \node[device] (b) at (0,-1.15) {B：8 台主机};
+  \node[device] (c) at (3.5,0.1) {C：5 台主机};
+  \node[device] (d) at (0,1.15) {上级路由器};
+  \draw (r) -- node[above]{$a$} (a);
+  \draw (r) -- node[right]{$b$} (b);
+  \draw (r) -- node[above]{$c$} (c);
+  \draw (r) -- node[right]{$d$} (d);
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 给三组主机及其网关分配可用 IP，列出三个局域网的子网掩码。
+\item 列出这台路由器的直连路由和默认路由。
+\item B 中主机以子网定向广播地址向 B 广播，目的地址是什么？
+\item B 中主机若将 C 作为定向广播的目标，应填写哪个目的地址？
+\end{enumerate}
