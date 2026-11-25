@@ -1,0 +1,353 @@
+\subsection*{一、单项选择题}
+本部分有 40 题，每题 2 分，合计 80 分。每题选出一项。
+
+\begin{question}{1}
+元素按 $6,5,4,3,2,1$ 的次序进入同一个栈。入栈之间可以弹出元素。以下哪个输出次序无法实现？
+\twocoloptions{$5,4,3,6,1,2$}{$4,5,3,1,2,6$}{$3,4,6,5,2,1$}{$2,3,4,1,5,6$}
+\end{question}
+
+\begin{question}{2}
+队列用不带哨兵的非循环单链表实现，空队列的首、尾指针均为空。删除一个队头元素时，怎样更新这两个指针？
+\twocoloptions{始终只改首指针}{始终只改尾指针}{每次都改两个指针}{有时需要同时改两个指针}
+\end{question}
+
+\begin{question}{3}
+某二叉树的先序遍历结果为 \texttt{1234567}。以下哪个序列可能是其对应的中序遍历结果？
+\options{\texttt{3124567}}{\texttt{1234567}}{\texttt{4135627}}{\texttt{2153647}}
+\end{question}
+
+\begin{question}{4}
+观察下图中结点关键字的排列。这棵树符合哪一种结构的定义？
+\begin{center}
+\begin{tikzpicture}[x=11mm,y=9mm,nodeval/.style={circle,draw,inner sep=0pt,minimum size=6mm}]
+  \foreach \v/\x/\y in {45/0/0,18/-1.8/-1,86/1.8/-1,12/-2.65/-2,36/-.95/-2,48/.95/-2,60/1.8/-3,84/2.65/-4}
+    {\node[nodeval] (n\v) at (\x,\y) {\v};}
+  \foreach \u/\v in {45/18,45/86,18/12,18/36,86/48,48/60,60/84}
+    {\draw (n\u)--(n\v);}
+\end{tikzpicture}
+\end{center}
+\options{折半查找判定树}{二叉搜索树}{AVL 树}{二叉堆}
+\end{question}
+
+\begin{question}{5}
+若 AVL 树中恰有 20 个结点，树高按从根到叶的最长路径包含的结点数计算，最大树高是多少？
+\options{4}{5}{6}{7}
+\end{question}
+
+\begin{question}{6}
+一个无向简单图有 $n>0$ 个顶点，并且恰有 $n$ 条边。哪一性质是必然的？
+\options{连通}{不连通}{无环}{至少含一个环}
+\end{question}
+
+\begin{question}{7}
+有向图的顶点为 $a,b,c,d,e$，边集为 $\{(a,b),(a,c),(d,c),(d,e),(b,e),(c,e)\}$。哪种顶点次序不能作为拓扑排序？
+\twocoloptions{$a,d,c,b,e$}{$d,a,b,c,e$}{$a,b,d,c,e$}{$a,b,d,e,c$}
+\end{question}
+
+\begin{question}{8}
+散列表的槽号是 0 至 17，初始地址为 $k\bmod17$。发生冲突时顺次探查后续槽。依次插入 $26,25,72,38,8,18,59$，最后的 59 插入哪个槽？
+\options{8}{9}{10}{11}
+\end{question}
+
+\begin{question}{9}
+对于相同长度的输入，下列哪种排序可因一整趟未交换元素而提前结束，因而总趟数与输入的初始顺序有关？
+\options{直接插入}{简单选择}{带交换标记的冒泡}{快速排序}
+\end{question}
+
+\begin{question}{10}
+对数组 $(23,17,72,60,25,8,68,71,52)$，从最后一个非叶结点向前下滤，原地构造小顶堆。每次取出堆顶后，用最后一个元素填到堆顶再下滤。取出两个最小元素后，堆的层序是什么？
+\twocoloptions{$23,72,60,25,68,71,52$}{$23,25,52,60,71,72,68$}{$71,23,25,60,72,68$}{$23,25,68,52,60,72,71$}
+\end{question}
+
+\begin{question}{11}
+现有 29 个初始归并段，各段只含一条记录。若要求至多三趟平衡归并后只剩一个有序段，每趟至少要允许多少路归并？
+\options{2}{3}{4}{5}
+\end{question}
+
+\begin{question}{12}
+在简化模型中，指令按存储字对齐，读一个存储字恰好用一个机器周期，且取指无额外开销。哪些说法成立？
+\par I. 只要指令字长等于机器字长，取指就恰好用一个机器周期。
+\par II. 若指令正好占一个存储字，取指恰好用一个机器周期。
+\par III. 指令字长与机器字长没有必须相等的约束。
+\par IV. 每条指令的长度都必须等于存储字长。
+\options{I、III、IV}{II、III、IV}{II、III}{I、IV}
+\end{question}
+
+\begin{question}{13}
+有符号整数 $x$ 的 8 位补码编码为 \texttt{8CH}。求 $x/4$ 的 8 位补码编码。
+\options{\texttt{8CH}}{\texttt{18H}}{\texttt{E3H}}{\texttt{F1H}}
+\end{question}
+
+\begin{question}{14}
+按下面的 C 声明求表达式的值。结果用十进制表示。
+\begin{lstlisting}[language=C]
+int a = 5, b = 8;
+float x = 4.2, y = 3.4;
+// Evaluate:
+(float)(a + b) / 2 + (int)x % (int)y
+\end{lstlisting}
+\options{7.5}{7}{7.0}{8}
+\end{question}
+
+\begin{question}{15}
+一个 32 字的存储器采用四模块低位交叉，每字 64 位。读取四个连续字时，第一个字在 200 ns 末取得，之后每隔一个 50 ns 总线传输周期取得一个字。自启动起计算，本次访问的平均带宽最接近哪一项？
+\options{32 Mb/s}{8 Mb/s}{731 Mb/s}{18 Mb/s}
+\end{question}
+
+\begin{question}{16}
+在采用硬件自动管理数据 Cache、按需换页的常见机器上，下列说法中哪些有误？
+\par I. 数据 Cache 每次缺失都需要操作系统切换进程。
+\par II. 遇到必须等待磁盘读页的缺页故障时，内核可以让其他就绪进程先运行。
+\par III. 普通数据 Cache 的每次填充都由操作系统与硬件共同完成。
+\par IV. 进程虚拟地址空间的大小等于物理内存与外存容量相加。
+\options{I、IV}{III、IV}{I、II、III}{I、III、IV}
+\end{question}
+
+\begin{question}{17}
+在基本的基址和变址寻址模型中，哪些说法成立？
+\par I. 用寄存器内容与指令给出的位移相加，可覆盖比单独用该位移字段更广的地址范围。
+\par II. 变址寄存器适合在遍历数组时随循环更新。
+\par III. 基址可由操作系统建立，用于不同程序的重定位。
+\par IV. 同一程序执行期间，基本重定位机制要求基址随循环变量不断更新。
+\par V. 变址寄存器在整个执行期间不能改变。
+\options{I、II、III}{I、II、V}{II、III}{II、III、IV、V}
+\end{question}
+
+\begin{question}{18}
+按常见教材对 CPU 功能部件的划分，哪一项属于存储层次中的高速副本设施？
+\options{状态寄存器}{通用寄存器}{ALU}{数据 Cache}
+\end{question}
+
+\begin{question}{19}
+以下指令按程序顺序流入流水线，第一操作数是目的寄存器。就两条指令对 \texttt{R1} 的访问而言，出现了哪一类相关？
+\begin{lstlisting}
+ADD R1, R2, R3
+ADD R4, R1, R5
+\end{lstlisting}
+\options{写后写}{写发生在先读之后（WAR）}{读依赖于前一条写入（RAW）}{读后读}
+\end{question}
+
+\begin{question}{20}
+关于传统并行 PCI，总线方面哪些说法成立？
+\par I. 规范可与多种处理器体系配合使用。
+\par II. 一次总线事务支持连续传送多个数据单元。
+\par III. 所有设备都必须能够主动发起总线事务。
+\par IV. 一台系统最多能含一个 PCI 总线段。
+\options{仅 I}{仅 II}{II、III、IV}{I、II}
+\end{question}
+
+\begin{question}{21}
+考察单主机访问外设的简化并行接口。地址线、命令线都由主机驱动，状态线由外设驱动，数据线供双方交替驱动。哪些类型的线在此模型中只沿一个方向传递？
+\par I. 地址；II. 数据；III. 命令；IV. 状态。
+\options{I、II、IV}{III、IV}{I、II}{I、III、IV}
+\end{question}
+
+\begin{question}{22}
+设备中断响应后给 CPU 的值是向量表项地址 \texttt{0800H}。该地址保存完整的服务例程入口地址 \texttt{1200H}。处理器应从哪里开始执行该例程？
+\options{\texttt{0800H}}{\texttt{0801H}}{\texttt{1200H}}{\texttt{1201H}}
+\end{question}
+
+\begin{question}{23}
+考虑采用一对一内核线程模型的多线程进程。下列说法中哪些成立？
+\par I. 同一进程的线程共享虚拟地址空间。
+\par II. 所有线程用同一个运行栈记录自己的函数调用。
+\par III. 某线程阻塞时，其他就绪线程仍可能获得调度。
+\par IV. 一个线程阻塞就会导致整个进程被撤销。
+\options{I、II、III}{I、III}{II、III}{II、IV}
+\end{question}
+
+\begin{question}{24}
+在单处理器中，I/O 密集型进程通常短暂使用 CPU 后就再次阻塞。哪种非抢占式策略容易让它们在 I/O 完成后排在长 CPU 突发之后，受护航效应影响？
+\twocoloptions{时间片轮转}{先到先服务}{短进程优先}{优先级调度}
+\end{question}
+
+\begin{question}{25}
+有 $N$ 个进程竞争 $M$ 台可独占的打印机，$N>M$。每个进程至多申请一台。记录型计数信号量初值为 $M$，申请时先减一，值为负则等待。它可能取值的闭区间是什么？
+\options{$[-(N-1),M]$}{$[-(N-M),M]$}{$[-(N-M),1]$}{$[-(N-1),1]$}
+\end{question}
+
+\begin{question}{26}
+教材中的一种典型优先级策略偏向 I/O 密集型、短时、系统级以及资源需求低的任务。以下哪些排序与这一策略冲突？
+\par I. 计算密集型排在 I/O 密集型之前。
+\par II. 短作业排在长作业之前。
+\par III. 用户进程排在系统进程之前。
+\par IV. 高资源需求作业排在低资源需求作业之前。
+\options{I、IV}{III、IV}{I、III、IV}{I、II、III、IV}
+\end{question}
+
+\begin{question}{27}
+系统有资源 A、B、C，当前可用量为 $(2,3,3)$。各进程的占用量和最大需求如下。按银行家算法，哪个判断正确？
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+进程 & 已分配 $(A,B,C)$ & 最大需求 $(A,B,C)$ \\
+\midrule
+$P_1$ & $(2,1,2)$ & $(5,5,9)$ \\
+$P_2$ & $(4,0,2)$ & $(5,3,6)$ \\
+$P_3$ & $(4,0,5)$ & $(4,0,11)$ \\
+$P_4$ & $(2,0,4)$ & $(4,2,5)$ \\
+$P_5$ & $(3,1,4)$ & $(4,2,4)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\longoptions{系统不安全}{$(P_1,P_2,P_3,P_4,P_5)$ 是安全序列}{$(P_2,P_3,P_4,P_5,P_1)$ 是安全序列}{$(P_4,P_5,P_1,P_2,P_3)$ 是安全序列}
+\end{question}
+
+\begin{question}{28}
+哪些机制允许同一进程的不同部分驻留在彼此不相邻的物理地址区间？
+\par I. 动态分区；II. 固定分区；III. 分页；IV. 段页式；V. 分段。
+\options{I、II}{III、IV}{III、IV、V}{I、III、IV、V}
+\end{question}
+
+\begin{question}{29}
+关于常见的虚拟存储系统，哪一描述正确？
+\longoptions{段页式系统按段组织逻辑空间、按页框管理物理空间；按需调入可以支持大于可用物理内存的逻辑地址空间}{经典固定页长的请求分页系统允许应用为每个虚页任意挑选页面大小}{请求分页要求把每个程序的固定比例预先调入后才能启动}{最佳适应算法是标准的缺页页面置换算法}
+\end{question}
+
+\begin{question}{30}
+采用顺序扫描目录项的文件系统，解析一条普通路径且无符号链接时，下面哪个判断正确？
+\longoptions{现代操作系统的每个目录都改用散列组织}{相对路径也必须从文件系统根目录开始查找}{任一必需的路径分量在当前目录中缺失，此次解析即告失败}{定位目录项后必然已知全部数据块的物理位置}
+\end{question}
+
+\begin{question}{31}
+一个文件的五个连续逻辑数据块依次映射到磁盘块号 50、121、75、80、63。每个逻辑块承载 512 字节有效数据。该文件第 1569 个字节属于哪个磁盘块？
+\options{3}{80}{75}{63}
+\end{question}
+
+\begin{question}{32}
+关于通道式 I/O 和设备管理，哪些陈述有误？
+\par I. 通道本身是运行在 CPU 上的一段软件。
+\par II. 通道程序放在主存中供通道取用。
+\par III. 用户提交的设备号一律就是设备的物理编号。
+\par IV. 操作系统的设备管理子系统处理通道报告的 I/O 中断。
+\options{I、III}{I、IV}{II、III、IV}{II、IV}
+\end{question}
+
+\begin{question}{33}
+一条电路交换连接需要 $S$ 秒建立，路径含 $h$ 段链路，每段传播时延为 $D$。建立连接后，发送端以 $B$ bit/s 发送 $L$ 位，忽略额外协议开销。自开始建立连接算起，接收最后一位需多久？
+\twocoloptions{$hD+L/B$}{$S+hD+L/B$}{$S+h(D+L/B)$}{$S+L/B$}
+\end{question}
+
+\begin{question}{34}
+对于采用数据报交换的网络，哪项说法有误？
+\longoptions{各分组携带自己的寻址信息，可独立转发}{发送前无须建立虚电路}{同一来源发送的分组必定按发送次序到达终端}{网络结点可根据各分组的目的地址查找下一跳}
+\end{question}
+
+\begin{question}{35}
+一个理想化 CSMA/CD 总线最远两端相隔 1 km，无中继器。信号传播速度为 $200\,000$ km/s，发送速率为 1 Gb/s。只考虑传播延迟，最小帧长应为多少？
+\options{10\,000 bit}{1000 bit}{5000 bit}{20\,000 bit}
+\end{question}
+
+\begin{question}{36}
+为 IPv4 点到点链路分配地址。按传统子网规则保留网络地址和广播地址，需要恰好容纳两个端点。应使用哪一子网掩码？
+\twocoloptions{\texttt{255.255.255.252}}{\texttt{255.255.255.248}}{\texttt{255.255.255.240}}{\texttt{255.255.255.196}}
+\end{question}
+
+\begin{question}{37}
+一台电脑空缓存启动后，在以太校园网中通过 DHCP 自动获得 IPv4 配置，通过默认网关连接 IP 地址为 \texttt{202.37.0.25} 的 FTP 服务器。网关的链路地址未知。若连接一路正常，哪一协议的报文可能未出现？
+\options{IP}{ICMP}{ARP}{DHCP}
+\end{question}
+
+\begin{question}{38}
+某 IPv4 路由器具有以下转发表。收到目的地址为 \texttt{192.168.10.23} 的数据报，应如何转发？
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+前缀 & 下一跳 \\
+\midrule
+\texttt{192.168.1.0/24} & 直连 \\
+\texttt{192.168.2.0/24} & 直连 \\
+\texttt{192.168.3.0/24} & \texttt{192.168.1.35} \\
+\texttt{0.0.0.0/0} & \texttt{192.168.2.66} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\twocoloptions{交给 \texttt{192.168.1.35}}{交给 \texttt{192.168.2.66}}{直接投递}{丢弃}
+\end{question}
+
+\begin{question}{39}
+将总长为 3000 字节的 UDP 数据报装入一个 IPv4 数据报，经 MTU 为 1500 字节的以太网发送。IP 首部为 20 字节且允许分片，应产生多少片？
+\options{2 片}{3 片}{4 片}{无需分片}
+\end{question}
+
+\begin{question}{40}
+TCP 用哪种机制限制对端发送量，使本端接收缓冲区不被淹没？
+\twocoloptions{停等 ARQ}{回退 $N$ 帧 ARQ}{长度始终固定的滑动窗口}{按接收端通告调整的滑动窗口}
+\end{question}
+
+\subsection*{二、综合应用题}
+本部分有 7 题，合计 70 分。
+
+\problem{41}{11}
+用 $h(x)=x\bmod11$ 将 $1,13,12,34,38,33,27,22$ 依次存入散列表。冲突时将新结点接在对应桶的链尾。
+\begin{enumerate}[label=（\arabic*）]
+\item 列出各桶的结点次序。
+\item 成功查找时各关键字等概率，失败查找时散列所得桶号等概率。若查到链尾空指针也计一次探查，求两种平均探查长度。
+\item 查找 34 需要依次比较哪些关键字？
+\end{enumerate}
+
+\problem{42}{13}
+给定单链表的头指针。沿 \texttt{next} 反复前进，可能到达空指针，也可能回到已经走过的结点。设计一个算法判定是否存在环，说明思想，用 C 或 C++ 编写带关键注释的实现，并分析时间与辅助空间复杂度。
+
+\problem{43}{10}
+CPU 的地址总线宽 16 位（$A_{15}$ 至 $A_0$），数据总线宽 8 位（$D_7$ 至 $D_0$），存储器按字节编址。将 \texttt{3000H} 至 \texttt{4FFFH} 分配给 ROM，使用 $4\mathrm{K}\times2$ 位芯片；将 \texttt{5000H} 至 \texttt{67FFH} 分配给 SRAM，使用 $2\mathrm{K}\times4$ 位芯片。
+\begin{enumerate}[label=（\arabic*）]
+\item 分别求芯片数量。
+\item 说明各类芯片片内地址线和数据线如何连接 CPU。
+\item 按片选高有效、仅根据地址译码的约定，给出每组芯片的片选表达式。
+\end{enumerate}
+
+\problem{44}{11}
+处理器的硬件仲裁次序固定为 $A>B>C>D$。同时有多个未屏蔽请求时，按这一顺序响应。中断服务程序可以嵌套，服务期间用屏蔽字使服务所需时间越短的请求越优先，且屏蔽自身。主程序开放四类中断。挂起请求会保留，忽略切换开销。
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+中断源 & A & B & C & D \\
+\midrule
+所需 CPU 时间（$\mu$s） & 5 & 15 & 3 & 12 \\
+发出请求时刻（$\mu$s） & 0 & 8 & 10 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 给出四类服务程序的屏蔽字。按 A、B、C、D 排列各位，1 表示屏蔽。
+\item 画出从第一次请求到全部服务结束的 CPU 执行时间线。
+\item 分别求平均实际执行时间，以及从请求到服务完成的平均时间。
+\end{enumerate}
+
+\Needspace{13\baselineskip}
+\problem{45}{8}
+某按字节编址的分页系统中，每页为 1024 字节。下表中的页号、地址和页框号均为十进制。
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+虚页号 & 0 & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+存在位 & 1 & 1 & 0 & 1 & 0 & 1 \\
+引用位 & 1 & 1 & 0 & 0 & 0 & 0 \\
+修改位 & 0 & 1 & 0 & 0 & 0 & 1 \\
+页框号 & 4 & 3 & -- & 1 & -- & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 独立查询各地址 $793,1197,2099,3320,4188,5332$。给出可译出的物理地址，或指出缺页。查询本身不改变状态。
+\item 现实际读第 2 页，且无空闲页框，采用改进的 Clock 算法在本进程页框内置换。指出牺牲页、页表变化及上问的地址转换结果如何改变。
+\end{enumerate}
+
+\problem{46}{8}
+一个文件系统分别用连续分配或隐式链接分配管理两个文件，大小为 $20\,\mathrm{MiB}$ 与 $20\,\mathrm{KiB}$。物理块长为 4096 B，块号为 32 位；隐式链接的数据块固定保留 4 B 链接字段。假设每种方法可寻址 $2^{32}$ 块，链尾由文件长度识别，不预留块号。文件控制块已经读入内存。
+\begin{enumerate}[label=（\arabic*）]
+\item 忽略元数据占用和磁盘碎片，两种方法各可支持多大的单个文件？
+\item 为这两个文件记录物理位置时，各方案是否需要专用磁盘块？物理位置记录存在哪里？
+\item 对大文件分别独立读取偏移量为 $5.5\,\mathrm{KiB}$ 和 $16\,\mathrm{MiB}+5.5\,\mathrm{KiB}$ 的一个字节。每次读取前数据块缓存为空，两种方案各需读几次盘？
+\end{enumerate}
+
+\problem{47}{9}
+理想化的 CSMA/CD 两端站点 A、B 相隔 4 km，介质中的信号传播速率为 $200\,000$ km/s。两台站均以 100 Mb/s 发送，A 在 $t=0$ 开始，B 最早可同时开始。忽略处理开销。
+\begin{enumerate}[label=（\arabic*）]
+\item 若发生碰撞，从 A 开始发送到检测到碰撞，最短时间是多少？最坏时间采用什么上界？
+\item 假设 A 的帧足够长，求检测前 A 已发送的位数范围。
+\item 若两站改为相距 2 km，最小帧长应是多少？只考虑传播延迟。
+\item 若发送速率进一步提高而最小帧长保持不变，如何调整距离以继续满足检测要求？
+\end{enumerate}
