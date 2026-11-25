@@ -1,0 +1,75 @@
+% !TeX program = xelatex
+% 题目据计算机考研杂货铺模拟卷 1 改写，解析重新编写。
+% https://csgraduates.com/study_methods/408simulate/1/
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,booktabs,tabularx}
+\usepackage{enumitem,needspace,fancyhdr}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta}
+\pgfplotsset{compat=1.18}
+\usepackage{listings}
+\usepackage[hidelinks,bookmarksnumbered=false]{hyperref}
+\hypersetup{pdftitle={考研 408 模拟卷第一套}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\linespread{1.12}
+\raggedbottom
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 考研 408 模拟卷 · 第一套}
+\fancyhead[R]{\small \leftmark}
+\fancyfoot[C]{\small \thepage}
+\ctexset{section={format=\Large\bfseries},subsection={format=\large\bfseries}}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=1pt,topsep=2pt}
+\lstset{basicstyle=\footnotesize\ttfamily,columns=fullflexible,keepspaces,
+  showstringspaces=false,frame=single,aboveskip=6pt,belowskip=6pt}
+
+\newcommand{\choiceitem}[2]{\textbf{#1.}\enspace #2}
+\newcommand{\options}[4]{%
+  \par\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
+    \choiceitem{A}{#1} & \choiceitem{B}{#2} &
+    \choiceitem{C}{#3} & \choiceitem{D}{#4}
+  \end{tabularx}\par}
+\newcommand{\twocoloptions}[4]{%
+  \par\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+    \choiceitem{A}{#1} & \choiceitem{B}{#2} \\
+    \choiceitem{C}{#3} & \choiceitem{D}{#4}
+  \end{tabularx}\par}
+\newcommand{\longoptions}[4]{%
+  \par\choiceitem{A}{#1}\par\choiceitem{B}{#2}%
+  \par\choiceitem{C}{#3}\par\choiceitem{D}{#4}\par}
+\newenvironment{question}[1]{%
+  \par\addvspace{5pt}\noindent\begin{minipage}{\linewidth}
+  \hypertarget{q-#1}{}\textbf{\hyperlink{a-#1}{#1.}}\enspace\ignorespaces
+}{\end{minipage}\par}
+\newcommand{\problem}[2]{%
+  \Needspace{4\baselineskip}\par\addvspace{8pt}%
+  \hypertarget{q-#1}{}\textbf{\hyperlink{a-#1}{#1.}（#2 分）}\ignorespaces}
+\newcommand{\solution}[2]{%
+  \Needspace{3\baselineskip}\par\noindent
+  \hypertarget{a-#1}{}\textbf{\hyperlink{q-#1}{#1.}\enspace #2}\quad\ignorespaces}
+\newcommand{\work}[1]{%
+  \Needspace{5\baselineskip}\par\addvspace{8pt}\noindent
+  \hypertarget{a-#1}{}\textbf{\hyperlink{q-#1}{#1.}\enspace 解答}\par}
+\begin{document}
+\pdfbookmark[0]{试题}{paper}
+\markboth{试题}{试题}
+\begin{center}
+  {\LARGE\bfseries 计算机学科专业基础综合模拟卷\par}
+  \vspace{5pt}
+  {\Large\bfseries 第一套\par}
+  \vspace{5pt}
+  科目代码 408\qquad 满分 150 分\qquad 建议用时 180 分钟
+\end{center}
+\input{questions}
+
+\clearpage
+\pdfbookmark[0]{参考答案与解析}{solutions}
+\markboth{参考答案与解析}{参考答案与解析}
+\section*{参考答案与解析}
+\input{solutions}
+
+\end{document}

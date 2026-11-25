@@ -1,0 +1,354 @@
+\subsection*{一、单项选择题}
+本部分有 40 题，每题 2 分，合计 80 分。每题选出一项。
+
+\begin{question}{1}
+整数 $1$ 至 $n$ 按升序依次入栈，途中允许出栈。若最先弹出的是 $3$，第二个弹出的数有哪些可能？
+\twocoloptions{$2$ 以及 $4$ 至 $n$}{包含 $1$}{只有 $2$}{只有 $2$ 和 $4$}
+\end{question}
+
+\begin{question}{2}
+使用操作数栈 OPEN 按后缀顺序计算表达式。栈只能装两个值，以下哪一式可正常求值？
+\options{$A-B\times(C-D)$}{$(A-B)\times C-D$}{$A-B\times C-D$}{$(A-B)\times(C-D)$}
+\end{question}
+
+\begin{question}{3}
+完全二叉树按层次顺序存入 $A[1\ldots N]$。下标为 9 和 11 的结点，最近公共祖先的下标为多少？
+\options{4}{6}{2}{8}
+\end{question}
+
+\begin{question}{4}
+用二叉链表保存一棵关键字互异的二叉排序树。其最大关键字所在结点的指针具有什么必然性质？
+\twocoloptions{左指针为空}{右指针为空}{两指针都为空}{两指针都非空}
+\end{question}
+
+\begin{question}{5}
+对空二叉排序树按给定次序插入关键字。哪一组得到的树形与其余三组不同？
+\twocoloptions{$100,80,90,60,120,110,130$}{$100,120,110,130,80,60,90$}{$100,60,80,90,120,110,130$}{$100,80,60,90,120,130,110$}
+\end{question}
+
+\begin{question}{6}
+连通无向图 $G$ 的一棵生成树为 $T$。哪一描述有误？
+\twocoloptions{$T$ 包含于 $G$}{$T$ 是 $G$ 的一个连通分量}{$T$ 是包含 $G$ 全部顶点的极小连通子图}{$T$ 无环}
+\end{question}
+
+\begin{question}{7}
+一个不连通的无向简单图恰有 36 条边。它最少需要多少个顶点？
+\options{11}{10}{9}{8}
+\end{question}
+
+\begin{question}{8}
+有向无环图的一种拓扑排序把 $v_i$ 排在 $v_j$ 前面。哪种图结构与该排序矛盾？
+\twocoloptions{有边 $v_i\to v_j$}{存在 $v_i$ 到 $v_j$ 的路径}{没有边 $v_i\to v_j$}{存在 $v_j$ 到 $v_i$ 的路径}
+\end{question}
+
+\begin{question}{9}
+有序表长为 12，采用向下取整的中点做折半查找。分别假设查找各关键字等概率、落入各失败区间等概率。成功和失败的平均关键字比较次数分别为多少？
+\options{$\frac{37}{12},\frac{49}{13}$}{$\frac{35}{12},\frac{39}{13}$}{$\frac{37}{13},\frac{49}{13}$}{$\frac{37}{12},\frac{49}{12}$}
+\end{question}
+
+\begin{question}{10}
+记录以 $k_1$ 为主关键字、$k_2$ 为次关键字升序排列。以下哪种两趟排序一定满足要求？
+\twocoloptions{对 $k_1$ 直接插入，再对 $k_2$ 简单选择}{对 $k_2$ 直接插入，再对 $k_1$ 简单选择}{对 $k_1$ 简单选择，再对 $k_2$ 直接插入}{对 $k_2$ 简单选择，再对 $k_1$ 直接插入}
+\end{question}
+
+\begin{question}{11}
+5 路平衡归并有 18 个初始归并段。要构造每个内部结点都有 5 个孩子的归并树，最少补几个虚段？
+\options{1}{2}{3}{4}
+\end{question}
+
+\begin{question}{12}
+处理机以 15 MHz 时钟运行某混合程序，实测吞吐量为 10 MIPS。该程序平均每条指令访存一次，每次访存延迟为一周期。求实测的平均 CPI。
+\options{2.5}{2}{1.5}{1}
+\end{question}
+
+\begin{question}{13}
+把位串 \texttt{F0000000H} 分别解释为 IEEE 754 单精度浮点数、32 位原码整数、补码整数和移码整数（偏置为 $2^{31}$）。真值从大到小的顺序是什么？
+\twocoloptions{浮点数、原码、补码、移码}{浮点数、移码、补码、原码}{移码、原码、补码、浮点数}{移码、补码、原码、浮点数}
+\end{question}
+
+\begin{question}{14}
+把一个位样为 \texttt{8FA0H} 的 16 位有符号 \texttt{short} 扩展到 32 位寄存器，并保持数值不变。结果是什么？
+\options{\texttt{00008FA0H}}{\texttt{FFFF8FA0H}}{\texttt{FFFFFFA0H}}{\texttt{80008FA0H}}
+\end{question}
+
+\begin{question}{15}
+有关存储器的下列陈述，哪些有误？
+\par I. 用户可向 CD-ROM 写入一次。
+\par II. Flash 可按址读取，所以应归为 RAM。
+\par III. 所有 RAM 的读操作都会破坏所存信息。
+\par IV. SRAM 不依靠刷新维持数据，DRAM 需要恢复和刷新电荷。
+\options{I、II}{I、III、IV}{II、III}{I、II、III}
+\end{question}
+
+\begin{question}{16}
+在访存序列和其他条件相同时，改变哪一项只影响访问所花时间，并不改变 Cache 的命中与否？
+\options{块大小}{总容量}{访问延迟}{映射组织}
+\end{question}
+
+\begin{question}{17}
+假设栈在主存中，且地址计算耗时大于零、少于一次访存。取到操作数的以下速度比较，哪些成立？
+\par I. 立即寻址快于堆栈寻址。
+\par II. 堆栈寻址快于寄存器寻址。
+\par III. 寄存器间接寻址快于变址寻址。
+\par IV. 变址寻址快于存储器间接寻址。
+\options{I、IV}{II、III}{I、III、IV}{III、IV}
+\end{question}
+
+\begin{question}{18}
+决定下一条机器指令的取指地址时，通常以什么为依据？
+\twocoloptions{统一使用 PC 的值}{顺序执行用 PC，转移时直接用转移指令取指}{仅使用访存地址寄存器原有的值}{访问地址有时取自 PC，有时直接取地址寄存器原有的值}
+\end{question}
+
+\begin{question}{19}
+微程序控制器对取到的机器指令进行译码。用哪个字段选择执行该指令的微程序入口？
+\twocoloptions{机器指令的地址字段}{微指令的后继地址字段}{机器指令的操作码}{微指令的控制字段}
+\end{question}
+
+\begin{question}{20}
+关于总线仲裁，哪些陈述正确？
+\par I. 独立请求仲裁增加线路数量，换取较快的响应。
+\par II. 计数器定时查询只用一根请求线和一根设备编号信号线，且从 0 开始扫描时小编号优先。
+\par III. 链式查询中一个环节失效可能影响其后的设备。
+\par IV. 分布式仲裁由参与设备自行协商，无须中央仲裁器。
+\options{III、IV}{I、III、IV}{I、II、IV}{II、III、IV}
+\end{question}
+
+\begin{question}{21}
+一张 $640\times480$ 像素的未压缩图像有约 6.5 万种颜色。按最低定长位数编码像素，以 $56\,000\ \mathrm{bit/s}$ 发送，忽略报文开销。传完约需多久？
+\options{34.82 s}{42.86 s}{85.71 s}{87.8 s}
+\end{question}
+
+\begin{question}{22}
+按常见的 I/O 中断与通道模型，哪些说法有误？
+\par I. CPU 响应中断时，由软件关中断指令清除中断允许标志。
+\par II. 中断服务程序用普通转移指令作为最后一步。
+\par III. CPU 向通道下达任务所用的控制机制是中断。
+\par IV. 程序中断和通道 I/O 都有硬件和软件参与。
+\options{II、III、IV}{III、IV}{I、II、III}{I、III、IV}
+\end{question}
+
+\begin{question}{23}
+以下哪一操作可由用户态的程序发起？
+\twocoloptions{直接设定系统定时器}{执行陷入指令}{执行系统级存储器复位}{清除处理器的中断允许位}
+\end{question}
+
+\begin{question}{24}
+下面哪项通常无需采用所描述的多线程设计？
+\twocoloptions{把矩阵乘法拆成多个线程并行计算}{Web 服务器以工作线程处理并发 HTTP 请求}{键盘驱动为每个运行中的应用专门启动一个输入线程}{图形调试器以不同线程处理界面响应和调试工作}
+\end{question}
+
+\begin{question}{25}
+对记录型信号量 $S$ 执行 $V$ 操作。以下判断均针对加一后的 $S.\mathrm{value}$，哪些有误？
+\par I. 若值不大于 0，从该信号量的等待队列唤醒一项。
+\par II. 只有值严格小于 0，才会发生唤醒。
+\par III. 若值不大于 0，应从就绪队列唤醒进程；若值为正，无须唤醒。
+\options{I、III}{仅 I}{I、II、III}{II、III}
+\end{question}
+
+\begin{question}{26}
+在银行家算法的状态判定中，哪项结论成立？
+\twocoloptions{死锁状态仍可能有安全序列}{安全状态本身可能已经死锁}{没有安全序列就表示已经死锁}{已经死锁的状态不可能有安全序列}
+\end{question}
+
+\begin{question}{27}
+图中小圆点表示资源实例。进程指向资源是请求，资源指向进程是分配。对两个资源分配图执行简化，判断哪个系统已经死锁。
+\begin{center}
+\begin{tikzpicture}[x=9mm,y=9mm,>=Latex,
+  process/.style={circle,draw,minimum size=7mm,inner sep=1pt},
+  resource/.style={draw,minimum width=11mm,minimum height=5mm,inner sep=1pt},
+  edge/.style={->,shorten >=1pt,shorten <=1pt}]
+  \node[process] (a) at (0,1.55) {$P_1$};
+  \node[process] (b) at (0,-1.55) {$P_2$};
+  \node[resource,label=left:$R_2$] (r) at (-1.65,0) {$\bullet\,\bullet\,\bullet$};
+  \node[resource,label=right:$R_1$] (s) at (1.65,0) {$\bullet\,\bullet$};
+  \draw[edge] (r) to[bend left=16] (a);
+  \draw[edge] (a) to[bend left=16] (r);
+  \draw[edge] (r) to[bend right=16] (b);
+  \draw[edge] (b) to[bend right=16] (r);
+  \draw[edge] (a) to[bend left=16] (s);
+  \draw[edge] (s) to[bend left=16] (a);
+  \draw[edge] (s) to[bend left=15] (b);
+  \node at (0,-2.95) {I};
+
+  \begin{scope}[xshift=7.1cm]
+    \node[process] (a) at (0,1.55) {$P_1$};
+    \node[process] (b) at (-2,-1.28) {$P_2$};
+    \node[process] (c) at (2,-1.28) {$P_3$};
+    \node[resource,label=left:$R_1$] (r) at (-2,0.65) {$\bullet$};
+    \node[resource,label=right:$R_2$] (s) at (2,0.65) {$\bullet\,\bullet$};
+    \node[resource,label=above:$R_3$] (t) at (0,-0.62) {$\bullet\,\bullet$};
+    \node[resource,label=below:$R_4$] (u) at (0,-1.70) {$\bullet$};
+    \draw[edge] (a) to[bend right=22] (r);
+    \draw[edge] (r) -- (b);
+    \draw[edge] (s) to[bend right=22] (a);
+    \draw[edge] (s) to[bend right=15] (c);
+    \draw[edge] (c) to[bend right=15] (s);
+    \draw[edge] (t) -- (b);
+    \draw[edge] (c) -- (t);
+    \draw[edge] (b) to[bend right=10] (u);
+    \draw[edge] (u) to[bend right=10] (c);
+    \node at (0,-2.95) {II};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\options{仅 I}{仅 II}{I 和 II}{均无死锁}
+\end{question}
+
+\begin{question}{28}
+发生缺页且没有空闲页框，还假定所选牺牲页必须写回。哪一顺序正确？
+\longoptions{选牺牲页，写回，引发缺页异常，读入所需页}{选牺牲页，读入所需页，引发缺页异常，写回}{引发缺页异常，选牺牲页，写回，读入所需页}{引发缺页异常，选牺牲页，读入所需页，写回}
+\end{question}
+
+\begin{question}{29}
+文件系统执行 \texttt{open} 时，需要为后续读写建立打开文件记录。通常在哪类信息尚未缓存时把它调入内存？
+\twocoloptions{整个文件的正文}{文件控制信息}{整个文件分配表}{存储设备的超级块}
+\end{question}
+
+\begin{question}{30}
+按教材对记录式文件的讨论，以下哪项描述正确？
+\twocoloptions{文件系统无法将文件名解析至相应存储位置}{多级目录访问必须同时指定一条路径和一个用户目录名}{各物理块等长且用户可以随意指定块长}{逻辑记录可作为记录式文件的基本存取单位}
+\end{question}
+
+\begin{question}{31}
+磁盘转速为 $3000\,\mathrm{r/min}$，每道 8 个扇区，每扇区 512 B。按磁头看到的物理次序，扇区号循环为 $0,3,6,1,4,7,2,5$。磁头已就位，但需再等半圈才能遇到 0 号扇区。控制器读完一扇区后要花两个扇区时间将数据传给内存，这期间不能读盘。按逻辑编号读取整道数据并全部交给内存，耗时和有效速率分别是多少？取 $1\,\mathrm{KB}=1000\,\mathrm{B}$。
+\twocoloptions{0.07 s，58.5 KB/s}{0.07 s，57.1 KB/s}{0.08 s，57.1 KB/s}{0.08 s，58.5 KB/s}
+\end{question}
+
+\begin{question}{32}
+CPU 产出打印数据的速度远大于打印设备的消费速度。哪种技术直接用于缓解这一速率差异？
+\options{并行技术}{通道技术}{缓冲技术}{堆栈技术}
+\end{question}
+
+\begin{question}{33}
+两台网络设备的对等层实体，应依照什么约定交换信息？
+\options{模块接口}{该层协议}{服务原语}{线路电信号}
+\end{question}
+
+\begin{question}{34}
+以下对电路交换、虚电路和 IP 数据报的描述，哪一项正确？
+\longoptions{同一物理链路至多承载一条虚电路}{所有虚电路都会在一次会话结束时拆除}{数据报虽然允许丢失，但保证依发送顺序到达}{IP 数据报的首部提供源地址和目的地址}
+\end{question}
+
+\begin{question}{35}
+采用截断二进制指数退避的以太网中，站点发生第 5 次碰撞后，所抽取的随机整数 $r$ 等于 4 的概率是多少？
+\options{$1/8$}{$1/16$}{$1/32$}{$1/64$}
+\end{question}
+
+\begin{question}{36}
+以太网检测冲突后按二进制指数退避选择重传等待时间。它的主要作用是什么？
+\twocoloptions{省去冲突检测}{保证每次重传成功}{连续冲突时扩大随机等待范围，缓解高负载下的争用}{消除传播时延对冲突的影响}
+\end{question}
+
+\begin{question}{37}
+同一子网内四台主机的掩码都是 \texttt{255.255.255.224}。若恰有一个 IP 地址分配到了另一个子网，哪一个是异常地址？
+\options{\texttt{200.10.1.60}}{\texttt{200.10.1.65}}{\texttt{200.10.1.70}}{\texttt{200.10.1.75}}
+\end{question}
+
+\begin{question}{38}
+IPv4 数据报经普通路由转发，可能分片，沿途无地址转换。下列哪一首部字段保持原值？
+\options{总长度}{首部校验和}{生存时间}{源地址}
+\end{question}
+
+\begin{question}{39}
+链路的带宽是 $1\,\mathrm{Gb/s}$，单向端到端时延为 10 ms，TCP 发送窗口上限为 65\,535 B。忽略其他限制，由发送窗口决定的吞吐量上限约为多少？
+\options{1 Mb/s}{3.3 Mb/s}{26.2 Mb/s}{52.4 Mb/s}
+\end{question}
+
+\begin{question}{40}
+下列哪些属于 DNS 体系？
+\par I. 分层域名空间。
+\par II. 分布式域名记录数据库。
+\par III. 域名服务器。
+\par IV. 内网地址与公网地址的转换程序。
+\options{I、II}{I、II、III}{II、III}{I、II、III、IV}
+\end{question}
+
+\subsection*{二、综合应用题}
+本部分有 7 题，合计 70 分。
+
+\problem{41}{10}
+给定加权连通无向图。考虑如下算法：任选当前图中的一个环，删除该环上一条最大权边，循环操作直至无环。判断它能否保证得到最小生成树。如果能，证明其正确性；否则给出反例。
+
+\problem{42}{12}
+在用二叉链表保存的二叉树中，要求找出从根到指定结点的路径。说明算法思路，给出结点结构及带关键注释的 C 或 C++ 实现。
+
+\Needspace{17\baselineskip}
+\problem{43}{12}
+下面的函数计算两个长度为 8 的浮点向量的内积。
+\begin{lstlisting}[language=C]
+float dot(const float x[8], const float y[8]) {
+    float sum = 0.0f;
+    for (int i = 0; i < 8; ++i) {
+        sum += x[i] * y[i];
+    }
+    return sum;
+}
+\end{lstlisting}
+每个 \texttt{float} 占 4 B，内存按字节编址，数组 $x$ 从 \texttt{00000040H} 起连续存放，$y$ 紧接在 $x$ 后面。Cache 初始为空，容量为 32 B。循环变量和累加量位于寄存器，每次迭代先读 $x[i]$，再读 $y[i]$。
+\begin{enumerate}[label=（\arabic*）]
+\item 分析这两组数组访问的时间和空间局部性。
+\item 如果数据 Cache 为直接映射，块长 16 B，逐次指出数组访问是否命中，并计算命中率。
+\item 将第（2）问的 Cache 改为二路组相联，块长 8 B，采用 LRU 替换，求命中率。
+\item 在第（2）问的条件下，令 $x$ 实际占 12 个元素的空间，循环仍只使用前 8 个元素，求命中率。
+\end{enumerate}
+
+\problem{44}{12}
+磁盘以 $1\,\mathrm{MB/s}$ 的速率传送数据，每次数据交互以 32 位字为单位。CPU 主频为 50 MHz，容量单位用十进制。分别计算三种方式下 CPU 用于磁盘 I/O 的时间比例。
+\begin{enumerate}[label=（\arabic*）]
+\item CPU 以忙等待方式持续轮询并及时取走各个字。
+\item 每传一个字触发一次中断，CPU 的总服务开销是 100 个周期。
+\item DMA 按平均 4 KB 为一批传输。启动耗时 1000 个周期，完成中断耗时 500 个周期。采用稳态传输速率估算，忽略 DMA 争用总线的开销。
+\end{enumerate}
+
+\problem{45}{7}
+某磁盘有 19\,456 个柱面、16 个磁头，每道 63 个扇区，转速为 $5400\,\mathrm{r/min}$。
+\begin{enumerate}[label=（\arabic*）]
+\item 平均寻道时间为 10 ms。求读取一个随机扇区的平均耗时。
+\item 用它作为换页设备，每页恰占一个扇区。一次置换先写出旧页再读入新页，写出寻道平均耗时 10 ms，随后读入寻道平均耗时 1 ms。两次操作均按半圈估算平均旋转延迟。求合计平均耗时。
+\item 若大量打开的文件同时产生分散的 I/O 请求，而驱动器很少，会对磁盘服务产生什么影响？
+\end{enumerate}
+
+\problem{46}{9}
+某进程拥有 4 个页框，初始状态见表。装入时间与末次访问时间使用从进程启动起算的时钟读数，$R$ 为访问位，$M$ 为修改位。
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+页框 & 虚页号 & 装入时间 & 末次访问时间 & $R$ & $M$ \\
+\midrule
+0 & 2 & 60  & 161 & 0 & 1 \\
+1 & 1 & 130 & 160 & 0 & 0 \\
+2 & 0 & 26  & 162 & 1 & 0 \\
+3 & 3 & 20  & 163 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 访问虚页 4 时，FIFO 淘汰哪个页框中的页面？说明理由。
+\item 同样的初态下，LRU 会选哪个页框？说明理由。
+\item 改进型 Clock 会选哪个页框？说明理由。
+\item 从表中初态独立开始，采用 LRU 处理访问序列 $4,0,0,0,2,4,2,1,0,3,2$。计算缺页次数。
+\end{enumerate}
+
+\Needspace{12\baselineskip}
+\problem{47}{8}
+下表给出 TCP 在各发送轮次开始时的拥塞窗口，单位为报文段。采用表中所示的简化快恢复模型，三次重复 ACK 触发减半，之后进入拥塞避免。
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l*{13}{r}}
+\toprule
+轮次 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\
+窗口 & 1 & 2 & 4 & 8 & 16 & 32 & 33 & 34 & 35 & 36 & 37 & 38 & 39 \\
+\midrule
+轮次 & 14 & 15 & 16 & 17 & 18 & 19 & 20 & 21 & 22 & 23 & 24 & 25 & 26 \\
+窗口 & 40 & 41 & 42 & 21 & 22 & 23 & 24 & 25 & 26 & 1 & 2 & 4 & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 以轮次为横轴、拥塞窗口为纵轴画出变化曲线。
+\item 标出慢开始和拥塞避免分别对应的区间。
+\item 第 16、22 轮之后各是怎样发现报文段丢失的？
+\item 第 1、18、24 轮的慢开始门限分别是多少？
+\item 若每轮都发满窗口，第 70 个报文段在哪一轮发出？
+\item 若第 26 轮后收到三个重复 ACK，恢复后窗口和门限各取多少？
+\end{enumerate}
