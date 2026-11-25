@@ -1,0 +1,401 @@
+\subsection*{一、单项选择题}
+本部分有 40 题，每题 2 分，合计 80 分。每题选出一项。
+
+\begin{question}{1}
+给定正整数 $n$，假定整数加法和乘法均为常数时间。求下列程序的时间复杂度。
+\begin{lstlisting}[language=C]
+int y = 0;
+while ((y + 1) * (y + 1) <= n) {
+    ++y;
+}
+\end{lstlisting}
+\options{$O(\log n)$}{$O(n)$}{$O(n\log n)$}{$O(\sqrt n)$}
+\end{question}
+
+\begin{question}{2}
+容量为 $m$ 的数组按下标递增方向构成循环队列，并保留一个空单元。设 $f$ 指向队首，$r$ 指向尾元素之后的位置。如何求当前元素个数？
+\twocoloptions{$(r-f+m)\bmod m$}{$(r-f+1)\bmod m$}{$r-f-1$}{$r-f$}
+\end{question}
+
+\begin{question}{3}
+将带标记的字母 $o_1,o_2,o_3,p,s$ 依次压入同一栈，允许交替出栈。去掉标记后，出栈串恰是 \texttt{ooops}。符合条件的带标记出栈次序有多少种？
+\options{1}{3}{5}{6}
+\end{question}
+
+\begin{question}{4}
+一棵二叉树恰有 100 层，每个非叶结点都有两个孩子。它最少有多少个结点？
+\options{100}{201}{199}{200}
+\end{question}
+
+\begin{question}{5}
+结点标识互不相同。只给出以下哪对遍历结果，可能仍无法确定原二叉树的结构？
+\twocoloptions{前序与中序}{后序与中序}{中序与层序}{前序与层序}
+\end{question}
+
+\begin{question}{6}
+在含 15 个结点的 AVL 树中成功查找 28，沿途比较的键可能是哪一组？
+\twocoloptions{$30,36$}{$38,48,28$}{$48,18,38,28$}{$60,20,50,40,38,28$}
+\end{question}
+
+\begin{question}{7}
+16 个符号的权值相同且均为正。对此构造二叉哈夫曼树，其结构符合哪项描述？
+\twocoloptions{有且仅有一个度为 1 的结点}{各叶结点不全在同一层}{共有五层，前四层满，所有叶结点都在第五层}{共有四层}
+\end{question}
+
+\begin{question}{8}
+关于常见的 B 树和叶结点带有顺序链接的 B+ 树，哪项说法有误？
+\twocoloptions{两者都可以只沿叶结点的链接完成顺序扫描}{两者均为平衡的多路搜索树}{两者均可用于按键值随机查找}{两者均可用作文件索引}
+\end{question}
+
+\begin{question}{9}
+对序列 $(25,84,21,47,15,27,68,35,20)$ 排序，前三次主要步骤结束时分别得到下面的序列。最符合该记录的算法是什么？
+\[
+\begin{array}{c|rrrrrrrrr}
+1&20&15&21&25&47&27&68&35&84\\
+2&15&20&21&25&35&27&47&68&84\\
+3&15&20&21&25&27&35&47&68&84
+\end{array}
+\]
+\options{选择排序}{希尔排序}{归并排序}{快速排序}
+\end{question}
+
+\begin{question}{10}
+将 $(84,47,15,21,25)$ 按递增顺序排序，依次观察到 $(25,47,15,21,84)$、$(21,15,25,47,84)$ 两个中间状态。哪种算法可以产生这组状态？
+\options{堆排序}{冒泡排序}{快速排序}{直接插入排序}
+\end{question}
+
+\begin{question}{11}
+以通常的实现为准，下列哪组算法的运行时间量级均与输入记录的初始排列无关？
+\twocoloptions{直接插入、快速}{二路归并、快速}{简单选择、二路归并}{直接插入、二路归并}
+\end{question}
+
+\begin{question}{12}
+从指令集体系结构的角度看，下列哪些部件可由系统汇编程序直接访问？
+\par I. 指令缓冲器；II. 移位器；III. 通用寄存器；
+IV. 指令集公开的中断控制寄存器；V. 乘法器；VI. 先行进位链。
+\options{I、II、III}{IV、V、VI}{III、IV}{I、II、V、VI}
+\end{question}
+
+\begin{question}{13}
+8 位补码中恰有 3 个 1，其余全是 0。该补码可表示的最小整数是多少？
+\options{$-127$}{$-32$}{$-125$}{$-3$}
+\end{question}
+
+\begin{question}{14}
+在 IEEE 754 的单精度规格化负数中，哪个值最接近零？
+\options{$-2^{-126}$}{$-2^{-23}\cdot2^{-126}$}{$-2^{-23}\cdot2^{-127}$}{$-2^{-127}$}
+\end{question}
+
+\begin{question}{15}
+关于 SRAM 和 DRAM，有哪些判断有误？
+\par I. 断电后只有 DRAM 丢失数据。
+II. DRAM 的集成度较高，所以访问速度也更快。
+III. 通常用 DRAM 组成内存，用 SRAM 组成 Cache。
+IV. 只要需要刷新，DRAM 的功耗就必然高于 SRAM。
+\options{II、III、IV}{I、III、IV}{I、II、III}{I、II、IV}
+\end{question}
+
+\begin{question}{16}
+Cache 每次查找用时 10 ns，未命中后还需串行访问主存 50 ns。5000 次读取中有 4800 次命中。若用 Cache 存取时间除以实际平均访问时间定义效率，结果约为多少？
+\options{0.833}{0.856}{0.958}{0.862}
+\end{question}
+
+\begin{question}{17}
+在堆栈型指令系统中，双操作数的算术指令采用零地址格式。它从哪里取得操作数？
+\twocoloptions{暂存器和总线}{通用寄存器}{暂存器和 ALU}{栈顶与次栈顶}
+\end{question}
+
+\begin{question}{18}
+关于微程序控制，以下哪些叙述成立？
+\par I. 采用微程序控制的处理器才称为微处理器。
+II. 可用对应的微程序实现每条机器指令。
+III. 直接编码方式的微操作执行效率最低。
+IV. 水平型微指令可支持多条兼容微命令并行发出。
+\options{I、II}{II、IV}{I、III}{II、III、IV}
+\end{question}
+
+\begin{question}{19}
+采用字段直接编码时，一组不能同时发出的微命令应如何安排？
+\twocoloptions{放在同一个字段中}{分别进行多级译码}{分别放在不同字段中}{位置不受编码约束}
+\end{question}
+
+\begin{question}{20}
+下列哪种信息交换最适合采用异步握手？
+\twocoloptions{打印接口与外部打印机之间，二者没有共同时钟}{由统一时钟控制的 CPU 与主存之间}{由总线时钟定时的 PCI 数据传输}{两个以固定同一时序运行的部件之间}
+\end{question}
+
+\begin{question}{21}
+进入中断处理过程时，特别需要保存哪两种状态，以便中断返回后继续被打断的执行？
+\options{PC 和 PSW}{PC 和 IR}{AR 和 IR}{AR 和 PSW}
+\end{question}
+
+\begin{question}{22}
+两个并行芯片分别为 $1\mathrm{K}\times 8$ 位 ROM 和同规格 RAM。只统计地址和数据引脚，不计控制、电源等引脚。两者分别有几个？
+\options{13、18}{13、13}{18、18}{18、13}
+\end{question}
+
+\begin{question}{23}
+下列哪种操作必须由 OS 内核在核心态完成？
+\twocoloptions{经非特权接口读取时间}{普通通用寄存器清零}{执行系统调用的内核服务例程}{读取本进程有访问权的数据}
+\end{question}
+
+\begin{question}{24}
+以下哪些调度算法以分配时间片为基本机制？
+\par I. 时间片轮转；
+II. 按级别分配时间片的多级反馈队列；
+III. 抢占式最高优先级调度；
+IV. 先来先服务；
+V. 高响应比优先。
+\options{I、II}{I、II、IV}{I、IV、V}{I、II、III}
+\end{question}
+
+\begin{question}{25}
+四向路口各有进、出车道。以下示意来自同一入口的三种行驶方向，其他入口的轨迹可旋转得到。采用分区模型，车辆先取得所经区域的互斥使用权，同时允许四辆来自不同入口的右转车辆并行通过。至少需要把公共区域分成几块？
+\begin{center}
+\begin{tikzpicture}[x=7mm,y=7mm,>=Latex]
+  \foreach \x/\kind/\caption in {0/0/直行,6/1/左转,12/2/右转}{
+    \begin{scope}[shift={(\x,0)}]
+      \foreach \sx in {-1,1}{
+        \foreach \sy in {-1,1}{
+          \draw (\sx*2,\sy*.65) -- (\sx*.65,\sy*.65) -- (\sx*.65,\sy*2);
+        }
+      }
+      \draw[dashed,gray] (-2,0)--(-.65,0) (.65,0)--(2,0)
+        (0,-2)--(0,-.65) (0,.65)--(0,2);
+      \ifcase\kind
+        \draw[very thick,->] (1.8,.32)--(-1.8,.32);
+      \or
+        \draw[very thick,->] (1.8,.32)--(.28,.32)
+          to[out=180,in=90] (-.32,-.28)--(-.32,-1.8);
+      \or
+        \draw[very thick,->] (1.8,.32)--(.74,.32)
+          to[out=180,in=270] (.32,.74)--(.32,1.8);
+      \fi
+      \node at (0,-2.45) {\small\caption};
+    \end{scope}
+  }
+\end{tikzpicture}
+\end{center}
+\options{1}{2}{4}{没有固定下界}
+\end{question}
+
+\begin{question}{26}
+两个进程共享初值为 1 的记录型互斥信号量 \texttt{mutex}。若其值是 0，则哪个描述符合信号量状态？
+\twocoloptions{临界区可由任一进程进入}{一进程持有互斥权，无进程因该信号量阻塞}{一进程持有互斥权，另一进程阻塞在该信号量}{无人持有互斥权，有进程阻塞}
+\end{question}
+
+\begin{question}{27}
+两个并发进程访问共享整数 $x,y,z$。初值 $z=2$，信号量 $s_1=s_2=0$。下列代码均执行完成，求 $(x,y,z)$。
+\[
+\begin{array}{l|l}
+P_1 & P_2\\\hline
+y\gets1 & x\gets1\\
+y\gets y+2 & x\gets x+1\\
+z\gets y+1 & P(s_1)\\
+V(s_1) & x\gets x+y\\
+P(s_2) & z\gets x+z\\
+y\gets z+y & V(s_2)
+\end{array}
+\]
+\options{$(5,9,9)$}{$(5,9,4)$}{$(5,12,9)$}{$(5,12,4)$}
+\end{question}
+
+\begin{question}{28}
+操作系统管理外存的交换区时，最直接的优化目标是什么？
+\twocoloptions{提升所有负载的系统吞吐量}{尽量提高磁盘空间利用率}{降低存储介质成本}{缩短页或进程映像的换入和换出时间}
+\end{question}
+
+\begin{question}{29}
+关于分页与虚拟内存，哪些说法有误？
+\par I. 页大小翻倍会使缺页次数恰好减半。
+II. 请求分页能扩大进程可使用的逻辑地址空间。
+III. 页越小越好，因为内部碎片会减少。
+IV. 虚拟地址空间大小总等于主存与辅存容量之和。
+\options{I、III、IV}{II、III、IV}{III、IV}{I、II、III、IV}
+\end{question}
+
+\begin{question}{30}
+一台 64 位系统采用 48 位有效虚拟地址。页面大小为 8 KiB，页表项占 8 B，每张页表放在一页中。完整表示虚页号至少需要几级页表？
+\options{3}{4}{5}{6}
+\end{question}
+
+\begin{question}{31}
+文件采用三级索引，根索引块逐级间接指向数据块。每块 $1024$ B，每个块号 4 B，无直接地址。其最大数据长度约为多少？
+\options{16 GiB}{32 GiB}{8 GiB}{前三项均不对}
+\end{question}
+
+\begin{question}{32}
+磁头位于 100 道，待处理请求依次为 $55,58,39,18,90,160,150,38,184$。若按最短寻道时间优先服务，且距离越短寻道越快，总移动距离是多少道？
+\options{55}{184}{200}{248}
+\end{question}
+
+\begin{question}{33}
+在 OSI 参考模型中，哪个层次以端系统为单位向上一层提供可靠的数据传送服务？
+\options{物理层}{数据链路层}{网络层}{传输层}
+\end{question}
+
+\begin{question}{34}
+一个信道的带宽为 4 kHz，信噪比为 30 dB。按香农公式计算，其理论容量最接近哪个值？
+\options{10 kb/s}{20 kb/s}{30 kb/s}{40 kb/s}
+\end{question}
+
+\begin{question}{35}
+在使用 CSMA/CD 的共享以太网上，提升传输速率后怎样仍可使发送方检测到最远处的冲突？
+\twocoloptions{保持网络直径，减小最短帧长}{缩小网络直径，或增大最短帧长}{增大网络直径，同时减小最短帧长}{保持最短帧长，增大网络直径}
+\end{question}
+
+\begin{question}{36}
+主机地址为 \texttt{129.23.144.16}。所有主机使用掩码 \texttt{255.255.192.0}，以下哪个目标不在该主机的直连子网？
+\options{\texttt{129.23.191.21}}{\texttt{129.23.127.222}}{\texttt{129.23.130.33}}{\texttt{129.23.148.127}}
+\end{question}
+
+\begin{question}{37}
+在使用 TCP 和 IPv4 的通信中，接收端需要将乱序到达的 TCP 数据恢复为顺序字节流，并重组被分片的 IP 数据报。两个任务分别由哪些层实现？
+\twocoloptions{均由网络层实现}{均由传输层实现}{网络层、传输层}{传输层、网络层}
+\end{question}
+
+\begin{question}{38}
+以太网中的一台主机收到针对自身地址的普通 ARP 查询后，通常怎样发送应答帧？
+\options{向请求方单播}{向局部节点组播}{向全部节点广播}{发送点播流}
+\end{question}
+
+\begin{question}{39}
+关于 TCP，哪些判断有误？
+\par I. 一条连接具有两个通信端点。
+II. 接收字节流之前无须建立连接。
+III. 传输层直接把应用字节切分为 IP 数据报。
+IV. 接收端向应用层交付有序字节流。
+\options{I、II}{I、II、III}{II、III}{I、II、III、IV}
+\end{question}
+
+\begin{question}{40}
+一条 TCP 连接的 MSS 为 1 KiB。某一 RTT 开始时，慢启动阈值为 2 KiB，拥塞窗口为 4 KiB。该轮发送的 4 KiB 全部得到确认，接收方最新通告窗口为 2 KiB。下一轮最多可以发送多少新数据？
+\options{2 KiB}{5 KiB}{3 KiB}{4 KiB}
+\end{question}
+
+\subsection*{二、综合应用题}
+本部分有 7 题，合计 70 分。
+
+\Needspace{14\baselineskip}
+\problem{41}{11}
+下图是一个 AOE 网，边上数值表示活动所需时间。
+\begin{center}
+\begin{tikzpicture}[x=27mm,y=14mm,>=Latex,
+  v/.style={draw,minimum width=9mm,minimum height=7mm},
+  a/.style={->,semithick}]
+  \foreach \i/\x/\y in {1/0/1,2/0/0,3/1/1,4/1/0,5/2/1,6/2/0,7/3/1,8/3/0}{
+    \node[v] (v\i) at (\x,\y) {$V_\i$};
+  }
+  \foreach \i/\j/\w in {1/3/3,3/5/10,5/7/3,2/4/5,4/6/4,6/8/6}{
+    \draw[a] (v\i) -- node[above] {\small\w} (v\j);
+  }
+  \foreach \i/\j/\w in {1/2/2,3/4/3,6/5/2,7/8/1}{
+    \draw[a] (v\i) -- node[right] {\small\w} (v\j);
+  }
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 给出顶点按编号排列的带权邻接矩阵。无弧且行列不同时用 $\infty$，对角线填 0。
+\item 列出该图的所有拓扑次序。
+\item 取 $V_1$ 为工程起点，取 $V_8$ 为工程终点。求各事件的最早和最晚发生时刻、各活动的最早和最晚开工时刻，并给出所有关键路径。
+\item 对每个顶点求从 $V_1$ 出发的最短距离和相应最短路径。
+\end{enumerate}
+
+\problem{42}{13}
+把某个非降序数组的前缀挪到末尾，可以得到它的一次旋转。例如 $(3,4,5,1,2)$ 来自 $(1,2,3,4,5)$。给定一个非空旋转结果，元素允许重复，要求找出最小值。
+\begin{enumerate}[label=（\arabic*）]
+\item 说明算法思路。
+\item 给出 C 或 C++ 实现，注释关键步骤。
+\item 分别分析元素互异及允许重复时的时间复杂度，并说明空间复杂度。
+\end{enumerate}
+
+\Needspace{10\baselineskip}
+\problem{43}{11}
+主存按字节编址，地址宽 16 位。数据 Cache 有 32 行，为二路组相联，每块 16 B。每行有一个有效位和一个脏位，采用写回策略。
+\begin{enumerate}[label=（\arabic*）]
+\item 给出主存地址中的标记位、组索引位及块内偏移位。算出存储数据、标记、有效位和脏位所需的总位数。
+\item 字长 4 B。Cache 初始为空，CPU 按字编号 0 到 99 顺序读一遍，连续读六遍。求总命中率。
+\item 组 10 的第 1 路保存的标记为 \texttt{36H}，有效位为 1。CPU 访问字的起始字节地址 \texttt{36A8H} 时是否命中？若命中，写出 Cache 的组号、路号及块内字偏移。
+\end{enumerate}
+
+\problem{44}{12}
+有一条带返回转移指令，位于主存字地址 $M$，地址字段为 $K$。取指后 PC 自增 1。该指令把返回地址保存于主存单元 $K$，并从地址 $K+1$ 开始执行子程序。子程序结束时可经地址 $K$ 间接返回。
+\begin{enumerate}[label=（\arabic*）]
+\item 设计取指周期和执行周期各三个节拍的硬布线微操作。用 PC、MAR、MDR、IR 表示程序计数器、主存地址寄存器、主存数据寄存器和指令寄存器。主存读写可以跨多个节拍。
+\item 改用微程序控制，说明新增的控存寻址与取微指令步骤。
+\item 若 6 位操作码全部使用，并为每条机器指令设一个执行微程序，共需多少个执行微程序？共享的取指、中断等例程另计。
+\item 比较两种控制器产生控制信号的原理、典型速度及可修改性。
+\end{enumerate}
+
+\Needspace{12\baselineskip}
+\problem{45}{7}
+五个进程的到达时刻和 CPU 服务时间如下表，调度均为非抢占式。分别使用先来先服务、短作业优先和高响应比优先，计算平均周转时间及平均带权周转时间。
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+进程 & $P_1$ & $P_2$ & $P_3$ & $P_4$ & $P_5$ \\
+\midrule
+到达时刻 & 0 & 2 & 4 & 6 & 8 \\
+服务时间 & 3 & 6 & 4 & 5 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{13\baselineskip}
+\problem{46}{7}
+分页系统的物理内存为 256 KiB，页和页框均为 1 KiB。位示图如下，各行从左至右对应连续页框，未列部分的页框号更大。0 表示空闲，1 表示已分配。现装入一个长约 5.2 KiB 的作业。
+\begin{center}
+\small
+\begin{tabular}{r@{\quad}l}
+\toprule
+行首的页框号 & 位示图前缀（每组四位）\\
+\midrule
+0 & \texttt{1111 1111 1111 1111}\\
+16 & \texttt{1111 1011 1110 0011}\\
+32 & \texttt{1100 0000 0000 1111}\\
+48 & \texttt{1111 1000 0100 0101}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 按页框号从小到大分配。写出该作业的页表，页号从 0 开始。
+\item 说明产生了哪类碎片，并估计大小。
+\item 若物理内存改成 64 MiB，页框改成 4 KiB，位示图占多大空间？
+\end{enumerate}
+
+\Needspace{16\baselineskip}
+\problem{47}{9}
+主机 A 与同一局域网内的 B 进行 TCP 通信。下表从抓包记录中提取了相关首部字段，十六进制量用等宽字体表示。报文按捕获次序排列，编号 2、3、6 为 A 收到的包。各校验和正确，TCP 窗口单位为字节且未协商窗口扩大因子。
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{cclrrrrcl}
+\toprule
+编号 & 方向 & IP 上层 & IP 总长 & IP 首部 & TCP 首部 &
+窗口 & 标志 & TCP 序号、确认号 \\
+\midrule
+1 & 发 & TCP  & 48 & 20 & 28 & \texttt{FFFF} & SYN &
+\texttt{2268B990}, \texttt{00000000} \\
+2 & 收 & ICMP & 47 & 20 & -- & -- & -- & -- \\
+3 & 收 & TCP  & 48 & 20 & 28 & \texttt{2000} & SYN+ACK &
+\texttt{5B9FF71C}, \texttt{2268B991} \\
+4 & 发 & TCP  & 40 & 20 & 20 & \texttt{FFFF} & ACK &
+\texttt{2268B991}, \texttt{5B9FF71D} \\
+5 & 发 & TCP  & 56 & 20 & 20 & \texttt{FFFF} & PSH+ACK &
+\texttt{2268B991}, \texttt{5B9FF71D} \\
+6 & 收 & TCP  & 40 & 20 & 20 & \texttt{2000} & ACK &
+\texttt{5B9FF71D}, \texttt{2268B9A1} \\
+7 & 发 & TCP  & 56 & 20 & 20 & \texttt{FFFF} & PSH+ACK &
+\texttt{2268B9A1}, \texttt{5B9FF71D} \\
+8 & 发 & TCP  & 72 & 20 & 20 & \texttt{FFFF} & PSH+ACK &
+\texttt{2268B9A1}, \texttt{5B9FF71D} \\
+\bottomrule
+\end{tabular}\par
+\smallskip
+\footnotesize IP 长度和两种首部长度均以 B 为单位。
+\end{center}
+\begin{enumerate}[label=（\arabic*）]
+\item 哪几个包完成三次握手？连接建立后，B 发送的第一个应用数据字节的序号是什么？
+\item A 发出的 TCP 报文共携带了多少字节有效载荷（计入重传）？按序号去重后是多少字节？
+\item 若 B 收到表中 A 发出的所有包，下一条累计确认的确认号是多少（十六进制）？
+\item A 又得到 65495 B 新应用数据。在收到 B 的任何新确认之前，且拥塞窗口足够大，A 最多还能发出多少字节新数据？
+\end{enumerate}
