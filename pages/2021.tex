@@ -85,3 +85,30 @@
   判断时先区分执行读写或打印的外设，以及为主机和外设传递数据、状态、控制信号或中断请求的接口部件。
 
 \end{review}
+
+\clearpage
+\begin{review}{23}{操作系统}{内核态与特权指令}
+
+  \paragraph{题目}
+  下列哪个指令只能在内核态执行？
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{\Alph{enumi}.}
+    \item \texttt{trap} 指令
+    \item I/O 指令
+    \item 数据传送指令
+    \item 设置断点指令
+  \end{enumerate}
+
+  \paragraph{答案与解析}
+  正确答案是 \textbf{B}。
+  \begin{itemize}
+    \item \textbf{A}\quad 用户程序可以主动执行 \texttt{trap} 指令请求系统服务，CPU 随后切换到内核态，由操作系统处理。
+    \item \textbf{B}\quad 按本题采用的独立编址 I/O 模型，直接操作设备端口的 I/O 指令属于特权指令。用户程序可以通过系统调用请求内核代为访问设备。
+    \item \textbf{C}\quad 用户程序可以在寄存器之间传送数据，也可以读写自己有权限访问的内存。
+    \item \textbf{D}\quad 用户程序可以执行调试用的断点指令，触发断点异常，随后由内核处理。
+  \end{itemize}
+
+  \paragraph{复盘}
+  先判断用户程序能否合法执行这条指令，再看 CPU 接下来在哪种状态处理请求。执行 \texttt{trap} 或断点指令时可以处于用户态，后续的陷入或异常处理在内核态进行。
+
+\end{review}
