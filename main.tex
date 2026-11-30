@@ -6,7 +6,7 @@
 \usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,linktoc=all]{hyperref}
 
 \title{考研 408 真题复盘}
 \author{}
@@ -21,7 +21,9 @@
 \begin{document}
 
 \maketitle
+\setcounter{tocdepth}{2}
 \tableofcontents
+\clearpage
 
 % 将 pages/template.tex 复制为 pages/YYYY.tex，填写对应年份。
 % 在此按年份添加 \input{pages/YYYY}。
