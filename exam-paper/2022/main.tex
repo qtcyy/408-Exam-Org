@@ -1,0 +1,940 @@
+% !TeX program = xelatex
+% 据厦门工学院考研备考资料所载 2022 年 408 试题与参考解析扫描件重排。
+% https://www.xit.edu.cn/yjsfk/kyzykwtkw/list.htm
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx}
+\usepackage{enumitem,needspace,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{listings}
+\usepackage[hidelinks,bookmarksnumbered=false]{hyperref}
+\hypersetup{pdftitle={2022年考研408真题及解析}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\linespread{1.12}
+\raggedbottom
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 2022 年考研 408}
+\fancyhead[R]{\small \leftmark}
+\fancyfoot[C]{\small \thepage}
+\ctexset{section={format=\Large\bfseries},subsection={format=\large\bfseries}}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=1pt,topsep=2pt}
+\lstset{basicstyle=\footnotesize\ttfamily,columns=fullflexible,keepspaces,
+  showstringspaces=false,frame=single,aboveskip=6pt,belowskip=6pt}
+
+\newcommand{\blank}{\rule{2em}{0.4pt}}
+\newcommand{\choiceitem}[2]{\textbf{#1.}\enspace #2}
+\newcommand{\options}[4]{%
+  \par\noindent\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
+    \choiceitem{A}{#1} & \choiceitem{B}{#2} &
+    \choiceitem{C}{#3} & \choiceitem{D}{#4}
+  \end{tabularx}\par}
+\newcommand{\twocoloptions}[4]{%
+  \par\noindent\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+    \choiceitem{A}{#1} & \choiceitem{B}{#2} \\
+    \choiceitem{C}{#3} & \choiceitem{D}{#4}
+  \end{tabularx}\par}
+\newcommand{\longoptions}[4]{%
+  \par\choiceitem{A}{#1}\par\choiceitem{B}{#2}%
+  \par\choiceitem{C}{#3}\par\choiceitem{D}{#4}\par}
+\newenvironment{question}[1]{%
+  \par\addvspace{5pt}\noindent\begin{minipage}{\linewidth}
+  \hypertarget{q-#1}{}\textbf{#1.}\enspace\ignorespaces
+}{\end{minipage}\par}
+\newcommand{\problem}[2]{%
+  \Needspace{4\baselineskip}\par\addvspace{8pt}%
+  \hypertarget{q-#1}{}\textbf{#1.（#2 分）}\ignorespaces}
+\newcommand{\solution}[2]{%
+  \Needspace{3\baselineskip}\par\noindent
+  \hypertarget{a-#1}{}\textbf{\hyperlink{q-#1}{#1.}\enspace #2}\quad\ignorespaces}
+\newcommand{\work}[1]{%
+  \Needspace{5\baselineskip}\par\addvspace{8pt}\noindent
+  \hypertarget{a-#1}{}\textbf{\hyperlink{q-#1}{#1.}\enspace 解答}\par}
+\tikzset{vertex/.style={draw,circle,minimum size=4.5mm,inner sep=0pt},
+  device/.style={draw,rounded corners=2pt,minimum width=1.4cm,minimum height=7mm},
+  signal/.style={-{Latex[length=1.6mm]}}}
+
+\begin{document}
+
+\pdfbookmark[0]{试题}{paper}
+\markboth{试题}{试题}
+
+\begin{center}
+  {\LARGE\bfseries 2022 年全国硕士研究生入学统一考试\par}
+  \vspace{5pt}
+  {\Large\bfseries 计算机科学与技术学科联考\par}
+  {\Large\bfseries 计算机学科专业基础综合试题\par}
+  \vspace{5pt}
+  科目代码 408\qquad 满分 150 分\qquad 考试时间 180 分钟
+\end{center}
+
+\subsection*{一、单项选择题}
+第 1～40 小题，每小题 2 分，共 80 分。下列每题给出的四个选项中，只有一个选项最符合试题要求。
+
+\begin{question}{1}
+下列程序段的时间复杂度是多少？
+\begin{lstlisting}[language=C]
+int sum = 0;
+for (int i = 1; i < n; i *= 2)
+    for (int j = 0; j < i; j++)
+        sum++;
+\end{lstlisting}
+\options{$O(\log n)$}{$O(n)$}{$O(n\log n)$}{$O(n^2)$}
+\end{question}
+
+\begin{question}{2}
+有限符号集 $S$ 的全体元素分别按任意次序排列为 \texttt{in}、\texttt{out}。对于初始为空的栈 ST，下列哪项正确？
+\longoptions{给定入栈顺序 \texttt{in}，仍无法判断 \texttt{out} 能否作为出栈顺序。}
+{给定出栈顺序 \texttt{out}，仍无法判断 \texttt{in} 能否作为入栈顺序。}
+{若两者是同一轮操作的入栈和出栈顺序，它们必不相同。}
+{若两者是同一轮操作的入栈和出栈顺序，它们可能互为逆序。}
+\end{question}
+
+\begin{question}{3}
+在二叉树 $T$ 的中序遍历中，$p$ 紧跟在 $q$ 之前。以下哪些关系不可能成立？
+\par I. $q$ 是 $p$ 的双亲。\quad II. $q$ 是 $p$ 的右孩子。
+\par III. $q$ 是 $p$ 的右兄弟。\quad IV. $q$ 是 $p$ 的双亲的双亲。
+\options{仅 I}{仅 III}{仅 II、III}{仅 II、IV}
+\end{question}
+
+\begin{question}{4}
+一棵三叉树有 244 个结点，叶结点的高度为 1。这棵树的高度最少为多少？
+\options{8}{7}{6}{5}
+\end{question}
+
+\begin{question}{5}
+字符集 $S$ 有 $n>2$ 个字符，用二叉树 $T_1$、$T_2$ 分别表示它的哈夫曼编码和定长编码。对任意这样的 $S$，哪项成立？
+\longoptions{$T_1$ 与 $T_2$ 的结点数相同。}
+{$T_1$ 的高度大于 $T_2$。}
+{出现频次不同的字符在 $T_1$ 中位于不同层。}
+{出现频次不同的字符在 $T_2$ 中位于同一层。}
+\end{question}
+
+\begin{question}{6}
+对于无向图 $G=(V,E)$，下列哪项正确？
+\longoptions{若 $|V|>|E|$，则 $G$ 必连通。}
+{若 $|V|<|E|$，则 $G$ 必连通。}
+{若 $|V|=|E|-1$，则 $G$ 必不连通。}
+{若 $|V|>|E|+1$，则 $G$ 必不连通。}
+\end{question}
+
+\begin{question}{7}
+下图的 AOE 网含 10 个活动。时间余量最大的是哪个活动？
+\begin{center}
+\begin{tikzpicture}[font=\small,x=14mm,y=10mm]
+  \foreach \i/\x/\y in {1/0/0,2/1.8/1,3/1.8/-1,4/3.7/1,5/3.7/-1,6/5.55/0}
+    \node[vertex] (v\i) at (\x,\y) {\i};
+  \draw[signal] (v1)--node[above left] {$a=2$} (v2);
+  \draw[signal] (v1)--node[below left] {$b=5$} (v3);
+  \draw[signal] (v2)--node[left] {$c=1$} (v3);
+  \draw[signal] (v2)--node[above] {$d=3$} (v4);
+  \draw[signal] (v3)--node[above left] {$e=3$} (v4);
+  \draw[signal] (v3)--node[below] {$f=4$} (v5);
+  \draw[signal] (v3)--node[above,pos=.76] {$g=1$} (v6);
+  \draw[signal] (v4)--node[left,pos=.28] {$h=1$} (v5);
+  \draw[signal] (v4)--node[above right] {$i=4$} (v6);
+  \draw[signal] (v5)--node[below right] {$j=1$} (v6);
+\end{tikzpicture}
+\end{center}
+\options{$c$}{$g$}{$h$}{$j$}
+\end{question}
+
+\begin{question}{8}
+从图示 5 阶 B 树删除关键字 260，完成必要的调整后得到 $T_1$。下列哪一序列不可能是 $T_1$ 根结点中的关键字？
+\begin{center}
+\begin{tikzpicture}[x=15mm,y=8mm,font=\small,
+  bnode/.style={draw,rounded corners=1.2pt,minimum height=5mm,inner xsep=3.7pt}]
+  \node[bnode] (root) at (0,1.6) {60\quad90\quad260\quad350};
+  \node[bnode] (s1) at (-4,0) {30\quad50};
+  \node[bnode] (s2) at (-2,0) {70\quad80\quad85};
+  \node[bnode] (s3) at (0,0) {100\quad110};
+  \node[bnode] (s4) at (2,0) {280\quad300};
+  \node[bnode] (s5) at (4,0) {400\quad500};
+  \draw (root.south west)--(s1.north) ([xshift=-8mm]root.south)--(s2.north)
+    (root.south)--(s3.north) ([xshift=8mm]root.south)--(s4.north)
+    (root.south east)--(s5.north);
+\end{tikzpicture}
+\end{center}
+\options{60、90、280}{60、90、350}{60、85、110、350}{60、90、110、350}
+\end{question}
+
+\begin{question}{9}
+哪些因素影响散列查找的平均查找长度？
+\par I. 装填因子\quad II. 散列函数\quad III. 冲突解决策略
+\options{仅 I、II}{仅 I、III}{仅 II、III}{I、II、III}
+\end{question}
+
+\begin{question}{10}
+用二路归并排序处理含 $n$ 个元素的数组 $M$。其中二路归并操作完成什么任务？
+\longoptions{把两个有序表合为一个有序表。}
+{把 $M$ 等分为元素数大致相同的两部分。}
+{把 $M$ 分成 $n$ 个单元素部分。}
+{把 $M$ 分为两部分，使其中一部分的所有值均小于另一部分的所有值。}
+\end{question}
+
+\begin{question}{11}
+下列哪些情况可能成为选择直接插入排序而非快速排序的原因？
+\par I. 大部分元素已经有序。\quad II. 待排序的元素很少。
+\par III. 要求空间复杂度为 $O(1)$。\quad IV. 要求稳定排序。
+\options{仅 I、II}{仅 III、IV}{仅 I、II、IV}{I、II、III、IV}
+\end{question}
+
+\begin{question}{12}
+某计算机主频为 1 GHz。程序 $P$ 执行 10000 条指令，其中 80\% 平均耗时 1 个时钟周期，20\% 平均耗时 10 个周期。平均 CPI 和 CPU 执行时间分别是多少？
+\twocoloptions{$2.8$、$28\,\mu\mathrm{s}$}{$28$、$28\,\mu\mathrm{s}$}
+{$2.8$、$28\,\mathrm{ms}$}{$28$、$28\,\mathrm{ms}$}
+\end{question}
+
+\begin{question}{13}
+32 位补码可以表示的整数范围是什么？
+\twocoloptions{$-2^{32}\sim2^{31}-1$}{$-2^{31}\sim2^{31}-1$}
+{$-2^{32}\sim2^{32}-1$}{$-2^{31}\sim2^{32}-1$}
+\end{question}
+
+\begin{question}{14}
+$-0.4375$ 的 IEEE 754 单精度浮点编码是什么？
+\options{BEE0 0000H}{BF60 0000H}{BF70 0000H}{C0E0 0000H}
+\end{question}
+
+\begin{question}{15}
+机器按字节编址，主存地址 24 位，使用分页虚拟存储，虚拟地址空间为 4 GB，页大小为 4 KB。进程页表部分内容如下。CPU 访问虚拟地址 \texttt{0008 2840H} 时，地址转换的结果是什么？
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+虚页号 & 实页号（页框号） & 存在位\\
+\midrule
+82 & 024H & 0\\
+$\vdots$ & $\vdots$ & $\vdots$\\
+129 & 180H & 1\\
+130 & 018H & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\twocoloptions{主存地址 02 4840H}{主存地址 18 0840H}{主存地址 01 8840H}{检测到缺页异常}
+\end{question}
+
+\begin{question}{16}
+主存按字节编址，地址为 32 位。某 Cache 的数据区为 32 KB，采用 8 路组相联，主存块长 64 B。比较器的数量和位数分别是多少？
+\options{8、20}{8、23}{64、20}{64、23}
+\end{question}
+
+\begin{question}{17}
+某内存条有 8 个 $8192\times8192\times8$ 位的 DRAM 芯片，按字节编址，支持突发传送。存储器总线宽 64 位，每个芯片有一个行缓冲区。以下哪项有误？
+\twocoloptions{内存条容量为 512 MB。}{采用多模块交叉编址。}
+{芯片的地址引脚有 26 位。}{每芯片行缓冲区有 $8192\times8$ 位。}
+\end{question}
+
+\begin{question}{18}
+以下哪些内容由指令集体系结构（ISA）规定？
+\par I. 指令字格式和指令类型\quad II. CPU 的时钟周期
+\par III. 通用寄存器的个数和位数\quad IV. 加法器的进位方式
+\options{仅 I、II}{仅 I、III}{仅 II、IV}{仅 I、III、IV}
+\end{question}
+
+\begin{question}{19}
+16 位定长指令采用扩展操作码，每个地址码为 6 位，含零地址、一地址和二地址格式。如果二地址指令有 12 条、一地址指令有 254 条，则零地址指令最多有多少条？
+\options{0}{2}{64}{128}
+\end{question}
+
+\begin{question}{20}
+高级语言源程序转换成可执行目标文件，各主要阶段的顺序是什么？
+\twocoloptions{预处理 $\to$ 编译 $\to$ 汇编 $\to$ 链接}
+{预处理 $\to$ 汇编 $\to$ 编译 $\to$ 链接}
+{预处理 $\to$ 编译 $\to$ 链接 $\to$ 汇编}
+{预处理 $\to$ 汇编 $\to$ 链接 $\to$ 编译}
+\end{question}
+
+\begin{question}{21}
+关于中断 I/O，哪一项不正确？
+\longoptions{适合键盘、针式打印机等字符型设备。}
+{外设与主机间的数据传送通过软件完成。}
+{外设准备数据的时长应小于中断处理时长。}
+{外设为一个进程准备数据时，CPU 可以运行别的进程。}
+\end{question}
+
+\begin{question}{22}
+关于并行处理技术，哪项说法错误？
+\longoptions{多核处理器属于 MIMD 结构。}
+{向量处理器属于 SIMD 结构。}
+{硬件多线程只能用于多核处理器。}
+{SMP 中所有处理器共享同一个物理地址空间。}
+\end{question}
+
+\begin{question}{23}
+关于多道程序系统，哪项说法有误？
+\longoptions{支持进程并发执行。}
+{可以不支持虚拟存储管理。}
+{需要管理共享资源。}
+{进程数越多，CPU 利用率越高。}
+\end{question}
+
+\begin{question}{24}
+操作系统初始化时需要创建下列哪个结构？
+\twocoloptions{中断向量表}{文件系统的根目录}{硬盘分区表}{文件系统的索引结点表}
+\end{question}
+
+\begin{question}{25}
+四个进程的到达时刻、优先级和 CPU 执行时间见表。优先级数值越小，优先级越高。系统采用抢占式优先级调度，从 0 ms 开始直至四个进程全部结束，共发生几次进程调度？
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+进程 & 进入就绪队列的时刻 & 优先级 & CPU 执行时间\\
+\midrule
+P0 & 0 ms & 15 & 100 ms\\
+P1 & 10 ms & 20 & 60 ms\\
+P2 & 10 ms & 10 & 20 ms\\
+P3 & 15 ms & 6 & 10 ms\\
+\bottomrule
+\end{tabular}
+\end{center}
+\options{4}{5}{6}{7}
+\end{question}
+
+\begin{question}{26}
+系统中有 P0、P1、P2 三个进程，资源类型为 A、B、C。表中列出某时刻的资源分配、尚需量和可用量。系统存在几个安全序列？
+\begin{center}
+\begin{tabular}{c ccc ccc}
+\toprule
+ & \multicolumn{3}{c}{已分配资源数} & \multicolumn{3}{c}{尚需资源数}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+进程 & A & B & C & A & B & C\\
+\midrule
+P0 & 2 & 0 & 1 & 0 & 2 & 1\\
+P1 & 0 & 2 & 0 & 1 & 2 & 3\\
+P2 & 1 & 0 & 1 & 0 & 1 & 3\\
+\bottomrule
+\end{tabular}
+\qquad 可用资源 $(A,B,C)=(1,3,2)$
+\end{center}
+\options{1}{2}{3}{4}
+\end{question}
+
+\begin{question}{27}
+关于 CPU 执行模式，哪项说法正确？
+\longoptions{在用户态只能执行特权指令。}
+{在内核态只能执行特权指令。}
+{在用户态只能执行非特权指令。}
+{在内核态只能执行非特权指令。}
+\end{question}
+
+\begin{question}{28}
+下列哪些事件或操作可能使进程 $P$ 由执行态转入阻塞态？
+\par I. $P$ 读取文件。\quad II. $P$ 的时间片用完。
+\par III. $P$ 申请外设。\quad IV. $P$ 执行信号量的 \texttt{wait()}。
+\options{仅 I、IV}{仅 II、III}{仅 III、IV}{仅 I、III、IV}
+\end{question}
+
+\begin{question}{29}
+进程访问不在内存的页 $b$，产生缺页异常。下列哪步并非每次处理时都要执行？
+\twocoloptions{淘汰内存中的某一页}{建立页号与页框号的对应关系}
+{从外存调入页 $b$}{修改页表中页 $b$ 的存在位}
+\end{question}
+
+\begin{question}{30}
+下列哪项不会影响系统的缺页率？
+\twocoloptions{页置换算法}{工作集大小}{进程的数量}{页缓冲队列的长度}
+\end{question}
+
+\begin{question}{31}
+在执行系统调用的过程中，下列哪些操作由操作系统完成？
+\par I. 保存断点与程序状态字。\quad II. 保存通用寄存器内容。
+\par III. 执行系统调用服务例程。\quad IV. 把 CPU 切换到内核态。
+\options{仅 I、III}{仅 II、III}{仅 II、IV}{仅 II、III、IV}
+\end{question}
+
+\begin{question}{32}
+关于设备驱动程序，哪项说法有误？
+\longoptions{驱动程序独立于 I/O 控制方式。}
+{设备初始化由驱动程序控制完成。}
+{进程执行驱动程序时可能阻塞。}
+{设备读写由驱动程序控制完成。}
+\end{question}
+
+\begin{question}{33}
+在 ISO/OSI 参考模型中，哪一层负责相邻结点之间的流量控制？
+\options{物理层}{数据链路层}{网络层}{传输层}
+\end{question}
+
+\begin{question}{34}
+无噪声信道的带宽为 200 kHz，采用 4 种幅值的 ASK 调制。最大数据传输速率是多少？
+\options{200 kb/s}{400 kb/s}{800 kb/s}{1600 kb/s}
+\end{question}
+
+\begin{question}{35}
+主机的 IP 地址为 \texttt{183.80.72.48}，掩码为 \texttt{255.255.192.0}。所在网络的网络地址是什么？
+\options{183.80.0.0}{183.80.64.0}{183.80.72.0}{183.80.192.0}
+\end{question}
+
+\begin{question}{36}
+图中主机 H 的子网掩码和默认网关分别是什么？
+\begin{center}
+\begin{tikzpicture}[font=\small,x=14mm,y=9mm]
+  \node[device] (net) at (-3.6,1) {Internet};
+  \node[device] (r1) at (-1.85,1) {路由器};
+  \node[device] (r2) at (1.75,1) {路由器};
+  \node[device] (sw) at (1.75,-.8) {交换机};
+  \node[device] (h) at (4.25,-.8) {H};
+  \draw (net)--(r1)--node[above] {192.168.1.1/30} (r2);
+  \draw (r2)--node[right] {192.168.1.62/27} (sw);
+  \draw (sw)--(h);
+  \node[below] at (h.south) {192.168.1.60};
+\end{tikzpicture}
+\end{center}
+\twocoloptions{255.255.255.192、192.168.1.1}{255.255.255.192、192.168.1.62}
+{255.255.255.224、192.168.1.1}{255.255.255.224、192.168.1.62}
+\end{question}
+
+\begin{question}{37}
+SDN 控制器向数据平面的交换机下发流表时使用哪个方向的接口？
+\options{东向接口}{南向接口}{西向接口}{北向接口}
+\end{question}
+
+\begin{question}{38}
+甲、乙之间已有 TCP 连接，MSS 为 1 KB。甲持续向乙发送数据。甲的拥塞窗口为 16 KB 时发生超时，窗口重新增长到 16 KB 至少需要多久？
+\options{4 RTT}{5 RTT}{11 RTT}{16 RTT}
+\end{question}
+
+\begin{question}{39}
+客户 C 与服务器 S 已建立 TCP 连接，RTT 为 50 ms，MSL 为 800 ms。数据传完后，C 主动关闭连接。从 C 发出 FIN 起算，C 与 S 最早分别多久进入 CLOSED 状态？
+\twocoloptions{850 ms、50 ms}{1650 ms、50 ms}{850 ms、75 ms}{1650 ms、75 ms}
+\end{question}
+
+\begin{question}{40}
+主机 H 用 HTTP/1.1 请求服务器 S 的 \texttt{news408.html}。网页大小为 1 MSS，引用同目录的一幅图像，图像大小为 3 MSS。H 到 S 的 RTT 为 10 ms，域名已解析。忽略 HTTP 响应首部开销和 TCP 段传输时延，从 H 请求建立 TCP 连接起，至少多久可以收到全部内容？
+\options{30 ms}{40 ms}{50 ms}{60 ms}
+\end{question}
+
+\subsection*{二、综合应用题}
+第 41～47 小题，共 70 分。
+
+\problem{41}{13}
+非空二叉树 $T$ 的结点值均为正整数，采用如下顺序存储结构。\texttt{ElemNum} 是数组实际占用的长度，不存在的结点用 $-1$ 表示。
+\begin{lstlisting}[language=C]
+typedef struct {
+    int SqBiTNode[MAX_SIZE];  /* MAX_SIZE is a defined constant. */
+    int ElemNum;
+} SqBiTree;
+\end{lstlisting}
+两棵示例二叉树及其存储结果如下。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=11mm,y=7mm,
+  n/.style={vertex,minimum size=6mm}]
+  \foreach \val/\x/\y in {40/0/3,25/-1/2,60/1/2,30/-.2/1,80/2/1,27/-1/0}
+    \node[n] (a\val) at (\x,\y) {\val};
+  \draw (a40)--(a25)--(a30)--(a27) (a40)--(a60)--(a80);
+  \foreach \val/\x/\y in {40/5.4/3,50/4.4/2,60/6.4/2,30/5.2/1,35/6/0}
+    \node[n] (b\val) at (\x,\y) {\val};
+  \draw (b40)--(b50)--(b30)--(b35) (b40)--(b60);
+  \node[below] at (.25,-.45) {二叉树 $T_1$};
+  \node[below] at (5.4,-.45) {二叉树 $T_2$};
+\end{tikzpicture}
+
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l@{\enspace}|*{12}{c|}}
+\cline{2-13}
+$T_1$ 的数组 & 40 & 25 & 60 & $-1$ & 30 & $-1$ & 80 & $-1$ & $-1$ & 27 & & \\
+\cline{2-13}
+\multicolumn{13}{l}{$T_1$ 的 \texttt{ElemNum} 为 10}\\[4pt]
+\cline{2-13}
+$T_2$ 的数组 & 40 & 50 & 60 & $-1$ & 30 & $-1$ & $-1$ & $-1$ & $-1$ & $-1$ & 35 & \\
+\cline{2-13}
+\multicolumn{13}{l}{$T_2$ 的 \texttt{ElemNum} 为 11}
+\end{tabular}
+\end{center}
+为这种存储方式设计一个尽可能高效的二叉搜索树判定算法，符合条件时返回 \texttt{true}，否则返回 \texttt{false}。
+\begin{enumerate}[label=\arabic*）]
+  \item 说明算法思路。
+  \item 用 C 或 C++ 实现，并注释关键步骤。
+\end{enumerate}
+
+\problem{42}{10}
+一维数组 $M$ 含 $n>100000$ 个数，需要找出其中最小的 10 个数。
+\begin{enumerate}[label=\arabic*）]
+  \item 设计一个平均比较次数尽可能少的算法，简述思路。
+  \item 说明平均时间复杂度和空间复杂度。
+\end{enumerate}
+
+\clearpage
+\problem{43}{15}
+某 CPU 的内部数据通路如图。GPRs 为通用寄存器组，FR 保存 ALU 产生的标志。带箭头的虚线表示控制信号。Read、Write 分别控制主存读、写；MDRin 控制将内部总线的数据写入 MDR，MDRout 控制将 MDR 的数据送上内部总线。
+\begin{center}
+\begin{tikzpicture}[x=10mm,y=9mm,font=\scriptsize,
+  reg/.style={draw,minimum width=8mm,minimum height=4mm,inner sep=1.5pt},
+  ctrl/.style={signal,densely dashed,thin}]
+  \draw[signal,<->,line width=.9pt] (-.5,4.2)--(13,4.2) node[midway,above] {系统总线};
+  \draw (1.2,-.75) rectangle (12.9,3.8);
+  \node[reg,minimum height=15mm,align=center] (mem) at (0,2.14) {主存\\储器};
+  \draw[signal,<->] (mem.north)--(0,4.2);
+  \draw[signal,<->,line width=.9pt] (1.42,2.16)--(12.72,2.16)
+    node[pos=.18,above] {内部总线};
+  \node[reg] (mar) at (2,3.23) {MAR};
+  \node[reg] (mdr) at (4.8,3.23) {MDR};
+  \node[reg] (pc) at (7.5,3.23) {PC};
+  \node[reg] (ir) at (10,2.91) {IR};
+  \draw[signal] (mar.north)--(2,4.2);
+  \draw[signal,<->] (mdr.north)--(4.8,4.2);
+  \draw[signal] (2,2.16)--(mar.south);
+  \draw[signal,<->] (4.8,2.16)--(mdr.south);
+  \draw[signal,<->] (7.5,2.16)--(pc.south);
+  \draw[signal] (10,2.16)--(ir.south);
+  \draw[signal] (ir.north)--(10,3.36) node[above] {送 CU 等部件};
+  \draw[ctrl] (2.88,3.23) node[right] {MARin}--(mar.east);
+  \draw[ctrl] (5.65,3.37) node[right] {MDRin}--(5.11,3.27);
+  \draw[ctrl] (5.27,2.61) node[right] {MDRout}--(4.82,2.61);
+  \draw[ctrl] (8.38,3.36) node[right] {PCin}--(pc.east);
+  \draw[ctrl] (7.83,2.6) node[right] {PCout}--(7.52,2.6);
+  \draw[ctrl] (10.75,2.91) node[right] {IRin}--(ir.east);
+  \draw[ctrl] (11.96,3.81) node[below left] {Read}--(11.96,4.2);
+  \draw[ctrl] (12.53,3.58) node[below] {Write}--(12.53,4.2);
+  \node[reg] (y) at (2.48,1.25) {Y};
+  \draw[signal] (2.48,2.16)--(y.north);
+  \draw[ctrl] (3.23,1.41) node[right] {Yin}--(y.east);
+  \draw (5.04,1.13)--(6.55,1.13)--(6.22,.52)--(5.37,.52)--cycle;
+  \node at (5.79,.83) {ALU};
+  \draw[signal] (y.south)|-(4.3,.62)--(4.3,1.55)--(5.28,1.55)
+     node[midway,above] {16}--(5.28,1.13) node[above right] {A};
+  \draw[signal] (6.32,2.16)--(6.32,1.13) node[above left] {B}
+     node[pos=.42,right] {16};
+  \draw[ctrl] (7.36,.88) node[below] {ALUop}--(6.41,.88);
+  \node[reg] (z) at (5.81,-.03) {Z};
+  \draw[signal] (5.81,.52)--(z.north) node[pos=.65,right] {16\,F};
+  \node[reg] (fr) at (4.3,-.03) {SF\,OF\,$\cdots$};
+  \node[left=1mm] at (fr.west) {FR};
+  \draw[signal] (5.81,.39)--(4.3,.39)--(fr.north);
+  \draw[signal] (z.south)--(5.81,-.47)--(8.15,-.47)--(8.15,2.16);
+  \draw[ctrl] (8.88,.06) node[right] {Zout}--(8.17,.06);
+  \node[reg,minimum width=10mm,minimum height=8mm] (gprs) at (10.3,.68) {GPRs};
+  \draw[signal] (9.36,2.16)--(9.36,1.05)--(gprs.north west);
+  \draw[signal] (gprs.north east)--(11.38,1.05)--(11.38,2.16);
+  \draw[ctrl] (11.73,1.65) node[right,inner sep=1pt] {GPRout}--(11.4,1.65);
+  \draw[ctrl] (10.3,-.18) node[below] {GPRin}--(gprs.south);
+  \draw[signal] (9.16,.48) node[left] {rd\enspace4}--([yshift=-1.8mm]gprs.west);
+  \draw[signal] (11.48,.48) node[right] {4\enspace rs}--([yshift=-1.8mm]gprs.east);
+\end{tikzpicture}
+
+{\small 题 43 图}
+\end{center}
+\begin{enumerate}[label=\arabic*）]
+  \item ALU 输入 $A,B$ 及输出 $F$ 的最高位分别为 $A_{15},B_{15},F_{15}$。用这三个变量写出符号标志 SF，以及加法 $A+B$、减法 $A-B$ 各自的溢出标志 OF。
+  \item 设置暂存器 $Y$、$Z$ 的原因是什么？
+  \item GPRs 的 \texttt{rs}、\texttt{rd} 分别为读、写寄存器编号。最多有多少个通用寄存器？这两个字段来自哪个寄存器？\texttt{rd} 接地址译码器还是多路选择器？
+  \item 忽略 PC 增量，写出取指的控制信号序列。若发出主存读命令到数据进入 MDR 共需 5 个时钟周期，取指最少需几个周期？
+  \item 图中的控制信号由哪个部件产生？哪些寄存器的输出连到该部件的输入？
+\end{enumerate}
+
+\problem{44}{8}
+磁盘驱动器有 4 个双面盘片，每个盘面有 20000 个磁道，每道有 500 个扇区，每扇区记录 512 字节。转速为 7200 RPM，平均寻道时间为 5 ms。
+\begin{enumerate}[label=\arabic*）]
+  \item 扇区地址有三个字段，分别叫什么？各至少需要多少位？
+  \item 一个扇区的平均访问时间约为多少？
+  \item 采用周期挪用 DMA，磁盘控制器的数据缓冲区为 64 位。读写一个扇区时，DMA 控制器发出几次总线请求？若 CPU 同时也需访问主存，DMA 能否获得总线使用权？说明理由。
+\end{enumerate}
+
+\Needspace{24\baselineskip}
+\problem{45}{7}
+某文件系统的磁盘块大小为 4 KB。目录项包含文件名与索引结点号，每个索引结点占 256 B，含 10 个直接地址项及一级、二级、三级间接地址项各一个，每个地址项占 4 B。目录 \texttt{stu} 的结构与各文件占用的磁盘块见图。
+\begin{center}
+\begin{minipage}[c]{.38\linewidth}
+\centering\small
+\begin{tikzpicture}[x=8mm,y=6.5mm,anchor=west,inner sep=1.4pt]
+  \node (stu) at (0,3.8) {\texttt{stu}};
+  \node (course) at (1.65,2.8) {\texttt{course}};
+  \node (doc) at (1.65,0) {\texttt{doc}};
+  \node (c1) at (3.3,1.85) {\texttt{course1}};
+  \node (c2) at (3.3,.9) {\texttt{course2}};
+  \draw (.2,3.58)|-(course.west) (.2,3.58)|-(doc.west);
+  \draw (1.88,2.57)|-(c1.west) (1.88,2.57)|-(c2.west);
+\end{tikzpicture}
+
+题 45(a) 图
+\end{minipage}
+\begin{minipage}[c]{.53\linewidth}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+文件名 & 索引结点号 & 磁盘块号\\
+\midrule
+\texttt{stu}     & 1   & 10\\
+\texttt{course}  & 2   & 20\\
+\texttt{course1} & 10  & 30\\
+\texttt{course2} & 100 & 40\\
+\texttt{doc}     & 10  & $x$\\
+\bottomrule
+\end{tabular}
+
+题 45(b) 图
+\end{minipage}
+\end{center}
+\begin{enumerate}[label=\arabic*）]
+  \item 目录 \texttt{stu} 各目录项的内容是什么？
+  \item \texttt{doc} 所占的磁盘块号 $x$ 是多少？
+  \item 若 \texttt{course} 的目录内容已在内存，打开 \texttt{course1} 并将其内容读入内存共需读几块？说明理由。
+  \item 若 \texttt{course2} 增长到 6 MB，存取它需要使用哪几级间接地址项？说明理由。
+\end{enumerate}
+
+\Needspace{12\baselineskip}
+\problem{46}{8}
+线程 T1 与 T2 并发执行六个操作。T1 执行 A、E、F，T2 执行 B、C、D。图中箭头表示先后约束。用信号量的 \texttt{wait()}、\texttt{signal()} 描述两个线程的同步，说明信号量及其初值。
+\begin{center}
+\begin{tikzpicture}[x=12mm,y=7mm]
+  \foreach \name/\x/\y in {A/0/1,B/0/-1,C/1.65/0,D/3.4/1,E/3.4/-1,F/5.05/0}
+    \node[vertex,minimum size=6mm] (\name) at (\x,\y) {\name};
+  \draw[signal] (A)--(C);
+  \draw[signal] (B)--(C);
+  \draw[signal] (C)--(D);
+  \draw[signal] (C)--(E);
+  \draw[signal] (E)--(F);
+\end{tikzpicture}
+
+{\small 题 46 图}
+\end{center}
+C 在 A、B 完成后执行，D、E 在 C 完成后执行，F 在 E 完成后执行。
+
+\Needspace{29\baselineskip}
+\problem{47}{9}
+图中 R 为路由器，S 为以太网交换机，AP 为 802.11 接入点。H1、H2 属于同一广播域和不同冲突域；H2、H3 属于同一冲突域。H4、H5 已通过 DHCP 获得 IP 地址。备选设备有路由器、100BaseT 以太网交换机和 100BaseT 集线器。
+\begin{center}
+\begin{tikzpicture}[font=\small,x=11mm,y=8mm,
+  box/.style={draw,rounded corners=1.5pt,align=center,minimum width=10mm,minimum height=5mm},
+  info/.style={font=\scriptsize,align=center,inner sep=2pt}]
+  \node[box] (net) at (-5.3,2) {Internet};
+  \node[box] (r) at (-3.15,2) {R};
+  \node[box] (s) at (1.4,2) {S};
+  \node[box] (dhcp) at (4.92,2) {DHCP 服务器};
+  \node[info,below] at (dhcp.south) {192.168.0.2/25\\00-11-11-11-11-B1};
+  \node[box] (dev1) at (-3.15,.25) {设备 1};
+  \node[box] (dev2) at (-3.15,-1.62) {设备 2};
+  \node[box] (h1) at (-5.15,.25) {H1};
+  \node[box] (h2) at (-5.15,-1.62) {H2};
+  \node[box] (h3) at (-1.18,-1.62) {H3};
+  \node[box] (ap) at (1.4,.25) {AP};
+  \node[info,left] at (ap.west) {00-11-11-11-11-C1};
+  \node[box] (h4) at (1.1,-1.62) {H4};
+  \node[box] (h5) at (4.3,-.9) {H5};
+  \node[info,below] at (h4.south) {192.168.0.3/25\\00-11-11-11-11-D1};
+  \node[info,below] at (h5.south) {192.168.0.4/25\\00-11-11-11-11-E1};
+  \draw (net)--(r)--node[pos=.1,above right,info] {192.168.0.1/25\\00-11-11-11-11-A1}
+     node[pos=.11,below] {E0} (s)--(dhcp);
+  \draw (r)--(dev1)--(dev2)--(h3) (dev1)--(h1) (dev2)--(h2) (s)--(ap);
+  \draw[densely dotted] (ap)--(h4) (ap)--(h5);
+\end{tikzpicture}
+
+{\small 题 47 图}
+\end{center}
+\begin{enumerate}[label=\arabic*）]
+  \item 设备 1、设备 2 应分别选用哪类设备？
+  \item 信号传播速度为 $2\times10^8$ m/s，以太网最小帧长为 64 B，信号每次经过设备 2 额外延迟 $1.51\,\mu\mathrm{s}$。H2 与 H3 最远可相距多少？
+  \item H4 通过 DHCP 动态获取地址时最先发出报文 $M$。该报文是什么类型？R 的 E0 能收到封装 $M$ 的以太网帧吗？S 向 DHCP 服务器转发该帧时，目的 MAC 地址是什么？
+  \item H4 向 H5 发送 IP 分组 $P$。H5 收到的 802.11 帧中，地址 1、2、3 分别是什么？
+\end{enumerate}
+
+\clearpage
+\pdfbookmark[0]{答案与解析}{answers}
+\markboth{答案与解析}{答案与解析}
+\begin{center}
+{\LARGE\bfseries 2022 年考研 408 答案与解析}
+\end{center}
+\pdfbookmark[1]{单选答案速查}{key}
+\subsection*{一、单项选择题答案}
+点击速查表中的题号可进入解析，点击解析题号可返回题面。
+\newcommand{\keyentry}[2]{\hyperlink{a-#1}{#1.} & #2}
+\begin{center}
+\begin{tabular}{*{5}{rc}}
+\toprule
+\keyentry{1}{B}&\keyentry{9}{D}&\keyentry{17}{C}&\keyentry{25}{C}&\keyentry{33}{B}\\
+\keyentry{2}{D}&\keyentry{10}{A}&\keyentry{18}{B}&\keyentry{26}{B}&\keyentry{34}{C}\\
+\keyentry{3}{B}&\keyentry{11}{D}&\keyentry{19}{D}&\keyentry{27}{C}&\keyentry{35}{B}\\
+\keyentry{4}{C}&\keyentry{12}{A}&\keyentry{20}{A}&\keyentry{28}{D}&\keyentry{36}{D}\\
+\keyentry{5}{D}&\keyentry{13}{B}&\keyentry{21}{C}&\keyentry{29}{A}&\keyentry{37}{B}\\
+\keyentry{6}{D}&\keyentry{14}{A}&\keyentry{22}{C}&\keyentry{30}{D}&\keyentry{38}{C}\\
+\keyentry{7}{B}&\keyentry{15}{C}&\keyentry{23}{D}&\keyentry{31}{B}&\keyentry{39}{D}\\
+\keyentry{8}{D}&\keyentry{16}{A}&\keyentry{24}{A}&\keyentry{32}{A}&\keyentry{40}{B}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\pdfbookmark[1]{单选题解析}{choice-solutions}
+\subsection*{二、单项选择题解析}
+
+\solution{1}{B}
+内层执行次数依次为 $1,2,4,\ldots$，末项是小于 $n$ 的最大二次幂。各项之和为 $2^{\lceil\log_2 n\rceil}-1$，总时间为 $O(n)$。
+
+\solution{2}{D}
+把全部元素压入后再逐个弹出，便能得到逆序。每个元素进栈后立刻出栈也能维持原序；给定两种排列后，可用模拟判断它们能否配对。
+
+\solution{3}{B}
+若 $q$ 是 $p$ 的右兄弟，则 $p$ 为共同双亲的左孩子，$q$ 为右孩子。中序遍历在两者之间一定访问双亲。其余三种关系均可构造相邻的例子，例如 $q$ 的左孩子只有右孩子 $p$ 时，$p$ 可紧接在作为祖父的 $q$ 前。
+
+\solution{4}{C}
+高度 5 的三叉树最多有 $(3^5-1)/2=121$ 个结点，高度 6 最多有 $(3^6-1)/2=364$ 个结点。244 个结点可按层放进高度 6 的树。
+
+\solution{5}{D}
+定长码的每个字符码字都含相同数目的比特，故其叶结点深度相同。哈夫曼树中频次不同的字符也可能同层，例如三个权值为 $1,2,4$ 时，前两个字符深度相同。
+
+\solution{6}{D}
+连通无向图含一棵生成树，因此至少有 $|V|-1$ 条边。条件 $|V|>|E|+1$ 违反这一必要条件。
+
+\solution{7}{B}
+用 $T(v)$ 表示终点事件的最迟发生时刻，$E(u)$ 表示起点事件的最早发生时刻，活动 $u\to v$ 的余量为 $T(v)-E(u)-w(u,v)$。选项 $c,g,h,j$ 的余量分别为 $2,6,2,2$，活动 $g$ 最大。
+
+\solution{8}{D}
+5 阶 B 树的非根结点至少含两个关键字。用前驱 110 替换 260 后，原含 100、110 的结点欠缺，向左兄弟借键会使根中的 90 换成 85。若用后继 280 替换，欠缺结点需与一侧兄弟合并，根相应失去 280 或 350。因此根不可能保持 90、110 同时存在。
+
+\solution{9}{D}
+装填因子影响冲突概率，散列函数影响键的分布，冲突处理策略决定冲突后的探查路径，三者均会影响平均查找长度。
+
+\solution{10}{A}
+二路归并依次比较两个已排序表的当前表头，取较小者输出，直至合成一个有序表。
+
+\solution{11}{D}
+直接插入排序适合短序列和近乎有序的序列，常规实现只需 $O(1)$ 辅助空间，而且相等元素可保持原有先后。通常的递归快速排序需要栈空间且不稳定。
+
+\solution{12}{A}
+平均 CPI 为 $0.8\times1+0.2\times10=2.8$，总计 28000 个时钟周期。主频 $1\,\mathrm{GHz}$ 对应周期 $1\,\mathrm{ns}$，故用时 $28\,\mu\mathrm{s}$。
+
+\solution{13}{B}
+最高位权值为 $-2^{31}$，其余位权值之和为 $2^{31}-1$。两端机器数分别是符号位为 1、其余位全 0，以及符号位为 0、其余位全 1。
+
+\solution{14}{A}
+$-0.4375=-0.0111_2=-1.11_2\times2^{-2}$。符号位是 1，阶码为 $127-2=125$，小数字段以 11 开头并补零，拼合得 \texttt{BEE00000H}。
+
+\solution{15}{C}
+页内偏移占 12 位。虚页号为 \texttt{82H}（十进制 130），页内偏移为 \texttt{840H}；该页在内存，页框号为 \texttt{018H}，拼得物理地址 \texttt{018840H}。
+
+\solution{16}{A}
+块内偏移 6 位，Cache 有 $32\,\mathrm{KiB}/64\,\mathrm{B}/8=64$ 组，组号 6 位，标记 20 位。选中组后并行比较 8 路标记，需 8 个 20 位比较器。
+
+\solution{17}{C}
+一个芯片的行号、列号分别需要 13 位，DRAM 分两个阶段复用同一组地址引脚，地址线数为 13。整条内存容量为 $8\times8192^2$ 字节，单芯片行缓冲器保存一整行的 $8192\times8$ 位。
+
+\solution{18}{B}
+指令格式、指令类型及程序可见寄存器属于 ISA。时钟周期与加法器进位电路取决于微体系结构。
+
+\solution{19}{D}
+二地址指令占用 12 个 4 位操作码，余下 $16-12=4$ 个前缀可扩为 $4\times2^6=256$ 个一地址操作码。留下 $256-254=2$ 个前缀各扩展 6 位，共可编码 $2\times2^6=128$ 条零地址指令。
+
+\solution{20}{A}
+预处理展开宏与头文件，编译将处理后的源代码转换为汇编，汇编产生可重定位目标文件，链接解析外部引用并生成可执行文件。
+
+\solution{21}{C}
+外设准备数据期间 CPU 可以运行其他程序；若设备连续准备数据过快而中断服务来不及处理，还可能丢失数据。中断 I/O 不要求准备时间短于中断处理时间。
+
+\solution{22}{C}
+硬件多线程允许一个核心同时维护多个硬件执行上下文，所以单核也能实现。多核、向量及对称多处理的其余说法符合题设模型。
+
+\solution{23}{D}
+多道程序能提高 CPU 与 I/O 的重叠程度，但进程过多时调度与资源竞争开销也会上升，CPU 利用率并不单调增加。并发与共享资源管理是多道程序的基本条件，虚拟存储并非必需。
+
+\solution{24}{A}
+操作系统启动时建立中断向量表，使各中断类型能找到对应处理入口。分区表及文件系统的目录、索引结点表通常已经写在磁盘上。
+
+\solution{25}{C}
+六次被调度的执行段依次为 $P_0[0,10)$、$P_2[10,15)$、$P_3[15,25)$、$P_2[25,40)$、$P_0[40,130)$、$P_1[130,190)$，时间单位为毫秒。
+
+\solution{26}{B}
+初始可用资源为 $(1,3,2)$，只能满足 $P_0$；它完成并归还 $(2,0,1)$ 后，可用量达 $(3,3,3)$，另外两个进程都能立即完成，故有两种安全序列。
+
+\solution{27}{C}
+用户态只能执行非特权指令；内核态可执行特权指令和普通指令。
+
+\solution{28}{D}
+读文件、请求外设或等待信号量时，若所需数据或资源尚不可用，进程可能阻塞。时间片用完时通常由执行态转入就绪态。
+
+\solution{29}{A}
+有空闲页框时直接装入 $b$，无需淘汰其他页。完成调入后，仍需记录页框映射并更新存在位。
+
+\solution{30}{D}
+按题设的页缓冲模型，缓冲队列能减少缺页后的磁盘读写开销，但驻留页被换出时页表已更新，随后再次访问仍会引发缺页。置换算法、工作集和并发进程数量会改变缺页概率。
+
+\solution{31}{B}
+系统调用引发陷入，由硬件保存断点及程序状态字并切换到内核态。内核入口代码负责保存通用寄存器，随后执行对应服务程序。
+
+\solution{32}{A}
+驱动程序需要按设备的 I/O 控制方式设置寄存器、发起传输或处理中断。初始化和读写均由其控制，等待 I/O 也可能使进程阻塞。
+
+\solution{33}{B}
+数据链路层面对同一条链路两端的相邻结点，可进行逐跳流量控制；传输层的流量控制针对端到端通信。
+
+\solution{34}{C}
+无噪声信道的最高码元速率为 $2B=400\,\mathrm{kBaud}$，4 个幅值每码元携带 2 比特，故上限为 $800\,\mathrm{kb/s}$。
+
+\solution{35}{B}
+将 IP 地址与掩码逐位相与，第三个八位组 $72\mathbin{\&}192=64$，最后一个八位组清零，得到 \texttt{183.80.64.0}。
+
+\solution{36}{D}
+主机所在链路的路由器接口为 \texttt{192.168.1.62/27}，其地址可作默认网关。27 位掩码为 \texttt{255.255.255.224}。
+
+\solution{37}{B}
+控制器经南向接口管理数据平面的交换机并下发流表；北向接口面向上层应用。
+
+\solution{38}{C}
+按题设的 TCP 拥塞控制模型，超时后阈值为 $8\,\mathrm{KB}$，窗口回到 $1\,\mathrm{KB}$。慢启动经 3 个 RTT 到 8，拥塞避免再经 8 个 RTT 到 16，合计 11 个 RTT。
+
+\solution{39}{D}
+单程时延 $25\,\mathrm{ms}$。服务端收到 FIN 后可立即回 ACK 与 FIN，客户端在 $50\,\mathrm{ms}$ 时发最后一个 ACK 并进入 TIME\_WAIT。服务端在 $75\,\mathrm{ms}$ 时关闭，客户端再等待 $2\,\mathrm{MSL}$，在 $1650\,\mathrm{ms}$ 时关闭。
+
+\solution{40}{B}
+按参考解析采用的初始拥塞窗口为 1 MSS 的慢启动模型，建立连接需 1 个 RTT，收到 HTML 需再用 1 个 RTT。复用连接请求图像时窗口为 2 MSS，3 MSS 的图像分两轮接收，合计 $4\,\mathrm{RTT}=40\,\mathrm{ms}$。 题面未指定初始拥塞窗口。若发送图像响应时的拥塞窗口已能容纳 3 MSS，图像可在一个 RTT 内收完，合计 30 ms。
+
+\clearpage
+\pdfbookmark[1]{综合题解答}{worked-solutions}
+\subsection*{三、综合应用题解答}
+
+\work{41}
+二叉搜索树的中序序列严格递增。对顺序存储的二叉树，从下标 0 开始，
+按左孩子、当前结点、右孩子的次序递归访问。访问到下标越界或标记为 $-1$ 的位置时，
+直接返回。每次与前一个实际访问的值比较，一旦发现当前值不大于前值，就结束并返回
+\texttt{false}。题设结点值均为正整数，可令前值初始为 0。
+\begin{lstlisting}[language=C]
+#include <stdbool.h>
+#include <stddef.h>
+
+static bool check_inorder(const SqBiTree *tree, size_t i, int *prev)
+{
+    if (i >= (size_t)tree->ElemNum || tree->SqBiTNode[i] == -1)
+        return true;
+
+    /* Compare only after visiting every node in the left subtree. */
+    if (!check_inorder(tree, 2 * i + 1, prev))
+        return false;
+    int current = tree->SqBiTNode[i];
+    if (current <= *prev)
+        return false;
+    *prev = current;
+
+    return check_inorder(tree, 2 * i + 2, prev);
+}
+
+bool is_bst(const SqBiTree *tree)
+{
+    int prev = 0;
+    return check_inorder(tree, 0, &prev);
+}
+\end{lstlisting}
+完整检查访问每个实际结点一次，每个空孩子只需进行一次存在性检查。
+若树有 $m$ 个结点、高度为 $h$，最坏时间为 $O(m)$，递归辅助空间为 $O(h)$。
+
+题图 $T_1$ 的中序序列为 $25,27,30,40,60,80$，满足条件。
+$T_2$ 的中序序列以 $50,30$ 开头，出现下降，返回 \texttt{false}。
+
+\work{42}
+\begin{enumerate}[label=\arabic*）]
+  \item 用数组中的前 10 个数建一个大根堆，堆顶是当前保留的 10 个数中最大的。
+  扫描余下元素，每个元素先与堆顶比较。若它小于堆顶，就用它替换堆顶并向下调整，
+  否则原堆已保留了前缀中最小的 10 个数，可直接处理下一个元素。
+  扫描完成后返回堆中的 10 个数。边界处有相同的值时，保留任意等值元素即可。
+  \item 设堆大小为 $k=10$。建堆需 $O(k)$，每个后续元素至少与堆顶比较一次，
+  一次替换额外花费 $O(\log k)$。随机次序且元素互异时，第 $i$ 个元素进入当前
+  最小的 $k$ 个数的概率为 $k/i$，故平均只有 $O(k\log n)$ 次替换。
+  由于 $k$ 固定，平均时间为 $O(n)$，辅助空间为 $O(1)$。
+\end{enumerate}
+
+\work{43}
+\begin{enumerate}[label=\arabic*）]
+  \item 符号标志为 $\mathrm{SF}=F_{15}$。加法在两输入同号且结果与输入异号时溢出，
+  减法在两输入异号且结果与被减数异号时溢出。逻辑表达式为
+  \[
+    \begin{aligned}
+      \mathrm{OF}_{A+B}
+      &= \overline{A_{15}}\,\overline{B_{15}}\,F_{15}
+        + A_{15}B_{15}\overline{F_{15}},\\
+      \mathrm{OF}_{A-B}
+      &= \overline{A_{15}}B_{15}F_{15}
+        + A_{15}\overline{B_{15}}\,\overline{F_{15}}.
+    \end{aligned}
+  \]
+  这里乘积表示逻辑与，加号表示逻辑或。
+  \item 内部总线同一时刻只能承载一个值。先将第一个操作数送入 $Y$ 暂存，
+  随后总线向 ALU 提供第二个操作数。总线仍在提供输入时，$Z$ 先存下 ALU 的结果，
+  待总线空闲后再将结果送上总线。
+  \item 读地址 \texttt{rs}、写地址 \texttt{rd} 都是 4 位，最多可区分
+  $2^4=16$ 个通用寄存器。两字段从指令寄存器 IR 取得。
+  写地址 \texttt{rd} 接地址译码器以选定要写入的寄存器，
+  读地址 \texttt{rs} 控制多路选择器以选择读出的数据。
+  \item 控制信号依次为
+  \[
+    \texttt{PCout, MARin}\ \longrightarrow\
+    \texttt{Read}\ \longrightarrow\
+    \texttt{MDRout, IRin}.
+  \]
+  三步依次将 PC 送入 MAR、将主存中的指令读入 MDR、将指令送入 IR。
+  按题给读存时间，最少需要 $1+5+1=7$ 个时钟周期。
+  \item 控制部件 CU 产生控制信号。图中 IR 输出指令字段，FR 输出状态标志，
+  二者都接到 CU 的输入。
+\end{enumerate}
+
+\work{44}
+\begin{enumerate}[label=\arabic*）]
+  \item 三个字段分别是柱面号、磁头号（盘面号）、扇区号。
+  $20000$ 个柱面至少需 $\lceil\log_2 20000\rceil=15$ 位，
+  $4\times2=8$ 个盘面需 3 位，
+  每道 $500$ 个扇区至少需 $\lceil\log_2 500\rceil=9$ 位。
+  \item 一圈时间为 $60/7200$\,s，约 $8.333$\,ms。
+  平均旋转等待为半圈，传输一个扇区需要一圈时间的 $1/500$。
+  加上平均寻道时间，得到
+  \[
+    (5+8.333/2+8.333/500)\,\mathrm{ms}\approx9.18\,\mathrm{ms}.
+  \]
+  \item 一扇区 $512$\,B，缓冲区 $64$\,bit 即 $8$\,B，共需
+  $512/8=64$ 次总线请求。按周期挪用方式，CPU 与 DMA 同时请求访存时，
+  DMA 可优先获得总线。磁盘数据流需按时读出或补入缓冲区，延误可能导致数据丢失。
+\end{enumerate}
+
+\work{45}
+\begin{enumerate}[label=\arabic*）]
+  \item 目录 \texttt{stu} 的两个目录项分别为
+  $(\texttt{course},2)$ 和 $(\texttt{doc},10)$。
+  \item $x=30$。\texttt{doc} 和 \texttt{course1} 共享 10 号索引结点，
+  即同一文件的两个目录项，所指的数据块相同。
+  \item 按题设仅将 \texttt{course} 的目录内容视为已在内存。由目录项得到
+  \texttt{course1} 的索引结点号后，先读该索引结点所在的磁盘块，
+  再按其中的地址读入 30 号数据块，共读 2 块。
+  \item $6$\,MiB 需 $6\times1024/4=1536$ 个数据块。
+  索引结点的 10 个直接地址覆盖前 10 块，一个间接索引块能容纳
+  $4096/4=1024$ 个块地址。直接地址和一级间接合计覆盖 1034 块，
+  余下的 $1536-1034=502$ 块需要通过二级间接寻址。
+  因此使用一级和二级间接地址项。
+\end{enumerate}
+
+\work{46}
+同一线程内按程序顺序执行。跨线程依赖有 $A\to C$ 和 $C\to E$，
+分别配置信号量 $s_{AC}$、$s_{CE}$，初值均为 0。
+\begin{lstlisting}
+T1                               T2
+A();                             B();
+signal(s_AC);                    wait(s_AC);
+wait(s_CE);                      C();
+E();                             signal(s_CE);
+F();                             D();
+\end{lstlisting}
+$T_2$ 完成 $B$ 且收到 $A$ 的完成信号后才执行 $C$。
+$T_1$ 收到 $C$ 的完成信号后，依次执行 $E$、$F$。
+$D$ 在 $T_2$ 中排在 $C$ 之后，与 $E$ 可以并发。
+
+\work{47}
+\begin{enumerate}[label=\arabic*）]
+  \item 设备 1 选择 100BaseT 以太网交换机，同一个广播域里的不同端口各有冲突域。
+  设备 2 选择 100BaseT 集线器，使 $H_2$、$H_3$ 共享同一冲突域。
+  \item 最小帧的发送时间为
+  $64\times8/(100\times10^6)=5.12\,\mu\mathrm{s}$。
+  设两主机经集线器的总链路长度为 $d$ 米。要在发送最小帧结束前检测到最远端的碰撞，
+  需满足
+  \[
+    2\left(\frac{d}{2\times10^8}+1.51\times10^{-6}\right)
+    \le 5.12\times10^{-6}.
+  \]
+  解得 $d\le210$\,m，故最远相距 210\,m。
+  \item $M$ 是 DHCPDISCOVER 报文。AP 将其转为以太网广播帧，交换机 $S$
+  将广播帧转发到同广播域的其他端口，因此路由器的 E0 接口能收到。
+  $S$ 向 DHCP 服务器转发时，目的 MAC 仍为 \texttt{FF-FF-FF-FF-FF-FF}。
+  \item 这是 AP 发往 $H_5$ 的下行无线帧，地址 1 是接收方 $H_5$ 的
+  \texttt{00-11-11-11-11-E1}，地址 2 是发送该无线帧的 AP 的
+  \texttt{00-11-11-11-11-C1}，地址 3 是原始源主机 $H_4$ 的
+  \texttt{00-11-11-11-11-D1}。
+\end{enumerate}
+
+\end{document}
