@@ -151,3 +151,53 @@
   忘记了 MF 表示后面还有没有分片。第二片后面还有第三片，所以第二片的总长度为 796 B，MF 为 1，选 \textbf{B}。
 
 \end{review}
+
+\clearpage
+\begin{review}{38}{计算机网络}{TCP 四次挥手与两端状态}
+
+  \paragraph{题目}
+  TCP 客户端先发 FIN 请求关闭连接。它收到服务器的 FIN 并回送 ACK 后，进入哪个状态？
+
+  \noindent A.\ \texttt{CLOSE\_WAIT} \qquad B.\ \texttt{TIME\_WAIT}\\
+  C.\ \texttt{FIN\_WAIT\_1} \qquad D.\ \texttt{FIN\_WAIT\_2}
+
+  \paragraph{四次挥手}
+  图中时间从上到下，每条箭头两侧标的是相应报文发出或收到后的状态。
+  \begin{center}
+    \begin{tikzpicture}[
+      font=\small,
+      client/.style={anchor=east, align=right, inner sep=5pt},
+      server/.style={anchor=west, align=left, inner sep=5pt},
+      packet/.style={-{Latex[length=2.5mm]}, thick},
+      lifeline/.style={densely dashed, gray}
+    ]
+      \node[client] at (0,0) {\textbf{客户端（主动关闭）}\\\texttt{ESTABLISHED}};
+      \node[server] at (5.6,0) {\textbf{服务端（被动关闭）}\\\texttt{ESTABLISHED}};
+      \draw[lifeline] (0,0.25) -- (0,-6);
+      \draw[lifeline] (5.6,0.25) -- (5.6,-6);
+
+      \draw[packet] (0,-1.2) -- node[above] {1.\ FIN} (5.6,-1.2);
+      \node[client] at (0,-1.2) {\texttt{FIN\_WAIT\_1}\\等自己的 FIN 被确认};
+      \node[server] at (5.6,-1.2) {\texttt{CLOSE\_WAIT}\\等本端应用关闭};
+
+      \draw[packet] (5.6,-2.4) -- node[above] {2.\ ACK（确认客户端 FIN）} (0,-2.4);
+      \node[client] at (0,-2.4) {\texttt{FIN\_WAIT\_2}\\等服务端发 FIN};
+      \node[server] at (5.6,-2.4) {\texttt{CLOSE\_WAIT}\\仍可向客户端发数据};
+
+      \draw[packet] (5.6,-3.6) -- node[above] {3.\ FIN（本端应用关闭）} (0,-3.6);
+      \node[client] at (0,-3.6) {\texttt{TIME\_WAIT}\\收到 FIN，回送 ACK};
+      \node[server] at (5.6,-3.6) {\texttt{LAST\_ACK}\\等自己的 FIN 被确认};
+
+      \draw[packet] (0,-4.8) -- node[above] {4.\ ACK（确认服务端 FIN）} (5.6,-4.8);
+      \node[client] at (0,-4.8) {\texttt{TIME\_WAIT}\\等待 \(2\mathrm{MSL}\)};
+      \node[server] at (5.6,-4.8) {\texttt{CLOSED}};
+
+      \node[client] at (0,-6) {\texttt{CLOSED}\\计时到期后};
+    \end{tikzpicture}
+  \end{center}
+
+  \paragraph{复盘}
+  本题猜对，选 \textbf{B}。TCP 的两个发送方向分别关闭。各自发出的 FIN 表示本端数据已经发送完毕。第二步后，服务端仍可发送剩余数据，形成半关闭。
+  MSL 是报文段的最大生存时间。若最后的 ACK 丢失，服务端会重发 FIN，客户端在 \texttt{TIME\_WAIT} 中可再次确认并重启 \(2\mathrm{MSL}\) 计时。这段等待也让旧连接中滞留的报文段过期。
+
+\end{review}
