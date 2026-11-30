@@ -24,3 +24,32 @@
   行索引用于选行，块内偏移用于选字节。
 
 \end{review}
+
+\clearpage
+\begin{review}{20}{计算机组成原理}{I/O 接口与外部设备}
+
+  \paragraph{题目}
+  哪一项不属于 I/O 接口？
+
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{\Alph{enumi}.}
+    \item 磁盘驱动器
+    \item 打印机适配器
+    \item 网络控制器
+    \item 可编程中断控制器
+  \end{enumerate}
+
+  \paragraph{答案与解析}
+  我的选择是 \textbf{D}，正确答案是 \textbf{A}。
+  \begin{itemize}
+    \item \textbf{A}\quad 磁盘驱动器是执行磁盘读写的外部设备。磁盘控制器负责在主机与磁盘之间传递命令、数据和状态，属于 I/O 接口。
+    \item \textbf{B}\quad 打印机适配器负责在主机与打印机之间传递数据和控制信号，属于 I/O 接口。
+    \item \textbf{C}\quad 网络控制器负责收发网络数据，并向主机提供数据和状态，属于 I/O 接口。
+    \item \textbf{D}\quad 可编程中断控制器汇总中断请求，按屏蔽和优先级设置向 CPU 提出中断，按本题分类属于 I/O 接口部件。
+  \end{itemize}
+
+  \paragraph{错因与复盘}
+  误选 D 容易漏掉 I/O 接口的中断管理功能。以网卡为例，收到数据后，网卡发出中断请求，中断控制器根据屏蔽和优先级设置决定是否向 CPU 提出中断。CPU 响应后，执行中断服务程序，通过网络控制器处理数据。
+  判断时先区分执行读写或打印的外设，以及为主机和外设传递数据、状态、控制信号或中断请求的接口部件。
+
+\end{review}
