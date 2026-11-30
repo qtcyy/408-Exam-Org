@@ -165,9 +165,10 @@
   图中时间从上到下，每条箭头两侧标的是相应报文发出或收到后的状态。
   \begin{center}
     \begin{tikzpicture}[
+      x=1.35cm,
       font=\small,
-      client/.style={anchor=east, align=right, inner sep=5pt},
-      server/.style={anchor=west, align=left, inner sep=5pt},
+      client/.style={anchor=east, align=right, inner xsep=8pt, inner ysep=5pt},
+      server/.style={anchor=west, align=left, inner xsep=8pt, inner ysep=5pt},
       packet/.style={-{Latex[length=2.5mm]}, thick},
       lifeline/.style={densely dashed, gray}
     ]
