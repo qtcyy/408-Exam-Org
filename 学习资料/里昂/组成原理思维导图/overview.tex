@@ -1,0 +1,225 @@
+% !TeX program = xelatex
+% 编译：在本目录运行 latexmk -xelatex overview.tex
+\documentclass[UTF8]{ctexart}
+
+\usepackage[paperwidth=841mm,paperheight=594mm,margin=16mm]{geometry}
+\usepackage{lmodern,amsmath,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[unicode,pdfstartview=Fit]{hyperref}
+
+\definecolor{Ink}{HTML}{17293D}
+\definecolor{Muted}{HTML}{475C70}
+\definecolor{Blue}{HTML}{225A97}
+\definecolor{Teal}{HTML}{176C62}
+\definecolor{Violet}{HTML}{644E8B}
+\definecolor{Ochre}{HTML}{935419}
+\definecolor{Rule}{HTML}{CAD6E0}
+
+\hypersetup{
+  pdftitle={计算机组成原理思维导图（A1 总图）},
+  pdfsubject={据《计组大观（8.4）》重制的计算机组成原理总图}
+}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\renewcommand{\familydefault}{\sfdefault}
+
+\newcommand{\Body}{\linespread{1}\fontsize{21}{28}\selectfont}
+\newcommand{\Compact}{\fontsize{19}{27}\selectfont}
+\newcommand{\PanelTitle}{\fontsize{31}{38}\selectfont\bfseries}
+\newcommand{\Label}{\fontsize{24}{31}\selectfont\bfseries}
+\newcommand{\Way}{\,\rightarrow\,}
+
+\tikzset{
+  textleft/.style={anchor=north west,inner sep=0pt,align=left},
+  smalllabel/.style={font=\Compact,text=Muted,fill=white,inner sep=2.5mm},
+  wire/.style={draw=Muted!70,line width=1.5pt},
+  signal/.style={wire,-{Latex[length=4.4mm,width=3mm]}},
+  device/.style={fill=#1!8,draw=#1!42,line width=1.3pt,rounded corners=4mm,
+    font=\Compact,text=Ink,align=center,inner xsep=2.5mm,inner ysep=4.2mm},
+  badge/.style={circle,fill=Teal,text=white,minimum size=11mm,
+    inner sep=0pt,font=\Label}
+}
+
+% 每个分支以左上角定位。高度留出正文换行的空间。
+\newcommand{\Branch}[6]{%
+  \filldraw[fill=#1!4,draw=#1!24,rounded corners=5mm,line width=1.1pt]
+    (#2,#3) rectangle ({#2+19.2},{#3-#4});
+  \draw[#1,line width=4pt,line cap=round] ({#2+.7},{#3-.78}) -- ++(0,-.92);
+  \node[textleft,text=#1,font=\PanelTitle] at ({#2+1.1},{#3-.63}) {#5};
+  \node[textleft,text width=17.35cm,font=\Body] at ({#2+.9},{#3-2.40}) {#6};
+}
+\newcommand{\Entry}[2]{%
+  \textbf{#1}\enspace #2\par\vspace{2mm}%
+}
+\newcommand{\BranchLink}[4]{%
+  \draw[#1!60,line width=2pt] (#2,#4) -- (#3,#4);
+  \fill[#1] (#2,#4) circle (2.6mm);
+}
+\newcommand{\DataPath}[5]{%
+  \filldraw[fill=white,draw=Teal!26,rounded corners=4mm,line width=1pt]
+    (#1,8.35) rectangle ({#1+15.12},2.54);
+  \node[badge] at ({#1+.85},7.44) {#2};
+  \node[textleft,text=Teal,font=\Label] at ({#1+1.57},7.82) {#3};
+  \node[textleft,text width=13.8cm,font=\Compact] at ({#1+.65},6.59)
+    {\textbf{#4}\par\vspace{2mm}#5};
+}
+
+\begin{document}
+\color{Ink}
+\noindent
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (80.9,56.05);
+
+  % 页首
+  \node[textleft,font=\fontsize{57}{63}\selectfont\bfseries] at (.2,55.7)
+    {计算机组成原理思维导图};
+  \node[textleft,text=Muted,font=\Label] at (.25,53.02)
+    {408 复习 \quad 整机结构 · 七个知识分支 · \texttt{./hello} 的五条数据路径};
+  \node[anchor=north east,inner sep=0pt,text=Blue,font=\Label] at (80.7,55.25)
+    {A1 横向总图};
+  \node[anchor=north east,inner sep=0pt,text=Muted,font=\Compact] at (80.7,53.03)
+    {据《计组大观（8.4）》重制};
+  \draw[Rule,line width=1.4pt] (.2,51.55) -- (80.7,51.55);
+
+  % 左侧分支
+  \Branch{Blue}{.2}{50.35}{12.35}{CPU}{
+    \Entry{控制器}{PC 给出取指地址，IR 保存指令。硬布线或微程序控制器结合译码与时序发出控制信号。}
+    \Entry{运算器}{ALU、通用寄存器、累加器及状态标志。乘除可用移位与加减迭代，也可用阵列电路。}
+    \Entry{指令周期}{取指、间址（如需）、执行、中断（如有）。数据通路的动作可用微操作表示。}
+    \Entry{性能}{执行时间＝指令条数×平均 CPI×时钟周期。流水线重叠多个指令的执行阶段。}
+  }
+  \Branch{Blue}{.2}{36.8}{11.45}{主存储器}{
+    \Entry{DRAM}{行列地址复用，行缓冲保留激活行，存储单元需按行刷新。}
+    \Entry{容量扩展}{字扩展增加可寻址字数，位扩展增加每字的位数。}
+    \Entry{低位交叉}{四体时 \(a\bmod 4\) 选模块，\(\lfloor a/4\rfloor\) 选体内地址。连续字可轮流启动。}
+    \Entry{带宽}{传输数据量除以用时。突发方式给出首地址后连续传多个数据拍。}
+  }
+  \Branch{Teal}{.2}{24.15}{11.55}{I/O 接口}{
+    \Entry{寄存器}{数据缓冲暂存交换数据，状态寄存器记录状态，控制寄存器保存命令。}
+    \Entry{编址}{地址译码选中设备端口。统一编址占用主存地址空间，独立编址使用专用 I/O 指令。}
+    \Entry{交换方式}{程序查询由 CPU 读状态后搬运数据，程序中断由服务程序搬运，DMA 由控制器成块传输。}
+  }
+
+  % 右侧分支
+  \Branch{Violet}{61.5}{50.35}{10.75}{中断控制器}{
+    \Entry{选择请求}{IRR 锁存请求，IMR 屏蔽，优先级电路选择可响应请求，ISR 记录在服务请求。}
+    \Entry{响应与返回}{保存断点和程序状态，按中断类型号定位向量，运行服务程序后恢复现场。}
+    \Entry{优先级}{响应优先级决定先响应谁。处理优先级决定多重中断时谁能抢占。}
+  }
+  \Branch{Teal}{61.5}{38.4}{13.05}{DMA 控制器}{
+    \Entry{初始化}{CPU 设置起始地址、计数和方向。设备就绪后用 DREQ 请求传输。}
+    \Entry{总线握手}{DMAC 以 HOLD/HRQ 请求总线，CPU 用 HLDA 授权。DMAC 通过 DACK 应答设备。}
+    \Entry{数据传输}{设备到主存用 I/O 读和存储器写，反向用存储器读和 I/O 写。}
+    \Entry{结束}{每次传输更新地址与计数。块传完后释放总线，通常通过中断通知 CPU 收尾。}
+  }
+  \Branch{Ochre}{61.5}{24.15}{11.55}{磁盘与外部存储}{
+    \Entry{机械磁盘}{驱动器含主轴、盘片、传动臂和磁头。物理地址用柱面号、盘面号和扇区号表示。}
+    \Entry{存取时间}{寻道时间＋旋转延迟＋传输时间。若转速为 \(r\) 转/分，平均旋转延迟为 \(30/r\) 秒。}
+    \Entry{阵列与固态盘}{RAID 0 条带化，RAID 1 镜像。SSD 没有机械寻道和旋转延迟。}
+  }
+
+  % 中央结构图。卡片连到结构图边框，物理信号的方向由箭头表示。
+  \filldraw[fill=white,draw=Rule,rounded corners=5mm,line width=1.1pt]
+    (21,50.35) rectangle (59.9,27.65);
+  \BranchLink{Blue}{19.4}{21}{44.25}
+  \BranchLink{Blue}{19.4}{21}{31.1}
+  \draw[Teal!60,line width=2pt] (19.4,21.75) -- (20.12,21.75) -- (20.12,28.8) -- (21,28.8);
+  \fill[Teal] (19.4,21.75) circle (2.6mm);
+  \BranchLink{Violet}{61.5}{59.9}{44.25}
+  \BranchLink{Teal}{61.5}{59.9}{35.8}
+  \draw[Ochre!60,line width=2pt] (61.5,21.75) -- (60.72,21.75) -- (60.72,28.8) -- (59.9,28.8);
+  \fill[Ochre] (61.5,21.75) circle (2.6mm);
+
+  \node[textleft,font=\PanelTitle] at (22.1,49.7) {整机结构};
+  \node[anchor=north east,inner sep=0pt,text=Muted,font=\Compact] at (58.8,49.4)
+    {连接关系与关键控制信号};
+
+  \node[device=Violet,text width=7.55cm] (pic) at (26.95,43.35)
+    {{\Label 中断控制器}\\[1mm]IRR · IMR · ISR\\优先级排队};
+  \node[device=Blue,text width=12cm] (cpu) at (40.45,43.35)
+    {{\Label CPU}\\[1mm]CORE（控制器、运算器）\\MMU（TLB / TWU）\\指令 Cache · 数据 Cache · BIU};
+  \node[device=Teal,text width=7.55cm] (dma) at (53.95,43.35)
+    {{\Label DMA 控制器}\\[1mm]地址 · 计数 · 缓冲\\命令 · 状态 · 控制逻辑};
+  \draw[signal] (40.45,47.92) -- (cpu.north);
+  \node[smalllabel,anchor=south west] at (40.51,47.1) {NMI};
+  \draw[signal] (31,43.68) -- (34.2,43.68) node[midway,above,smalllabel]{INTR};
+  \draw[signal] (34.2,43.03) -- (31,43.03) node[midway,below,smalllabel]{INTA};
+  \draw[signal] (49.9,43.68) -- (46.7,43.68) node[midway,above,smalllabel]{HOLD};
+  \draw[signal] (46.7,43.03) -- (49.9,43.03) node[midway,below,smalllabel]{HLDA};
+
+  \draw[wire] (pic.south) -- (26.95,38.17);
+  \draw[wire] (cpu.south) -- (40.45,38.17);
+  \draw[wire] (dma.south) -- (53.95,38.17);
+  \fill[Ink,rounded corners=4mm] (22.1,36.68) rectangle (58.81,38.2);
+  \node[text=white,font=\Label] at (40.45,37.45)
+    {系统总线 \qquad ABUS 地址 \quad DBUS 数据 \quad CBUS 控制};
+
+  \node[device=Teal,text width=7.65cm] (io) at (26.75,32.65)
+    {{\Label I/O 接口}\\[1mm]USB 控制器\\键盘、鼠标};
+  \node[device=Blue,text width=7.65cm] (mem) at (35.88,32.65)
+    {{\Label 内存控制器}\\[1mm]DRAM\\低位交叉模块};
+  \node[device=Ochre,text width=7.65cm] (disk) at (45.02,32.65)
+    {{\Label 磁盘控制器}\\[1mm]缓冲寄存器\\磁盘驱动器};
+  \node[device=Teal,text width=7.65cm] (display) at (54.15,32.65)
+    {{\Label 显示适配卡}\\[1mm]输出接口\\显示器};
+  \foreach \unit in {io,mem,disk,display} {
+    \draw[wire] (\unit.north) -- (\unit.north |- {0,36.68});
+  }
+
+  \node[textleft,text=Muted,font=\Compact] at (22.15,29.6)
+    {设备经 DREQ/DACK 与 DMAC 握手 \quad BIOS 与扩展槽接入系统总线。};
+
+  % 总线分支与中央结构图相连
+  \draw[Violet!60,line width=2pt] (40.45,27.65) -- (40.45,26.45);
+  \fill[Violet] (40.45,26.45) circle (2.6mm);
+  \filldraw[fill=Violet!4,draw=Violet!24,rounded corners=5mm,line width=1.1pt]
+    (21,26.45) rectangle (59.9,12.6);
+  \draw[Violet,line width=4pt,line cap=round] (21.7,25.67) -- ++(0,-.92);
+  \node[textleft,text=Violet,font=\PanelTitle] at (22.1,25.82) {系统总线};
+  \node[textleft,text width=17.1cm,font=\Body] at (21.92,24.05) {
+    \Entry{ABUS 地址线}{从当前总线主设备送出地址，选中主存单元或 I/O 端口。}
+    \Entry{DBUS 数据线}{双向传指令和数据，也可传控制字、状态字。地址数据可分时复用。}
+    \Entry{CBUS 控制线}{传递读写、请求、应答与时钟。信号线方向按信号定义确定。}
+  };
+  \draw[Violet!20,line width=1.1pt] (40.45,24.05) -- (40.45,15.0);
+  \node[textleft,text width=17.45cm,font=\Body] at (41.48,24.05) {
+    \Entry{读事务}{发送地址与读命令，存储器准备数据，再传送至目标。}
+    \Entry{带宽}{数据总线宽为 \(w\) 位，每秒有效传输 \(f_{\mathrm{tx}}\) 次时，带宽为 \((w/8)f_{\mathrm{tx}}\) 字节/秒。}
+    \Entry{仲裁}{控制器分配总线控制权。传输应答、总线忙和复位信号分别协调数据、占用和初始化。}
+  };
+  \node[textleft,text width=36.7cm,text=Muted,font=\Compact] at (21.92,14.44) {
+    教学模型以共享总线说明数据流和控制信号。实际信号的走线、连接方式和外设互连取决于硬件架构。
+  };
+
+  % 原图第二页的路径编号
+  \filldraw[fill=Teal!7,draw=Teal!27,rounded corners=5mm,line width=1.1pt]
+    (.2,11.45) rectangle (80.7,1.75);
+  \node[textleft,text=Teal,font=\PanelTitle] at (1.0,10.9)
+    {运行 \texttt{./hello}};
+  \node[textleft,text=Ink,font=\Body] at (13.7,10.72)
+    {\texttt{\$ ./hello}\quad 输出 \texttt{hello world!}};
+  \node[anchor=north east,inner sep=0pt,text=Muted,font=\Compact] at (79.8,10.66)
+    {编号对应原稿的五条数据路径};
+  \DataPath{.94}{1}{键盘输入}
+    {键盘接口 \(\Way\) CPU 寄存器}
+    {字符先进入接口的数据缓冲寄存器，由中断服务程序读取。}
+  \DataPath{16.9}{2}{输入缓冲}
+    {CPU 寄存器 \(\Way\) 主存}
+    {字符写入主存。Shell 识别回车后解析命令，调用内核。}
+  \DataPath{32.86}{3}{装载与取指}
+    {磁盘 \(\Way\) 磁盘控制器 \(\Way\) 主存}
+    {内核建立程序映像，设置入口地址，CPU 从入口开始取指。}
+  \DataPath{48.82}{4}{读取字符串}
+    {主存 \(\Way\) CPU 寄存器}
+    {程序请求输出服务。在原稿的简化模型中，CPU 从主存取得字符串。}
+  \DataPath{64.78}{5}{显示输出}
+    {CPU \(\Way\) 显示适配卡 \(\Way\) 显示器}
+    {输出经显示适配卡呈现。路径省略系统调用与终端缓冲的实现。}
+
+  \node[textleft,text=Muted,font=\Compact] at (.2,1.0)
+    {原资料署名：里昂学长的小伙伴们};
+  \node[anchor=north east,inner sep=0pt,text=Muted,font=\Compact] at (80.7,1.0)
+    {对应分册可查 MMU、Cache、指令表示、DMA 信号方向及存储带宽的详细说明};
+\end{tikzpicture}\par
+\end{document}
