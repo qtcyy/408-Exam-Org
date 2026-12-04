@@ -1,0 +1,168 @@
+% !TeX root = ../main.tex
+% 来源：《计算机网络冲刺背诵手册》，印刷页 70–74（PDF 第 75–79 页）。
+\section{IPv4 地址与 NAT}
+
+\noindent{\small\textcolor{noteblue}{考点 43\quad \(\star\star\star\)}}
+
+\subsection*{1.\enspace IPv4 地址}
+
+IPv4 地址是分配给主机或路由器网络接口的 32 位标识。公网地址须全局唯一，私有地址可以在不同的私有网络中重复使用。
+
+\noindent\textbf{（1）IPv4 地址的表示方法}
+
+\textbf{二进制记法}：用 32 位二进制数表示，通常每 8 位分为一组，各组用空格分隔。
+
+\textbf{点分十进制记法}：将 4 个字节分别写成 \(0\)～\(255\) 之间的十进制数，并用小数点分隔。例如，
+\[
+  \mathtt{10000000\ 00001011\ 00000011\ 00011111}
+  \quad\longleftrightarrow\quad
+  \mathtt{128.11.3.31}\text{。}
+\]
+
+\noindent\textbf{（2）分类的 IP 地址（有类 IP 地址）}
+
+早期互联网按地址的起始位将 IPv4 地址分为 A、B、C、D、E 五类。A、B、C 类用于单播，D 类用于多播，E 类在传统分类中保留。A、B、C 类分为固定长度的网络号和主机号。前者标识接口所连的网络，后者标识该网络中的接口。同一有类网络构成一个连续地址块，其中网络号保持不变，地址由主机号区分。
+
+\begin{center}
+\begin{tikzpicture}[x=0.35cm,y=0.88cm,font=\small]
+  \foreach \position in {0,1,2,3,8,16,24,32} {
+    \node[above,font=\scriptsize] at (\position,0.37) {\position};
+  }
+  \foreach \y/\class/\range/\boundary/\bits in {
+    0/A/1～126/8/0,-1/B/128～191/16/{1,0},-2/C/192～223/24/{1,1,0},
+    -3/D/224～239/4/{1,1,1,0},-4/E/240～255/4/{1,1,1,1}} {
+    \node[anchor=east] at (-0.6,\y) {\class 类（\range）};
+    \draw[fill=noteblue!11] (0,\y-0.32) rectangle (\boundary,\y+0.32);
+    \draw (\boundary,\y-0.32) rectangle (32,\y+0.32);
+    \foreach \digit [count=\index from 0] in \bits {
+      \node[font=\scriptsize,inner sep=0pt] at (\index+0.5,\y) {\digit};
+      \draw[densely dashed] (\index+1,\y-0.32) -- (\index+1,\y+0.32);
+    }
+  }
+  \foreach \y/\boundary/\midpoint in {0/8/4.7,-1/16/9,-2/24/13.5} {
+    \node at (\midpoint,\y) {网络号};
+    \node at ({(\boundary+32)/2},\y) {主机号};
+  }
+  \node at (18,-3) {多播地址};
+  \node at (18,-4) {保留};
+\end{tikzpicture}
+\captionof*{figure}{图 4.6\quad 分类的 IP 地址（括号内为首字节范围）}
+\end{center}
+
+\newpage
+\noindent\textbf{（3）特殊的 IP 地址}
+
+\begin{enumerate}
+  \item \textbf{网络地址}：主机号全为 \(0\)，表示网络本身，如 A 类网络地址 \texttt{5.0.0.0}。
+  \item \textbf{直接广播地址}：主机号全为 \(1\)，用作指定网络内的广播目的地址，如 \texttt{5.255.255.255}。
+  \item \textbf{环回地址}：形如 \texttt{127.x.x.x}，用于本机通信和测试。常用地址为 \texttt{127.0.0.1}，发往环回地址的分组不会离开本机。
+  \item \textbf{全 0 地址}：\texttt{0.0.0.0} 可在主机尚未取得地址时表示本网络上的本主机。路由表的 \texttt{0.0.0.0/0} 表示默认路由，可匹配任意目的 IPv4 地址。
+  \item \textbf{全 1 地址}：\texttt{255.255.255.255} 为受限广播地址，仅在本地网络内广播。
+  \item \textbf{专用地址}：供私有网络内部使用，包含以下三个范围。\par
+    \texttt{10.0.0.0} 至 \texttt{10.255.255.255} \quad
+    \texttt{172.16.0.0} 至 \texttt{172.31.255.255}\par
+    \texttt{192.168.0.0} 至 \texttt{192.168.255.255}
+\end{enumerate}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}cccc>{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{网络号} & \textbf{主机号} & \textbf{用作源地址} & \textbf{用作目的地址} & \textbf{用途} \\
+  \midrule
+  全为 0 & 全为 0 & 可以（初始化时） & 不可 & 表示本网络上的本主机 \\
+  全为 1 & 全为 1 & 不可 & 可以 & 本网络的受限广播地址 \\
+  普通网络号 & 全为 0 & 不可 & 不可 & 表示某个网络 \\
+  普通网络号 & 全为 1 & 不可 & 可以 & 某个网络的直接广播地址 \\
+  127 & 特定值 & 可以（本机内） & 可以（本机内） & 环回地址 \\
+  D 类 & \multicolumn{1}{c}{—} & 不可 & 可以 & 多播地址 \\
+  E 类 & \multicolumn{1}{c}{—} & 不可 & 不可 & 传统分类中的保留地址 \\
+  \bottomrule
+\end{tabularx}
+\captionof*{table}{表 4.2\quad 特殊 IP 地址汇总}
+\end{center}
+
+\subsection*{2.\enspace NAT 地址转换}
+
+网络地址转换（NAT）把内部地址映射到外部地址，可缓解公网 IPv4 地址不足的问题。启用 NAT 的路由器维护转换表，记录内外地址或端口的映射关系。
+
+\begin{itemize}
+  \item \textbf{基本 NAT（Basic NAT）}：内部地址与公网地址池中的地址建立一对一映射，只转换 IP 地址。
+  \item \textbf{网络地址端口转换（NAPT）}：同时转换 IP 地址和 TCP/UDP 端口。多个内部主机可以共用一个公网地址，由转换后的端口等信息区分通信。实践中也常将 NAPT 简称为 NAT。
+\end{itemize}
+
+\newpage
+\noindent\textbf{（1）NAT 路由器的工作原理}
+
+某家庭使用 \(10\,\mathrm{Mb/s}\) 宽带，公网 IP 地址为 \texttt{138.76.29.7}。内网三台主机使用 \texttt{10.0.0.0} 网段的私有地址，通过 NAT 路由器访问外网。
+
+\begin{enumerate}
+  \item 主机 \texttt{10.0.0.1} 从端口 3345 向 Web 服务器 \texttt{128.119.40.186} 的端口 80 发送请求。
+  \item NAT 路由器将请求的源地址和源端口改为 \texttt{138.76.29.7:5001}，并记录该映射。
+  \item 服务器把响应发往 \texttt{138.76.29.7:5001}。
+  \item NAT 路由器查表，将响应的目的地址和端口改回 \texttt{10.0.0.1:3345}，再转发给内网主机。
+\end{enumerate}
+
+\textcolor{noteblue}{NAPT 转发分组时既处理网络层 IP 地址，也检查和改写传输层端口。}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.82cm,font=\small,
+  device/.style={draw=noteblue,rounded corners=2pt,fill=noteblue!8,inner sep=5pt},
+  packet/.style={font=\scriptsize\ttfamily,align=left,fill=white,inner sep=2pt},
+  flow/.style={noteblue,-{Stealth[length=1.9mm]},semithick}]
+  \node[device] (web) at (-5.85,0) {Web 服务器};
+  \node[device] (nat) at (0,0) {NAT 路由器};
+  \node[device] (host) at (5.8,0) {主机 10.0.0.1};
+  \draw[gray] (web) -- node[below,font=\scriptsize] {WAN：138.76.29.7} (nat);
+  \draw[gray] (nat) -- node[below,font=\scriptsize] {LAN：10.0.0.4} (host);
+  \node[font=\scriptsize,anchor=east] at (6.5,-2.8) {同一内网还有 10.0.0.2、10.0.0.3};
+
+  \draw[flow] (5.8,0.75) -- node[packet,above]
+    {（1）S=10.0.0.1:3345\\\phantom{（1）}D=128.119.40.186:80} (0.12,0.75);
+  \draw[flow] (-0.12,0.75) -- node[packet,above]
+    {（2）S=138.76.29.7:5001\\\phantom{（2）}D=128.119.40.186:80} (-5.85,0.75);
+  \draw[flow] (-5.85,-1.2) -- node[packet,below]
+    {（3）S=128.119.40.186:80\\\phantom{（3）}D=138.76.29.7:5001} (-0.12,-1.2);
+  \draw[flow] (0.12,-1.2) -- node[packet,below]
+    {（4）S=128.119.40.186:80\\\phantom{（4）}D=10.0.0.1:3345} (5.8,-1.2);
+
+  \node[above] at (0,1.78) {
+    \begin{tabular}{cc}
+      \toprule
+      \multicolumn{2}{c}{NAT 转换表} \\
+      WAN 端 & LAN 端 \\
+      \midrule
+      \texttt{138.76.29.7:5001} & \texttt{10.0.0.1:3345} \\
+      \bottomrule
+    \end{tabular}
+  };
+\end{tikzpicture}
+\captionof*{figure}{图 4.7\quad NAT 路由器的工作原理}
+\end{center}
+
+\begin{practicebox}
+\textbf{【2023 统考真题】}某网络拓扑如下图所示，其中路由器 R2 实现 NAT 功能。若主机 H 向 Internet 发送 1 个 IP 分组，则经过 R2 转发后，该 IP 分组的源 IP 地址是（\quad）。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  device/.style={draw=noteblue,rounded corners=2pt,fill=white,minimum width=1.25cm,minimum height=6mm}]
+  \node[device] (internet) at (0,0) {Internet};
+  \node[device] (r1) at (3.1,0) {R1};
+  \node[device,label=above:{NAT}] (r2) at (7.35,0) {R2};
+  \node[device] (host) at (11.35,0) {H};
+  \draw (internet) -- (r1);
+  \draw (r1) -- node[above,font=\scriptsize\ttfamily] {195.123.0.34/30} (r2);
+  \draw (r2) -- node[above,font=\scriptsize\ttfamily] {192.168.0.1} (host);
+  \node[below,font=\scriptsize\ttfamily] at (host.south) {192.168.0.3};
+\end{tikzpicture}
+\end{center}
+
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+  A. \texttt{195.123.0.33} & B. \texttt{195.123.0.35} \\
+  C. \texttt{192.168.0.1} & D. \texttt{192.168.0.3}
+\end{tabularx}
+
+\smallskip
+\hfill 答案：A
+\end{practicebox}

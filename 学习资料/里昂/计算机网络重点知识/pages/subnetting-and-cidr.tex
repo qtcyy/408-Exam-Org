@@ -1,0 +1,123 @@
+% !TeX root = ../main.tex
+% 来源：《计算机网络冲刺背诵手册》，印刷页 74–77（PDF 第 79–82 页）。
+\section{子网划分、路由聚集、子网掩码与 CIDR}
+
+\noindent{\small\textcolor{noteblue}{考点 44\quad \(\star\star\star\)}}
+
+\subsection*{1.\enspace 子网划分}
+
+有类 IPv4 地址原本由网络号和主机号组成，称为两级编址。划分子网时，将原主机号的高位借作子网号，形成「网络号｜子网号｜主机号」三级结构。网络号的长度保持不变。若要将一个网络等分为 \(N\) 个子网，且 \(N\) 为 2 的整数次幂，则需借用 \(\log_2 N\) 位。
+
+\noindent\textbf{子网划分示例}
+
+将 C 类网络 \texttt{205.3.16.0} 均分为 4 个子网。借用最后一字节的高 2 位作为子网号，其余 6 位清零，得到四个子网的网络地址。
+
+\begin{center}
+\small
+\begin{tabular}{ccl}
+  \toprule
+  \textbf{子网号} & \textbf{末字节（子网号｜主机号）} & \textbf{网络地址} \\
+  \midrule
+  \texttt{00} & \texttt{00|000000} & \texttt{205.3.16.0/26} \\
+  \texttt{01} & \texttt{01|000000} & \texttt{205.3.16.64/26} \\
+  \texttt{10} & \texttt{10|000000} & \texttt{205.3.16.128/26} \\
+  \texttt{11} & \texttt{11|000000} & \texttt{205.3.16.192/26} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{2.\enspace 子网掩码}
+
+子网掩码是 32 位的二进制数，由高位的一串 \(1\) 和低位的一串 \(0\) 组成。\(1\) 对应网络号及子网号，\(0\) 对应主机号。将 IP 地址与子网掩码按位与（AND），可求得所在子网的网络地址。
+
+默认掩码为 A 类 \texttt{255.0.0.0}，B 类 \texttt{255.255.0.0}，C 类 \texttt{255.255.255.0}。
+
+主机配置 IP 地址时也要配置掩码，以判断目标是否在本子网。路由表用网络地址及掩码（或等价的前缀长度）描述目的网络，交换路由信息时也需要传递该前缀信息。转发时，若目的 IP 地址与某表项的掩码按位与后等于该表项的网络地址，就匹配该路由。
+
+\subsection*{3.\enspace CIDR}
+
+无分类域间路由（CIDR）把 IPv4 地址分为网络前缀和主机号，前缀长度不再受 A、B、C 类的默认长度约束。斜线记法为「IP 地址/前缀长度」，斜线后的数值等于掩码中连续 \(1\) 的位数。
+
+例如，\texttt{128.16.32.64/8} 的前缀长为 8 位，掩码是 \texttt{255.0.0.0}，所在地址块为 \texttt{128.0.0.0/8}。
+
+\noindent\textbf{变长子网划分}
+
+CIDR 支持变长子网掩码（VLSM），可按主机数量将同一个地址块划成大小不同的子网。下表保留原例中前缀与主机号的分界。对于这些普通子网，若主机号占 \(h\) 位，扣除网络地址和广播地址后，可分配 \(2^h-2\) 个地址。
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}ll>{\centering\arraybackslash}Xcc@{}}
+  \toprule
+  & \textbf{网络地址} & \textbf{部分展开（前缀｜主机号）} & \textbf{主机位数} & \textbf{有效地址数} \\
+  \midrule
+  原网络 & \texttt{100.128.16.0/20} & \texttt{100.128.0001|0000.00000000} & 12 & \(2^{12}-2\) \\
+  子网一 & \texttt{100.128.16.0/21} & \texttt{100.128.00010|000.00000000} & 11 & \(2^{11}-2\) \\
+  子网二 & \texttt{100.128.24.0/22} & \texttt{100.128.000110|00.00000000} & 10 & \(2^{10}-2\) \\
+  子网三 & \texttt{100.128.28.0/23} & \texttt{100.128.0001110|0.00000000} & 9 & \(2^9-2\) \\
+  子网四 & \texttt{100.128.30.0/23} & \texttt{100.128.0001111|0.00000000} & 9 & \(2^9-2\) \\
+  \bottomrule
+\end{tabularx}
+\captionof*{table}{表 4.3\quad CIDR 子网划分示例}
+\end{center}
+
+\newpage
+\begin{practicebox}
+\textbf{【2019 统考真题】}若将 \texttt{101.200.16.0/20} 划分为 5 个子网，则可能的最小子网的可分配 IP 地址数是（\quad）。
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}XXXX@{}}
+  A. 126 & B. 254 & C. 510 & D. 1022
+\end{tabularx}
+
+\smallskip
+\hfill 答案：B
+\end{practicebox}
+
+\subsection*{4.\enspace 路由聚集（路由聚合）}
+
+路由聚合把多个网络的路由合并成一条较短的网络前缀，也称构造超网。若相邻地址块具有相同的下一跳，并能由一个公共前缀覆盖，可用汇总路由减少路由表项。
+
+\noindent\textbf{（1）路由聚合示例}
+
+表 4.4 的 5 条路由下一跳相同，对应地址块恰好覆盖 \texttt{118.3.0.0/23}。最长公共前缀由前两个字节和第三字节的前 7 位组成，写作 \texttt{118.3.0000000}，故可聚合成一条 \texttt{118.3.0.0/23} 的路由。
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+  \toprule
+  & \textbf{网络地址} & \textbf{部分展开（前缀｜主机号）} \\
+  \midrule
+  网络一 & \texttt{118.3.0.0/24} & \texttt{118.3.00000000.|00000000} \\
+  网络二 & \texttt{118.3.1.0/25} & \texttt{118.3.00000001.0|0000000} \\
+  网络三 & \texttt{118.3.1.128/26} & \texttt{118.3.00000001.10|000000} \\
+  网络四 & \texttt{118.3.1.192/27} & \texttt{118.3.00000001.110|00000} \\
+  网络五 & \texttt{118.3.1.224/27} & \texttt{118.3.00000001.111|00000} \\
+  聚合后的网络 & \texttt{118.3.0.0/23} & \texttt{118.3.0000000|0.00000000} \\
+  \bottomrule
+\end{tabularx}
+\captionof*{table}{表 4.4\quad 路由聚合示例}
+\end{center}
+
+\noindent\textbf{（2）最长前缀匹配原则}
+
+目的地址匹配多条路由时，应选择前缀最长的那一条。前缀越长，地址块越小，路由越具体。实现中可将路由前缀组织成二叉前缀树，按目的地址各位逐层查找，记录沿途匹配到的最深表项。
+
+\texttt{196.20.24.128} 的第三字节写成二进制是 \texttt{00011000}。在表 4.5 中，它匹配 \texttt{196.20.24.0/21}、\texttt{196.20.24.0/23} 和默认路由，因此应选前缀更长的 \texttt{196.20.24.0/23}，从端口 2 转发。
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}l>{\centering\arraybackslash}Xc@{}}
+  \toprule
+  \textbf{网络地址} & \textbf{部分展开（前缀｜主机号）} & \textbf{输出端口} \\
+  \midrule
+  \texttt{196.20.16.0/21} & \texttt{196.20.00010|000.0} & 0 \\
+  \texttt{196.20.24.0/21} & \texttt{196.20.00011|000.0} & 1 \\
+  \textcolor{noteblue}{\texttt{196.20.24.0/23}} & \textcolor{noteblue}{\texttt{196.20.0001100|0.0}} & \textcolor{noteblue}{2} \\
+  \texttt{0.0.0.0/0}（默认路由） & — & 3 \\
+  \bottomrule
+\end{tabularx}
+\captionof*{table}{表 4.5\quad 路由表部分信息}
+\end{center}

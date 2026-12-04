@@ -1,0 +1,109 @@
+% !TeX root = ../main.tex
+% 来源：《计算机网络冲刺背诵手册》，印刷页 59–60（PDF 第 64–65 页）。
+\section{以太网交换机及其工作原理}
+
+\noindent{\small\textcolor{noteblue}{考点 33\quad \(\star\star\star\)}}
+
+\subsection*{1.\enspace 交换机的原理和特点}
+
+以太网交换机也称二层交换机，本质上是多端口网桥，通常具有十几个或更多端口。网桥是早期的数据链路层互连设备。
+
+\noindent\textbf{（1）以太网交换机的特点}
+
+\begin{itemize}
+  \item 端口可以与主机或其他交换机直接相连。多对端口可同时通信，点对点链路可采用全双工。
+  \item 交换机可即插即用。内部帧转发表根据网络中的实际通信，通过自学习逐步建立。
+  \item 交换机通常使用专用交换芯片，交换速率较高。
+\end{itemize}
+
+\noindent\textbf{（2）以太网交换机的交换方式}
+
+\textbf{直通方式}：读取目的 MAC 地址后，即可决定转发端口并开始转发。交换时延较小，但可能因尚未检查帧尾的 FCS 而把错误帧转发出去。
+
+\textbf{存储转发方式}：先将整个帧缓存，检查有无差错。正确的帧根据转发表从相应端口发出，错误的帧则被丢弃。此方式可靠性较高，并能支持不同速率的端口，代价是时延较大。
+
+\subsection*{2.\enspace 交换机的自学习功能}
+
+交换机进行\textcolor{noteblue}{逆向学习源地址}。若它在某端口收到源 MAC 地址为 X 的帧，就记录 X 与这个入端口的对应关系。以后收到以 X 为目的地址的帧，就能按表转发。
+
+\noindent\textbf{（1）交换机自学习过程示例}
+
+图 3.11 的交换机有 4 个端口，分别连接主机 A、B、C、D。转发表起初为空，图中列出用于查找的 MAC 地址和对应端口。
+
+\begin{enumerate}
+  \item A 从端口 1 向 B 发送一帧。交换机先学习 A 对应端口 1，因为表中没有 B 的地址，将该未知单播帧向除入端口外的其他端口泛洪。B 接收该帧，C 和 D 因目的地址不匹配而将其丢弃。
+  \item B 从端口 3 向 A 发送一帧。交换机学习 B 对应端口 3，并按已有表项把该帧只从端口 1 转发给 A。
+  \item C 和 D 随后发帧时，交换机也会学习相应的源 MAC 地址与端口。
+\end{enumerate}
+
+交换机所连的主机可能变动，表项会在学习或收到对应源地址的帧时更新。长期未刷新的动态表项会老化并被删除。
+
+\newpage
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  host/.style={draw,rounded corners=2pt,minimum width=0.7cm,minimum height=0.47cm},
+  port/.style={fill=noteblue!10,minimum width=0.45cm,inner sep=2pt}]
+  \foreach \offset/\entryA/\entryB/\state in {
+    0/{ & }/{ & }/{（a）交换表起初为空},
+    7.3/{A & 1}/{B & 3}/{（b）交换两帧后的交换表}} {
+    \begin{scope}[xshift=\offset cm]
+      \draw[rounded corners=1pt] (0,0) rectangle (3.9,4.65);
+      \node[above] at (1.95,4.65) {以太网交换机};
+      \foreach \port/\host/\px/\py/\hx in {
+        1/A/0.38/4.1/-0.8,2/C/0.38/3.52/-0.8,
+        3/B/3.52/4.1/4.7,4/D/3.52/3.52/4.7} {
+        \node[port] (port\port) at (\px,\py) {\port};
+        \node[host] (host\port) at (\hx,\py) {\host};
+        \draw (host\port) -- (port\port);
+      }
+      \node at (1.95,3.08) {交换表};
+      \node[inner sep=0pt] at (1.92,1.46) {
+        \renewcommand{\arraystretch}{1.12}
+        \setlength{\tabcolsep}{7pt}
+        \begin{tabular}{|c|c|}
+          \hline
+          MAC 地址 & 端口 \\ \hline
+          \entryA\strut \\ \hline
+          \entryB\strut \\ \hline
+          \strut & \\ \hline
+        \end{tabular}
+      };
+      \node[below] at (1.95,0) {\state};
+    \end{scope}
+  }
+\end{tikzpicture}
+\captionof*{figure}{图 3.11\quad 以太网交换机中的交换表}
+\end{center}
+
+\begin{practicebox}
+\textbf{【2014 统考真题】}某以太网拓扑及交换机当前转发表如下所示，主机 \texttt{00-e1-d5-00-23-a1} 向主机 \texttt{00-e1-d5-00-23-c1} 发送一个数据帧，主机 \texttt{00-e1-d5-00-23-c1} 收到该帧后，向主机 \texttt{00-e1-d5-00-23-a1} 发送 1 个确认帧，交换机对这两个帧的转发端口分别是（\quad）。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \node[draw,fill=white,minimum width=2.1cm] (switch) at (0,1.45) {交换机};
+  \foreach \port/\host/\suffix/\x in {1/A/a1/-2.75,2/B/b1/0,3/C/c1/2.75} {
+    \node[draw,fill=white,rounded corners=2pt,minimum width=0.78cm] (host\port)
+      at (\x,0.12) {\host};
+    \draw (switch.south) -- node[above,sloped,inner sep=2pt] {\port} (host\port.north);
+    \node[below,font=\scriptsize\ttfamily] at (host\port.south) {00-e1-d5-00-23-\suffix};
+  }
+  \node at (6.82,0.79) {
+    \begin{tabular}{cc}
+      \toprule
+      目的地址 & 端口 \\
+      \midrule
+      \texttt{00-e1-d5-00-23-b1} & 2 \\
+      \bottomrule
+    \end{tabular}
+  };
+\end{tikzpicture}
+\end{center}
+
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+  A. \(\{3\}\) 和 \(\{1\}\) & B. \(\{2,3\}\) 和 \(\{1\}\) \\
+  C. \(\{2,3\}\) 和 \(\{1,2\}\) & D. \(\{1,2,3\}\) 和 \(\{1\}\)
+\end{tabularx}
+
+\smallskip
+\hfill 答案：B
+\end{practicebox}
