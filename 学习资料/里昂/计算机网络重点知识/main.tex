@@ -1,0 +1,31 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs,caption,tabularx}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{tcolorbox}
+\usepackage[hidelinks,pdftitle={计算机网络重点知识}]{hyperref}
+
+\definecolor{noteblue}{HTML}{285591}
+\ctexset{
+  section = {numbering=false, format=\Large\bfseries\raggedright,
+             beforeskip=0pt, afterskip=0.5em},
+  subsection = {format=\normalsize\bfseries\raggedright,
+                beforeskip=0.75em, afterskip=0.3em}
+}
+\captionsetup{font=small,skip=4pt}
+
+\newenvironment{practicebox}
+  {\begin{tcolorbox}[colback=noteblue!6,colframe=noteblue!35,boxrule=0.5pt,
+                     arc=1mm,left=2mm,right=2mm,top=1mm,bottom=1mm]}
+  {\end{tcolorbox}}
+
+\begin{document}
+
+% 每个考点独立存放在 pages/ 下，并按阅读顺序在此引入。
+\input{pages/network-performance-metrics}
+
+\end{document}

@@ -1,0 +1,127 @@
+% !TeX root = ../main.tex
+% 来源：《计算机网络冲刺背诵手册》，印刷页 2–4（PDF 第 7–9 页）。
+\section{计算机网络主要性能指标}
+
+\noindent{\small\textcolor{noteblue}{考点 3\quad \(\star\star\star\)}}
+
+\subsection*{1.\enspace 速率}
+
+速率是指主机在单位时间内从信道一端传送到另一端的数据量。
+
+速率 \(=\) 数据率 \(=\) 数据传输率 \(=\) 比特率。
+
+速率的单位有 b/s、kb/s、Mb/s、Gb/s、Tb/s，相邻两个单位之间相差 \(10^3\) 倍。
+
+\subsection*{2.\enspace 带宽}
+
+\begin{center}
+\begin{tikzpicture}[draw=noteblue,semithick]
+  \draw[-{Stealth[length=2.3mm]}] (-4,0) -- (4,0);
+  \draw[fill=noteblue!10]
+    (1.2,0.37) -- (-1.2,0.37)
+    arc[start angle=90,end angle=270,x radius=0.12,y radius=0.37]
+    -- (1.2,-0.37) -- cycle;
+  \draw[fill=noteblue!20] (1.2,0) ellipse[x radius=0.12,y radius=0.37];
+  \node[font=\small\bfseries] at (0,0) {传输通道};
+\end{tikzpicture}
+\end{center}
+
+带宽是指通信线路允许通过的信号频率范围，在计算机网络中则表示网络的通信线路所能传送数据的能力，即信道所能通过的“最高数据传输速率”。
+
+基本单位是 bit/s，即“比特每秒”。
+
+\textcolor{noteblue}{速率是实际的传输速率，而带宽是理想状态下的最大传输速率。}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}p{0.34\linewidth}X@{}}
+  \toprule
+  \textbf{数据量的单位} & \textbf{转换关系} \\
+  \midrule
+  比特（b） & 基本单位 \\
+  字节（B） & \(1\,\mathrm{B}=8\,\mathrm{bit}\) \\
+  千字节（KB） & \(1\,\mathrm{KB}=2^{10}\,\mathrm{B}\) \\
+  兆字节（MB） & \(1\,\mathrm{MB}=2^{10}\,\mathrm{KB}=2^{20}\,\mathrm{B}\) \\
+  吉字节（GB） & \(1\,\mathrm{GB}=2^{10}\,\mathrm{MB}=2^{20}\,\mathrm{KB}=2^{30}\,\mathrm{B}\) \\
+  太字节（TB） & \(1\,\mathrm{TB}=2^{10}\,\mathrm{GB}=2^{20}\,\mathrm{MB}=2^{30}\,\mathrm{KB}=2^{40}\,\mathrm{B}\) \\
+  \bottomrule
+\end{tabularx}
+\captionof*{table}{表 1.1\quad 数据量的单位及转换关系}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}p{0.34\linewidth}X@{}}
+  \toprule
+  \textbf{速率的单位} & \textbf{转换关系} \\
+  \midrule
+  比特/秒（b/s） & 基本单位 \\
+  千比特/秒（kb/s） & \(1\,\mathrm{kb/s}=10^3\,\mathrm{b/s}\) \\
+  兆比特/秒（Mb/s） & \(1\,\mathrm{Mb/s}=10^3\,\mathrm{kb/s}=10^6\,\mathrm{b/s}\) \\
+  吉比特/秒（Gb/s） & \(1\,\mathrm{Gb/s}=10^3\,\mathrm{Mb/s}=10^6\,\mathrm{kb/s}=10^9\,\mathrm{b/s}\) \\
+  太比特/秒（Tb/s） & \(1\,\mathrm{Tb/s}=10^3\,\mathrm{Gb/s}=10^6\,\mathrm{Mb/s}=10^{12}\,\mathrm{b/s}\) \\
+  \bottomrule
+\end{tabularx}
+\captionof*{table}{表 1.2\quad 速率的单位及转换关系}
+\end{center}
+
+\subsection*{3.\enspace 吞吐量}
+
+吞吐量表示在单位时间内通过某个网络（或信道、接口）的实际的数据量，其受网络的带宽或网络的额定速率的限制。
+
+\newpage
+\subsection*{4.\enspace 时延}
+
+时延是指数据（一个报文或分组，甚至比特）从网络（或链路）的一端传送到另一端所需的时间。
+\[
+  \text{总时延}=\text{发送时延}+\text{传播时延}+\text{处理时延}+\text{排队时延}
+\]
+
+\textcolor{noteblue}{发送时延}又称\textcolor{noteblue}{传输时延}，发生在机器内部的发送器中，是指主机或路由器发送数据帧所需要的时间。
+
+\textcolor{noteblue}{传播时延}发生在机器外部的传输信道媒体上，是指电磁波在信道中传播一定的距离需要花费的时间。
+
+\textcolor{noteblue}{处理时延}是指主机或路由器在收到分组时对其进行处理所花费的时间（分析分组的首部、从分组中提取数据部分等）。
+
+\textcolor{noteblue}{排队时延}是指分组在路由器输入/输出队列中排队等待处理所经历的时间。
+
+\textbf{注意}：处理时延和排队时延通常可忽略不计（除非另有说明）。
+\[
+\begin{aligned}
+  \text{传输时延} &= \frac{\text{分组长度（b）}}{\text{传输速率（b/s）}} \\[0.5em]
+  \text{传播时延} &= \frac{\text{链路长度（m）}}{\text{信号传播速率（m/s）}}
+\end{aligned}
+\]
+
+\begin{practicebox}
+\textbf{【牛刀小试】}有一个点对点链路的长度为 \(50\,\mathrm{km}\)，若数据在此链路上的传播速率为 \(2\times10^8\,\mathrm{m/s}\)，要使发送 \(512\,\mathrm{B}\) 分组的发送时延和传播时延相等，则该链路的带宽是（\quad）。
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+  A. \(16.38\,\mathrm{Mb/s}\) & B. \(4.1\,\mathrm{Mb/s}\) \\
+  C. \(2.05\,\mathrm{Mb/s}\) & D. \(32.76\,\mathrm{Mb/s}\)
+\end{tabularx}
+
+\smallskip
+\hfill 答案：A
+\end{practicebox}
+
+\subsection*{5.\enspace 时延带宽积}
+
+时延带宽积 \(=\) 传播时延 \(\times\) 带宽，即按比特计数的链路长度。
+
+\subsection*{6.\enspace 往返时延（RTT）}
+
+往返时延是指从发送方发送数据开始，到发送方收到接收方的确认（接收方收到数据后立即发送确认）共经历的时间。
+
+往返时延 \(=\) 往返传播时延 \(+\) 末端处理时间。
+
+\subsection*{7.\enspace 利用率}
+
+\[
+  \text{信道利用率}=\frac{\text{数据通过时间}}{\text{总时间（无数据通过时间}+\text{有数据通过时间）}}
+\]
+
+网络利用率 \(=\) 全网络的信道利用率的加权平均值。
+
+\textcolor{noteblue}{注意：利用率并不是越高越好，信道利用率或网络利用率过高就会产生非常大的时延。}
