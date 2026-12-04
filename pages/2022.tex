@@ -161,3 +161,41 @@
   缺页率是触发缺页的访存次数占总访存次数的比例。做题时先看访问发生时该页是否仍然驻留，再看触发缺页后能否从缓冲队列取回数据。
 
 \end{review}
+
+\clearpage
+\begin{review}{31}{操作系统}{系统调用中硬件与内核的分工}
+
+  \paragraph{题目}
+  在执行系统调用的过程中，下列哪些操作由操作系统完成？
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{\Roman{enumi}.}
+    \item 保存断点与程序状态字。
+    \item 保存通用寄存器内容。
+    \item 执行系统调用服务例程。
+    \item 把 CPU 切换到内核态。
+  \end{enumerate}
+
+  \noindent A.\ 仅 I、III \qquad B.\ 仅 II、III \qquad
+  C.\ 仅 II、IV \qquad D.\ 仅 II、III、IV
+
+  \paragraph{答案与解析}
+  按本题的系统调用模型，I、IV 由 CPU 硬件完成，II、III 由操作系统完成，选 \textbf{B}。
+
+  \begin{center}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}p{0.31\linewidth}p{0.21\linewidth}p{0.39\linewidth}@{}}
+      \hline
+      操作 & 执行者 & 作用 \\
+      \hline
+      I.\ 保存断点与程序状态字 & CPU 硬件 & 记录返回用户程序时继续执行的位置和进入内核前的处理器状态。 \\
+      II.\ 保存通用寄存器 & 内核入口代码 & 保存需要保护的寄存器，供返回时恢复。 \\
+      III.\ 执行服务例程 & 操作系统内核 & 按系统调用号执行对应的服务例程。 \\
+      IV.\ 切换到内核态 & CPU 硬件 & 响应陷入并切换特权级，使内核入口代码能在内核态执行。 \\
+      \hline
+    \end{tabular}
+  \end{center}
+
+  \paragraph{复盘}
+  用户程序触发系统调用后，硬件先完成 I、IV，再把控制交给内核。内核入口代码完成 II，随后执行 III。两项保存操作要分清，断点和程序状态字在陷入时由硬件保存，通用寄存器进入内核后由软件保存。
+
+\end{review}
