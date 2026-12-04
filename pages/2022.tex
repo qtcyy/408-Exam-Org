@@ -35,3 +35,40 @@
   下次把虚页号写成 \(82_{16}=130_{10}\)，确认与页表这一列的进制一致后，再查存在位。
 
 \end{review}
+
+\clearpage
+\begin{review}{20}{计算机组成原理}{预处理、编译、汇编与链接（知识点复习）}
+
+  \paragraph{题目}
+  高级语言源程序转换成可执行目标文件，各主要阶段的顺序是什么？
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{\Alph{enumi}.}
+    \item 预处理 \(\to\) 编译 \(\to\) 汇编 \(\to\) 链接
+    \item 预处理 \(\to\) 汇编 \(\to\) 编译 \(\to\) 链接
+    \item 预处理 \(\to\) 编译 \(\to\) 链接 \(\to\) 汇编
+    \item 预处理 \(\to\) 汇编 \(\to\) 链接 \(\to\) 编译
+  \end{enumerate}
+
+  \paragraph{答案}
+  本题做对，选 \textbf{A}。以典型 C 程序为例，各阶段的输入和输出依次是
+  \[
+    \texttt{main.c}
+    \xrightarrow{\text{预处理}} \texttt{main.i}
+    \xrightarrow{\text{编译}} \texttt{main.s}
+    \xrightarrow{\text{汇编}} \texttt{main.o}
+    \xrightarrow{\text{链接}} \text{可执行文件}.
+  \]
+
+  \paragraph{各阶段做什么}
+  \begin{description}
+    \item[预处理] 展开宏、处理头文件包含和条件编译，得到预处理后的 C 源代码。
+    \item[编译] 分析源代码的语法和语义，进行优化并生成目标机器的汇编代码。
+    \item[汇编] 把汇编指令编码为机器指令，生成包含符号和重定位信息的可重定位目标文件。
+    \item[链接] 合并目标文件和所需的库，解析符号引用，并按确定的地址调整需要重定位的位置，生成可执行文件。
+  \end{description}
+
+  \paragraph{例子}
+  若 \texttt{main.c} 调用定义在 \texttt{add.c} 中的函数 \texttt{add}，两份源文件可分别生成 \texttt{main.o} 和 \texttt{add.o}。
+  链接时，链接器将 \texttt{main.o} 中对 \texttt{add} 的引用与 \texttt{add.o} 中的定义对应起来，再按最终布局调整调用所需的地址或偏移。
+
+\end{review}
