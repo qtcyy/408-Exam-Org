@@ -1,0 +1,153 @@
+% !TeX root = ../main.tex
+% 来源：《计算机网络冲刺背诵手册》，印刷页 52–54（PDF 第 57–59 页）。
+\section{IEEE 802.11 无线局域网}
+
+\noindent{\small\textcolor{noteblue}{考点 29\quad \(\star\star\star\)}}
+
+按是否依赖固定基础设施，IEEE 802.11 无线局域网可分为以下两类。
+
+\begin{enumerate}
+  \item \textbf{基础设施网络}：由预先部署的接入点（AP）提供一定范围内的无线接入。
+  \item \textbf{自组网络（ad hoc network）}：不依赖接入点，由地位平等的移动站临时组成。若采用多跳自组网络，中间站还可负责转发。
+\end{enumerate}
+
+\subsection*{1.\enspace IEEE 802.11 无线局域网的基本结构}
+
+IEEE 802.11 无线局域网的基本构件是\textbf{基本服务集（BSS）}。
+
+\begin{enumerate}
+  \item 基础设施模式下，一个 BSS 包含一个接入点（AP）和若干移动站。
+  \item 在基础设施模式的常规数据通信中，同一 BSS 内的移动站也经本 BSS 的 AP 转发。跨 BSS 的通信还要经 AP 和分配系统。
+  \item 一个 BSS 覆盖的地理范围称为\textbf{基本服务区（BSA）}。图中的约 \(100\,\mathrm{m}\) 是覆盖距离示例，实际覆盖范围取决于部署环境。
+  \item 每个 BSS 用一个 BSSID 标识。在基础设施模式下，BSSID 通常取 AP 所用的 MAC 地址。
+\end{enumerate}
+
+\textbf{分配系统（DS）}把多个 BSS 相互连接，构成一个\textbf{扩展服务集（ESS）}。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[noteblue,densely dashed] (0,0) circle[radius=2.25];
+  \foreach \angle/\distance in {0/2.25,45/2.25,90/2.25,135/2.25,180/2.25,225/2.25,270/2.02,315/2.25} {
+    \begin{scope}[shift={(\angle:\distance cm)}]
+      \draw[fill=white,rounded corners=1pt] (-0.27,-0.16) rectangle (0.27,0.22);
+      \draw[semithick] (-0.34,-0.22) -- (0.34,-0.22);
+      \foreach \radius in {0.07,0.13} {
+        \draw[noteblue] (0,-0.07) ++(55:\radius)
+          arc[start angle=55,end angle=125,radius=\radius];
+      }
+      \fill[noteblue] (0,-0.065) circle[radius=0.018];
+    \end{scope}
+  }
+  \node[above] at (0,2.5) {移动站 A};
+  \node[above] at (-1.6,1.84) {移动站 B};
+  \node[above] at (1.6,1.84) {移动站 C};
+  \node[align=center] at (0,1.32) {基本服务集 BSS\\BSSID：A8-E5-44-E4-B1-21};
+
+  \draw[noteblue,thick] (0,-0.03) -- (0,0.36);
+  \foreach \radius in {0.14,0.24} {
+    \draw[noteblue] (0,0.30) ++(40:\radius) arc[start angle=40,end angle=-40,radius=\radius];
+    \draw[noteblue] (0,0.30) ++(140:\radius) arc[start angle=140,end angle=220,radius=\radius];
+  }
+  \draw[noteblue,fill=noteblue!10,rounded corners=1pt] (-0.46,-0.27) rectangle (0.46,-0.03);
+  \foreach \offset in {-0.25,0,0.25} {
+    \fill[noteblue] (\offset,-0.15) circle[radius=0.023];
+  }
+  \node[below,align=center] at (0,-0.36) {接入点 AP\\A8-E5-44-E4-B1-21};
+
+  \draw[gray] (-2.25,-0.24) -- (-2.25,-2.82) (2.25,-0.24) -- (2.25,-2.82);
+  \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}]
+    (-2.25,-2.65) -- node[fill=white,align=center,inner xsep=4pt]
+    {基本服务区 BSA\\图示直径约 \(100\,\mathrm{m}\)} (2.25,-2.65);
+\end{tikzpicture}
+\captionof*{figure}{图 3.8\quad 基本服务集示意图}
+\end{center}
+
+\subsection*{2.\enspace 802.11 局域网的 MAC 帧}
+
+802.11 MAC 帧主要分为数据帧、控制帧和管理帧。
+
+\noindent\textbf{（1）802.11 数据帧的格式}
+
+\begin{itemize}
+  \item \textbf{MAC 首部}：图示传统四地址格式的首部共 30 字节。地址 4 省略时，基本首部为 24 字节。
+  \item \textbf{帧主体}：承载数据。图中的传统格式为 \(0\)～\(2312\) 字节。
+  \item \textbf{帧检验序列（FCS）}：位于帧尾，长 4 字节，用于检验传输中是否发生差错。
+\end{itemize}
+
+\newpage
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+  \fill[noteblue!7] (0.75,0.1) -- (2.30,0.1) -- (15.05,-1.28) -- (0.75,-1.28) -- cycle;
+  \draw (0.75,1.37) -- (0.75,1.53) -- (11.65,1.53) -- (11.65,1.37);
+  \node[above] at (6.2,1.53) {MAC 首部};
+  \node[above] at (14.6,1.53) {MAC 尾部};
+  \node[anchor=east] at (0.65,1.12) {字节};
+  \foreach \left/\right/\bytes/\field in {
+    0.75/2.30/2/帧控制,2.30/3.95/2/持续期,3.95/5.45/6/地址 1,
+    5.45/6.95/6/地址 2,6.95/8.45/6/地址 3,8.45/10.20/2/序号控制,
+    10.20/11.65/6/地址 4,11.65/14.10/{\(0\)～\(2312\)}/帧主体,14.10/15.10/4/FCS} {
+    \draw[fill=white] (\left,0.1) rectangle (\right,0.8);
+    \node at ({(\left+\right)/2},0.45) {\field};
+    \node at ({(\left+\right)/2},1.12) {\bytes};
+  }
+
+  \node[anchor=east] at (0.65,-1.06) {位};
+  \foreach \i/\bits/\field in {
+    0/2/{协议\\版本},1/2/类型,2/4/子类型,3/1/{去往\\AP},4/1/{来自\\AP},
+    5/1/{更多\\分片},6/1/重试,7/1/{功率\\管理},8/1/{更多\\数据},9/1/WEP,10/1/顺序} {
+    \draw[fill=white] ({0.75+1.3*\i},-2.18) rectangle ({2.05+1.3*\i},-1.28);
+    \node[align=center] at ({1.4+1.3*\i},-1.73) {\field};
+    \node at ({1.4+1.3*\i},-1.06) {\bits};
+  }
+\end{tikzpicture}
+\captionof*{figure}{图 3.7\quad 802.11 局域网的数据帧}
+\end{center}
+
+\noindent\textbf{（2）802.11 数据帧的地址}
+
+数据帧的地址字段与帧控制字段中的「去往 AP」（To DS）和「来自 AP」（From DS）有关。地址 1 是当前无线链路上的接收地址，地址 2 是当前无线链路上的发送地址。地址 3 和地址 4 的含义取决于 To DS、From DS 两位。常见的移动站与 AP 之间的基础设施通信使用前三个地址字段。两位皆为 \(1\) 的无线分配系统转发可用到第四个地址。
+
+\begin{practicebox}
+\textbf{【2017 统考真题】}在下图所示的网络中，若主机 H 发送一个封装访问 Internet 的 IP 分组的 IEEE 802.11 数据帧 F，则帧 F 的地址 1、地址 2 和地址 3 分别是（\quad）。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  station/.style={draw=noteblue,fill=white,rounded corners=2pt,minimum width=1.45cm,minimum height=0.65cm}]
+  \node[station] (host) at (0,0) {主机 H};
+  \node[station] (ap) at (3.8,0) {AP};
+  \node[station] (router) at (8.3,0) {R};
+  \node[station] (internet) at (12,0) {Internet};
+
+  \draw[noteblue,dashed,-{Stealth[length=2mm]}] (host) -- node[above] {\fbox{\strut F}} (ap);
+  \draw (ap) -- node[above,font=\scriptsize] {\texttt{00-12-34-56-78-9c}} (router);
+  \draw (router) -- (internet);
+
+  \node[below,font=\scriptsize] at (host.south) {\texttt{00-12-34-56-78-9a}};
+  \node[below,font=\scriptsize] at (ap.south) {\texttt{00-12-34-56-78-9b}};
+\end{tikzpicture}
+\end{center}
+
+\begin{tabularx}{\linewidth}{@{}l*{3}{>{\centering\arraybackslash\ttfamily}X}@{}}
+  A. & 00-12-34-56-78-9a & 00-12-34-56-78-9b & 00-12-34-56-78-9c \\
+  B. & 00-12-34-56-78-9b & 00-12-34-56-78-9a & 00-12-34-56-78-9c \\
+  C. & 00-12-34-56-78-9b & 00-12-34-56-78-9c & 00-12-34-56-78-9a \\
+  D. & 00-12-34-56-78-9a & 00-12-34-56-78-9c & 00-12-34-56-78-9b
+\end{tabularx}
+
+\smallskip
+\hfill 答案：B
+\end{practicebox}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}cc*{2}{>{\raggedright\arraybackslash}X}cc@{}}
+  \toprule
+  \textbf{去往 AP} & \textbf{来自 AP} & \textbf{地址 1} & \textbf{地址 2} & \textbf{地址 3} & \textbf{地址 4} \\
+  \midrule
+  \(0\) & \(1\) & 接收地址 \(=\) 目的地址 & 发送地址 \(=\) AP 地址（BSSID） & 源地址 & — \\
+  \(1\) & \(0\) & 接收地址 \(=\) AP 地址（BSSID） & 发送地址 \(=\) 源地址 & 目的地址 & — \\
+  \bottomrule
+\end{tabularx}
+\captionof*{table}{表 3.7\quad 802.11 帧的地址字段最常见的两种情况}
+\end{center}

@@ -1,0 +1,164 @@
+% !TeX root = ../main.tex
+% 来源：《计算机网络冲刺背诵手册》，印刷页 41–46（PDF 第 46–51 页）。
+\section{随机访问}
+
+\noindent{\small\textcolor{noteblue}{考点 25\quad \(\star\star\star\)}}
+
+\subsection*{1.\enspace 随机访问介质访问控制}
+
+随机访问允许节点自行选择发送数据的时机。多个节点同时使用共享信道时可能发生冲突，因此这类协议会用确认超时、碰撞检测或碰撞避免等机制处理冲突，并在必要时重传。
+
+\subsection*{2.\enspace 随机访问介质访问控制协议分类}
+
+\noindent\textbf{（1）ALOHA 协议}
+
+\textbf{纯 ALOHA}：主机发送数据前无需侦听信道，可直接发送。若在规定时间内收到确认，则认为发送成功。若未收到确认，则按可能发生冲突处理，随机等待一段时间后重发，直至成功。简记：想发就发，随机重发。
+
+\textbf{时隙 ALOHA}：同步各主机的时钟，把时间分成等长时隙。主机只能在时隙开始时发送，发送一帧所需的时间不得超过一个时隙。冲突后的处理与纯 ALOHA 类似，但重传也从时隙边界开始。简记：时隙发送，时隙重发。
+
+\medskip
+\noindent\textbf{（2）CSMA 协议}
+
+载波侦听多路访问（CSMA）的基本思想是先侦听信道，再根据所用策略决定何时发送。发生冲突后，按相应策略等待一段时间，然后重新侦听。
+
+\begin{enumerate}
+  \item \textbf{1-坚持 CSMA}：若信道空闲，立即发送。若信道忙，持续侦听，直到信道空闲才发送。
+  \item \textbf{非坚持 CSMA}：若信道空闲，立即发送。若信道忙，随机等待一段时间后再侦听。
+  \item \textbf{\(p\)-坚持 CSMA}：用于划分时隙的信道。若信道空闲，以概率 \(p\) 立即发送，以概率 \(1-p\) 推迟到下一时隙，再作判断。若信道忙，等到下一时隙再侦听，直到信道空闲。
+\end{enumerate}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}p{0.12\linewidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+  \toprule
+  & \textbf{1-坚持 CSMA} & \textbf{非坚持 CSMA} & \textbf{\(p\)-坚持 CSMA} \\
+  \midrule
+  信道空闲时 & 立即发送 & 立即发送 & 以概率 \(p\) 发送，以概率 \(1-p\) 推迟至下一时隙 \\
+  信道忙时 & 持续侦听 & 随机等待后再侦听 & 等到下一时隙再侦听，直至信道空闲 \\
+  优点 & 信道空闲时的发送延迟短 & 降低多个主机同时发送而冲突的概率
+    & 降低多个主机同时发送而冲突的概率 \\
+  缺点 & 多个主机可能同时检测到空闲并发送，容易冲突
+    & 无法立即检测到信道变为空闲，可能增加等待时延并浪费信道资源
+    & 可能多次随机判定都未发送，留下空闲时隙 \\
+  \bottomrule
+\end{tabularx}
+\captionof*{table}{表 3.3\quad 三种 CSMA 协议的对比}
+\end{center}
+
+\newpage
+\noindent\textbf{（3）CSMA/CD 协议（用于共享式以太网）}
+
+载波侦听多路访问/碰撞检测（CSMA/CD）在 CSMA 的基础上加入碰撞检测机制。以共享总线为例，网络适配器边发送边检测信道上的信号变化。若多个主机同时发送，叠加后的信号出现异常，据此检测碰撞。
+
+\subsection*{工作过程}
+
+\begin{enumerate}
+  \item 适配器将需要发送的数据封装成帧。
+  \item 侦听信道，若信道忙则持续侦听，信道空闲后开始发送。
+  \item 在发送过程中持续检测碰撞。
+  \item 检测到碰撞后中止本帧的正常发送，执行截断二进制指数退避，随机等待后重新侦听信道。
+\end{enumerate}
+
+\textcolor{noteblue}{简记：先听后发，边听边发，冲突停发，随机重发。}
+
+\subsection*{最小帧长与争用期}
+
+设 \(\tau\) 为碰撞域内最远两站之间的单向传播时延。端到端传播时延的两倍 \(2\tau\) 称为争用期。在最坏情况下，发送方从开始发送起，最多经过 \(2\tau\) 才能检测到碰撞。
+
+为了使发送方在发送完一帧前仍有机会检测碰撞，帧的发送时间至少要达到争用期，因此
+\[
+  \text{最小帧长} = \text{争用期}\times\text{数据传输速率}\text{。}
+\]
+对 \(10\,\mathrm{Mb/s}\) 的共享式以太网，争用期取 \(51.2\,\mu\mathrm{s}\)，因此最小帧长为 \(512\,\mathrm{bit}\)，即 \(64\,\mathrm{B}\)。
+
+\begin{practicebox}
+\textbf{【2019 统考真题】}假设一个采用 CSMA/CD 协议的 \(100\,\mathrm{Mb/s}\) 局域网，最小帧长是 \(128\,\mathrm{B}\)，则在一个冲突域内两个站点之间的单向传播时延最多是（\quad）。
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+  A. \(2.56\,\mu\mathrm{s}\) & B. \(5.12\,\mu\mathrm{s}\) \\
+  C. \(10.24\,\mu\mathrm{s}\) & D. \(20.48\,\mu\mathrm{s}\)
+\end{tabularx}
+
+\smallskip
+\hfill 答案：B
+\end{practicebox}
+
+\subsection*{截断二进制指数退避算法}
+
+\begin{enumerate}
+  \item 取争用期 \(2\tau\) 作为基本退避时间。
+  \item 即将进行第 \(n\) 次重传时，取 \(k=\min(n,10)\)，从整数 \(0,1,\dots,2^k-1\) 中均匀随机选取一个数 \(r\)。
+  \item 退避时间为 \(r\times 2\tau\)。若数据帧再次发生碰撞，增加碰撞次数并重新计算退避时间。
+\end{enumerate}
+
+\textcolor{noteblue}{注意：同一帧的发送尝试连续发生 16 次碰撞后，丢弃该帧并向上层报告失败。}
+
+\newpage
+\noindent\textbf{（4）CSMA/CA 协议（用于 IEEE 802.11 无线局域网）}
+
+\subsection*{无线信道难以检测碰撞的原因}
+
+\textbf{收发功率悬殊}：站点发射时自身信号很强，收到的其他站点的信号相对很弱，难以边发边检测碰撞。
+
+\textbf{隐藏站问题}：两个站点互相听不到，却都能向同一接收站发送，因此仍可能在接收站发生碰撞。
+
+\subsection*{载波侦听与确认}
+
+站点发送前先侦听无线信道。若侦测到信号强度超过一定阈值，则认为信道忙。信道空闲后，还要等待规定的帧间间隔，并按退避规则决定何时发送。对于普通单播数据帧，发送方发完后等待接收方的 ACK。
+
+\subsection*{帧间间隔（IFS）}
+
+帧间间隔指连续两个帧之间规定的等待时间，供站点处理上一帧并区分不同帧的访问优先级。常用的三种间隔依次增大。
+
+\begin{itemize}
+  \item \textbf{SIFS（短帧间间隔）}：用于 ACK、CTS 和同一组的后续分片等。
+  \item \textbf{PIFS（点协调功能帧间间隔）}：用于 PCF，长度介于 SIFS 和 DIFS 之间。
+  \item \textbf{DIFS（分布式协调功能帧间间隔）}：在 DCF 中用于竞争发送数据帧和管理帧。
+\end{itemize}
+
+帧间间隔取决于物理层。例如，早期跳频物理层的 SIFS 和 DIFS 分别为 \(28\,\mu\mathrm{s}\) 和 \(128\,\mu\mathrm{s}\)。
+
+\newpage
+\subsection*{虚拟载波侦听与信道预约}
+
+发送方可在帧首部的持续时间字段中通告后续交换还需占用信道多久。其他站点据此更新网络分配向量（NAV），在预约时间内推迟访问。对一次普通的单播 DATA，DATA 中通告的剩余时间为一个 SIFS 加上发送 ACK 所需的时间。
+
+IEEE 802.11 允许用 RTS 和 CTS 预约信道。RTS 携带发送方地址、接收方地址和剩余交换时间，CTS 携带接收地址和更新后的剩余时间。能听到 RTS 或 CTS 的其他站点可据此推迟访问。RTS/CTS 增加两次控制帧传输，也带来额外开销。
+
+\subsection*{CSMA/CA 退避算法}
+
+\textbf{设置退避计时器}：在竞争窗口 \([0,CW]\) 中均匀随机选取一个整数，乘以时隙长度得到退避时间。窗口上限随重试增大，达到配置上限后保持不变。原书的计算示例从 \(i=0\) 起编号，取 \(CW=\min(2^{2+i}-1,255)\)，在 \(i=6\) 时达到上限 \(255\)。
+
+\textbf{退避计时器倒计时}：信道持续空闲时按时隙递减，减到零时开始发送。若信道变忙，则冻结计数，等信道再次连续空闲一个 DIFS 后，从剩余值继续递减。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=-0.63cm,font=\small,
+  exchange/.style={-{Stealth[length=2mm]},semithick,draw=noteblue},
+  timing/.style={font=\footnotesize,fill=white,inner sep=1pt}]
+  \fill[noteblue!9] (6.4,3.05) rectangle (8.1,6.25);
+  \foreach \x in {0,4.1,6.4,8.1} {
+    \draw[dashed,-{Stealth[length=1.8mm]}] (\x,0) -- (\x,6.65);
+  }
+  \node[above] at (0,0) {源站};
+  \node[above] at (4.1,0) {目的站};
+  \node[above] at (7.25,0) {所有其他站};
+  \draw (0,0.08) -- (-0.18,0.08) -- (-0.18,0.7) -- (0,0.7);
+  \node[timing,anchor=east] at (-0.22,0.39) {DIFS};
+  \draw[exchange] (0,0.7) -- node[timing,sloped,above] {RTS} (4.1,1.33);
+  \draw (4.1,1.33) -- (4.3,1.33) -- (4.3,1.93) -- (4.1,1.93);
+  \node[timing,anchor=west] at (4.34,1.63) {SIFS};
+  \draw[exchange] (4.1,1.93) -- node[timing,sloped,above] {CTS} (0,2.55);
+  \draw[exchange,densely dashed] (4.1,1.93) -- node[timing,sloped,above] {CTS} (8.1,2.55);
+  \draw (0,2.55) -- (-0.18,2.55) -- (-0.18,3.15) -- (0,3.15);
+  \node[timing,anchor=east] at (-0.22,2.85) {SIFS};
+  \draw[exchange,line width=1pt] (0,3.15) -- node[timing,sloped,above] {DATA} (4.1,4.95);
+  \draw (4.1,4.95) -- (4.3,4.95) -- (4.3,5.55) -- (4.1,5.55);
+  \node[timing,anchor=west] at (4.34,5.25) {SIFS};
+  \draw[exchange] (4.1,5.55) -- node[timing,sloped,above] {ACK} (0,6.2);
+  \draw[exchange,densely dashed] (4.1,5.55) -- node[timing,sloped,above] {ACK} (8.1,6.2);
+  \node[align=center] at (7.25,4.2) {推迟访问\\（NAV）};
+\end{tikzpicture}
+\captionof*{figure}{图 3.4\quad 基于信道预约的冲突避免}
+\end{center}
