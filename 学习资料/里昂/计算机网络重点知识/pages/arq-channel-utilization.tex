@@ -1,0 +1,79 @@
+% !TeX root = ../main.tex
+% 来源：《计算机网络冲刺背诵手册》，印刷页 38–39（PDF 第 43–44 页）。
+\section{三种 ARQ 协议的信道利用率}
+
+\noindent{\small\textcolor{noteblue}{考点 21--23\quad \(\star\star\star\)}}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}p{0.15\linewidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+  \toprule
+  & \textbf{停止-等待协议} & \textbf{GBN 协议} & \textbf{SR 协议} \\
+  \midrule
+  窗口大小 & 发送窗口与接收窗口均为 \(1\)
+    & 发送窗口为 \(W_{\mathrm T}\)，接收窗口为 \(1\)
+    & 发送窗口为 \(W_{\mathrm T}\)，接收窗口为 \(W_{\mathrm R}\)（通常与发送窗口等大） \\
+  发送方式 & 每次发送一帧，随后等待确认
+    & 在发送窗口内连续发送多帧
+    & 在发送窗口内连续发送多帧，只重传真正需要重传的帧 \\
+  确认机制 & 逐帧确认
+    & 按序接收，允许累积确认
+    & 对接收窗口内的正确帧逐帧确认，允许乱序接收，也支持否定确认 \\
+  错误处理 & 重传超时未确认的帧
+    & 超时后重传最后一个已确认帧之后所有已发送但未确认的帧
+    & 超时后仅重传该帧 \\
+  效率 & 低，每发一帧都要等待确认
+    & 高于停止-等待，但可能重传多帧
+    & 高，选择性重传减少不必要的传输 \\
+  实现复杂度 & \multicolumn{3}{l@{}}{停止-等待协议 \(\le\) GBN 协议 \(\le\) SR 协议} \\
+  \bottomrule
+\end{tabularx}
+\captionof*{table}{表 3.2\quad 三种 ARQ 协议的对比}
+\end{center}
+
+\subsection*{1.\enspace 信道利用率}
+
+信道利用率是发送数据所需的时间占整个发送周期的比率。有效传输速率是单位时间内实际发送的有效数据量。若发送速率为 \(v\,\mathrm{b/s}\)，信道利用率为 \(U\)，则有效传输速率 \(v_{\mathrm e}=U\times v\)。
+\[
+\begin{aligned}
+  \text{信道利用率}\ U
+    &= \frac{\text{发送数据的时间}}{\text{一个发送周期的总时间}} \\[0.45em]
+  \text{有效传输速率}\ v_{\mathrm e}
+    &= \frac{\text{一个发送周期发送的数据量}}{\text{一个发送周期的总时间}}
+\end{aligned}
+\]
+
+发送周期（传输周期）指从开始发送一帧到收到该帧确认所经历的时间。
+
+\newpage
+设 \(T_{\mathrm d}\) 为数据帧的发送时间，\(T_{\mathrm a}\) 为确认帧的发送时间，\(\mathrm{RTT}\) 为往返传播时延。不计误码和重传时，一个发送周期为 \(T_{\mathrm d}+\mathrm{RTT}+T_{\mathrm a}\)。
+
+\noindent\textbf{停止-等待协议的信道利用率}
+\[
+  U = \frac{T_{\mathrm d}}{T_{\mathrm d}+\mathrm{RTT}+T_{\mathrm a}}
+\]
+
+\noindent\textbf{GBN 与 SR 协议的信道利用率}
+
+设 \(n\) 表示发送窗口大小。若在一个周期内可以发完 \(n\) 帧且仍需等待确认，利用率取发帧总时间与周期之比。若发送窗口足以覆盖一个发送周期，信道可连续发送，利用率可达到 \(1\)。
+\[
+  U =
+  \begin{cases}
+    \dfrac{n T_{\mathrm d}}{T_{\mathrm d}+\mathrm{RTT}+T_{\mathrm a}},
+      & n T_{\mathrm d}<T_{\mathrm d}+\mathrm{RTT}+T_{\mathrm a}, \\[0.7em]
+    1, & n T_{\mathrm d}\ge T_{\mathrm d}+\mathrm{RTT}+T_{\mathrm a}.
+  \end{cases}
+\]
+
+\begin{practicebox}
+\textbf{【2020 统考真题】}假设主机甲采用停止-等待协议向主机乙发送数据帧，数据帧长与确认帧长均为 \(1000\,\mathrm{B}\)，数据传输速率是 \(10\,\mathrm{kb/s}\)，单向传播延时是 \(200\,\mathrm{ms}\)，则主机甲的最大信道利用率为（\quad）。
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}XXXX@{}}
+  A. \(80\%\) & B. \(66.7\%\) & C. \(44.4\%\) & D. \(40\%\)
+\end{tabularx}
+
+\smallskip
+\hfill 答案：D
+\end{practicebox}

@@ -10,6 +10,12 @@
 \usepackage[hidelinks,linktoc=all,pdftitle={计算机网络重点知识}]{hyperref}
 
 \definecolor{noteblue}{HTML}{285591}
+\tikzset{
+  arq frame/.style={draw, minimum width=6mm, minimum height=5mm, inner sep=0pt},
+  arq data/.style={-{Stealth[length=1.7mm]}, semithick},
+  arq ack/.style={arq data, densely dashed, noteblue},
+  arq ack label/.style={pos=0.27, sloped, above, inner sep=1pt, font=\scriptsize}
+}
 \ctexset{
   section = {numbering=false, format=\Large\bfseries\raggedright,
              beforeskip=0pt, afterskip=0.5em},
@@ -48,5 +54,13 @@
 \input{pages/network-performance-metrics}
 \clearpage
 \input{pages/nyquist-shannon-theorems}
+\clearpage
+\input{pages/stop-and-wait}
+\clearpage
+\input{pages/go-back-n}
+\clearpage
+\input{pages/selective-repeat}
+\clearpage
+\input{pages/arq-channel-utilization}
 
 \end{document}

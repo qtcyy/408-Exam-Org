@@ -1,0 +1,64 @@
+% !TeX root = ../main.tex
+% 来源：《计算机网络冲刺背诵手册》，印刷页 37（PDF 第 42 页）。
+\section{选择重传协议}
+
+\noindent{\small\textcolor{noteblue}{考点 23\quad \(\star\star\star\)}}
+
+\subsection*{1.\enspace 选择重传协议（SR 协议）}
+
+从滑动窗口的角度来看，选择重传协议的发送窗口大小为 \(W_{\mathrm T}\)，接收窗口大小为 \(W_{\mathrm R}\)。
+
+SR 协议采用\textbf{单帧确认}。如果发送的数据帧在中途丢失，发送方在该帧的计时器超时后只重发该帧。接收方可以缓存接收窗口内乱序到达的正确帧，补齐缺失帧后再按序交付。
+
+SR 协议可采用\textbf{否定确认帧（NAK）}。接收方如果检测到某个数据帧出错，可以向发送方发出 NAK，要求重传该帧。
+
+\textcolor{noteblue}{注意：为防止接收方无法区分旧数据帧和新数据帧，若帧序号占 \(n\) 比特，发送窗口和接收窗口需满足 \(W_{\mathrm T}+W_{\mathrm R}\le 2^n\)。两者相等时，最大可取 \(W_{\mathrm T}=W_{\mathrm R}=2^{n-1}\)。}
+
+\begin{center}
+\begin{tikzpicture}[x=0.89cm,y=1cm,font=\small]
+  \node[anchor=east] at (-0.55,2.8) {发送方};
+  \node[anchor=east] at (-0.55,0) {接收方};
+  \foreach \i/\seq in {0/0,1/1,2/2,3/3,4/4,5/5,6/6,7/7,8/2,9/8,10/9,11/10,12/11,13/12,14/10} {
+    \node[arq frame] (tx\i) at (\i,2.8) {\seq};
+  }
+  \foreach \i/\seq in {0/0,1/1,3/3,4/4,5/5,6/6,7/7,8/2,9/8,10/9,12/11,13/12,14/10} {
+    \node[arq frame] (rx\i) at (\i+0.4,0) {\seq};
+  }
+  \node[minimum height=5mm,inner sep=0pt] (rx2) at (2.4,0) {D};
+  \node[minimum height=5mm,inner sep=0pt] (rx11) at (11.4,0) {E};
+  \foreach \i in {0,...,14} {
+    \draw[arq data] (tx\i.south) -- (rx\i.north);
+  }
+
+  \foreach \i/\j/\seq in {0/3/0,1/4/1,3/6/3,4/7/4,5/8/5,6/9/6,7/10/7,8/11/2,9/12/8,10/13/9} {
+    \draw[arq ack] (rx\i.north) -- node[arq ack label] {ACK\seq} (tx\j.south);
+  }
+  \draw[arq ack] (rx11.north) -- node[arq ack label] {NAK10} (tx14.south);
+  \draw[arq ack] (rx12.north) -- node[arq ack label,pos=0.32] {ACK11} (14.98,2.34);
+  \draw[arq ack] (rx13.north) -- node[arq ack label,pos=0.37] {ACK12} (15.53,1.84);
+  \draw[arq ack] (rx14.north) -- node[arq ack label,pos=0.4] {ACK10} (15.8,1.35);
+
+  \draw (2.5,3.07) -- ++(0,0.42) (7.5,3.07) -- ++(0,0.42);
+  \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}]
+    (2.5,3.32) -- node[fill=white,inner xsep=4pt] {超时间隔} (7.5,3.32);
+
+  \draw (3.4,-0.29) -- (3.4,-0.55) -- (7.4,-0.55) -- (7.4,-0.29);
+  \node[below] at (5.4,-0.57) {由数据链路层缓存的帧};
+  \draw[arq data] (rx8.south) -- ++(0,-0.35);
+  \node[below right] at (8.2,-0.57) {将分组 2--7 交付给网络层};
+\end{tikzpicture}
+\captionof*{figure}{图 3.3\quad SR 协议的工作原理：对超时和出错数据帧的处理}
+{\small D 表示帧丢失，E 表示帧出错。\par}
+\end{center}
+
+\begin{practicebox}
+\textbf{【2011 统考真题】}数据链路层采用选择重传协议，发送方已发送 0--3 号数据帧，现已收到 1 号帧的确认，而 0、2 号帧依次超时，则此时需要重传的帧数是（\quad）。
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}XXXX@{}}
+  A. 1 & B. 2 & C. 3 & D. 4
+\end{tabularx}
+
+\smallskip
+\hfill 答案：B
+\end{practicebox}
