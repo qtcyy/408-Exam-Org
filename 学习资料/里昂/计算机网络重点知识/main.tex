@@ -7,6 +7,7 @@
 \usepackage{xcolor,tikz}
 \usetikzlibrary{arrows.meta}
 \usepackage{tcolorbox}
+\usepackage{tocloft}
 \usepackage[hidelinks,linktoc=all,pdftitle={计算机网络重点知识}]{hyperref}
 
 \definecolor{noteblue}{HTML}{285591}
@@ -23,6 +24,24 @@
                 beforeskip=0.75em, afterskip=0.3em}
 }
 \captionsetup{font=small,skip=4pt}
+
+\renewcommand{\cfttoctitlefont}{\LARGE\bfseries\color{noteblue}}
+\renewcommand{\cftaftertoctitle}{%
+  \par\nobreak\vspace{0.45em}%
+  {\color{noteblue!40}\rule{\linewidth}{0.5pt}}%
+}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{0.25em}
+\setlength{\cftbeforesecskip}{4pt}
+\setlength{\cftsecindent}{1.25em}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont\bfseries\color{noteblue}}
+\renewcommand{\cftsecleader}{\color{noteblue!43}\cftdotfill{2.2}}
+
+\newcommand{\tocchapter}[1]{%
+  \par\addvspace{1em}%
+  \noindent{\bfseries\color{noteblue}\rule[-0.15ex]{2pt}{1.55ex}\hspace{0.55em}#1}\par\nobreak
+}
 
 \newenvironment{practicebox}
   {\begin{tcolorbox}[colback=noteblue!6,colframe=noteblue!35,boxrule=0.5pt,
@@ -51,10 +70,13 @@
 \pagenumbering{arabic}
 
 % 每个考点独立存放在 pages/ 下，并按阅读顺序在此引入。
+\addtocontents{toc}{\protect\tocchapter{计算机网络体系结构}}
 \input{pages/network-performance-metrics}
 \clearpage
+\addtocontents{toc}{\protect\tocchapter{物理层}}
 \input{pages/nyquist-shannon-theorems}
 \clearpage
+\addtocontents{toc}{\protect\tocchapter{数据链路层}}
 \input{pages/stop-and-wait}
 \clearpage
 \input{pages/go-back-n}
@@ -69,10 +91,12 @@
 \clearpage
 \input{pages/ethernet-switching}
 \clearpage
+\addtocontents{toc}{\protect\tocchapter{网络层}}
 \input{pages/ipv4-addresses-and-nat}
 \clearpage
 \input{pages/subnetting-and-cidr}
 \clearpage
+\addtocontents{toc}{\protect\tocchapter{传输层}}
 \input{pages/tcp-connection-management}
 \clearpage
 \input{pages/tcp-congestion-control}
