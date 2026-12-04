@@ -1,0 +1,68 @@
+% !TeX root = ../main.tex
+% 来源：《计算机网络冲刺背诵手册》，印刷页 14–15（PDF 第 19–20 页）。
+\section{奈奎斯特定理与香农定理}
+
+\noindent{\small\textcolor{noteblue}{考点 8\quad \(\star\star\star\)}}
+
+\textbf{失真}：信号在传输过程中，由于实际信道有噪声、干扰和带宽的限制，导致接收端接收到的信号和发送端发送的信号不一致。
+
+\subsection*{1.\enspace 奈奎斯特定理（奈氏准则）}
+
+\textbf{码间串扰}：接收端收到的信号波形失去了码元之间清晰界限的现象。
+
+（1）在理想低通（无噪声、带宽受限）条件下，为了避免码间串扰，极限码元传输速率为 \(2W\,\mathrm{Baud}\)，其中 \(W\) 是信道带宽，单位为 \(\mathrm{Hz}\)。
+
+（2）理想低通信道的极限数据传输速率为
+\[
+  2W\log_2 N\quad (\mathrm{b/s}),
+\]
+其中 \(N\) 是码元的离散电平数目，即共有多少种码元。
+
+由于码元的传输速率受奈氏准则的制约，要进一步提高数据传输速率，就必须设法使每个码元携带更多比特的信息。
+
+\subsection*{2.\enspace 香农定理}
+
+（1）在带宽受限且有噪声的信道中，为了不产生误差，信息的数据传输速率有上限值。
+
+（2）\textbf{信噪比}：信号的平均功率和噪声的平均功率之比，常记为 \(S/N\)，也可用分贝（\(\mathrm{dB}\)）表示。
+
+（3）信道的极限数据传输速率为
+\[
+  W\log_2(1+S/N)\quad (\mathrm{b/s}),
+\]
+其中 \(W\) 是信道带宽，单位为 \(\mathrm{Hz}\)，\(S/N\) 是信噪比的线性值。
+
+（4）香农定理给出的是极限信息传输速率，实际信道能达到的传输速率要比它低很多。
+
+\textcolor{noteblue}{注意：如果传输场景中既出现了码元进制数，又出现了信噪比，则最大数据传输速率需受奈奎斯特定理与香农定理的共同限制。}
+
+\begin{practicebox}
+\textbf{【牛刀小试】}二进制信号在信噪比为 \(127:1\) 的 \(4\,\mathrm{kHz}\) 信道上传输，最大数据传输速率可以达到（\quad）。
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+  A. \(4000\,\mathrm{b/s}\) & B. \(8000\,\mathrm{b/s}\) \\
+  C. \(28000\,\mathrm{b/s}\) & D. 无限大
+\end{tabularx}
+
+\smallskip
+\hfill 答案：B
+\end{practicebox}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}p{0.15\linewidth}XX@{}}
+  \toprule
+  & \textbf{奈奎斯特定理} & \textbf{香农定理} \\
+  \midrule
+  定义 & 避免码间串扰，给定极限波特率与信道带宽的关系
+       & 考虑噪声影响，给定极限比特率与信噪比、信道带宽的关系 \\
+  使用条件 & 无噪声理想低通信道 & 有噪声信道 \\
+  计算公式 & 极限波特率 \(=2W\)\newline
+             极限比特率 \(=2W\log_2 N\)
+           & 极限比特率 \(=W\log_2(1+S/N)\)\newline
+             分贝值 \(=10\log_{10}(S/N)\) \\
+  \bottomrule
+\end{tabularx}
+\captionof*{table}{表 2.1\quad 奈奎斯特定理与香农定理的对比}
+\end{center}
