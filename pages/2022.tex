@@ -1,0 +1,37 @@
+% !TeX root = ../main.tex
+\clearpage
+\section{2022 年真题}
+
+\begin{review}{15}{计算机组成原理}{分页地址转换与页表进制}
+
+  \paragraph{题目}
+  机器按字节编址，主存地址 24 位，使用分页虚拟存储，虚拟地址空间为 4 GB，页大小为 4 KB。进程页表部分内容如下。CPU 访问虚拟地址 \texttt{0008 2840H} 时，地址转换的结果是什么？
+
+  \begin{center}
+    \begin{tabular}{ccc}
+      \hline
+      虚页号 & 实页号（页框号） & 存在位 \\
+      \hline
+      82 & 024H & 0 \\
+      \(\vdots\) & \(\vdots\) & \(\vdots\) \\
+      129 & 180H & 1 \\
+      130 & 018H & 1 \\
+      \hline
+    \end{tabular}
+  \end{center}
+
+  \noindent A.\ 主存地址 \texttt{02 4840H} \qquad B.\ 主存地址 \texttt{18 0840H}\\
+  C.\ 主存地址 \texttt{01 8840H} \qquad D.\ 检测到缺页异常
+
+  \paragraph{解题过程}
+  \begin{enumerate}
+    \item 页大小为 \(4\,\mathrm{KB}=2^{12}\,\mathrm{B}\)，所以低 12 位（3 个十六进制数字）是页内偏移 \texttt{840H}，其余高位是虚页号 \texttt{82H}。
+    \item 页表的虚页号按十进制列出。先换算 \(82_{16}=8\times 16+2=130_{10}\)，再查虚页号 130 那一行。该行存在位为 1，页框号为 \texttt{018H}。
+    \item 将页框号 \texttt{018H} 与原页内偏移 \texttt{840H} 拼接，得到 24 位主存地址 \texttt{01 8840H}，选 \textbf{C}。
+  \end{enumerate}
+
+  \paragraph{错因与复盘}
+  我选了 \textbf{D}。把十六进制的 \texttt{82H} 直接当成十进制 82 查表，读到了另一页的存在位 0，于是误判为缺页。
+  下次把虚页号写成 \(82_{16}=130_{10}\)，确认与页表这一列的进制一致后，再查存在位。
+
+\end{review}
