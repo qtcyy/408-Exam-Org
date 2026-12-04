@@ -7,7 +7,7 @@
 \usepackage{xcolor,tikz}
 \usetikzlibrary{arrows.meta}
 \usepackage{tcolorbox}
-\usepackage[hidelinks,pdftitle={计算机网络重点知识}]{hyperref}
+\usepackage[hidelinks,linktoc=all,pdftitle={计算机网络重点知识}]{hyperref}
 
 \definecolor{noteblue}{HTML}{285591}
 \ctexset{
@@ -24,6 +24,25 @@
   {\end{tcolorbox}}
 
 \begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{\stretch{2}}
+  {\color{noteblue}\bfseries\fontsize{30pt}{42pt}\selectfont 计算机网络重点知识\par}
+  \vspace{1em}
+  {\color{noteblue}\rule{4cm}{0.6pt}\par}
+  \vspace*{\stretch{3}}
+\end{titlepage}
+
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\setcounter{tocdepth}{1}
+\pdfbookmark[1]{\contentsname}{contents}
+\tableofcontents
+\thispagestyle{plain}
+\clearpage
+\pagenumbering{arabic}
 
 % 每个考点独立存放在 pages/ 下，并按阅读顺序在此引入。
 \input{pages/network-performance-metrics}
