@@ -72,3 +72,42 @@
   链接时，链接器将 \texttt{main.o} 中对 \texttt{add} 的引用与 \texttt{add.o} 中的定义对应起来，再按最终布局调整调用所需的地址或偏移。
 
 \end{review}
+
+\clearpage
+\begin{review}{22}{计算机组成原理}{Flynn 分类、向量处理器与 SMP（知识点复习）}
+
+  \paragraph{题目}
+  关于并行处理技术，哪项说法错误？
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{\Alph{enumi}.}
+    \item 多核处理器属于 MIMD 结构。
+    \item 向量处理器属于 SIMD 结构。
+    \item 硬件多线程只能用于多核处理器。
+    \item SMP 中所有处理器共享同一个物理地址空间。
+  \end{enumerate}
+
+  \paragraph{Flynn 分类}
+  按指令流和数据流的数量分类。I 是 Instruction（指令），D 是 Data（数据），S 是 Single（单），M 是 Multiple（多）。
+  \begin{center}
+    \begin{tabular}{lcc}
+      \hline
+      & 单数据流 & 多数据流 \\
+      \hline
+      单指令流 & SISD（传统标量单处理器） & SIMD（向量处理器、阵列处理器） \\
+      多指令流 & MISD（同一数据流，多种处理） & MIMD（多核、SMP、集群） \\
+      \hline
+    \end{tabular}
+  \end{center}
+
+  \paragraph{SIMD 与向量处理器}
+  SIMD 用同一条指令对多份数据施加相同的操作。向量处理器提供面向一组元素的向量指令，例如一条向量加法指令逐元素计算 \(c_i=a_i+b_i\)，可用向量流水线或多条并行运算通道来执行。阵列处理器则由统一控制器向多个处理单元发出同一条指令，各单元处理各自的数据。
+
+  \paragraph{MIMD 与 SMP}
+  多核处理器的各核能独立执行指令流并处理各自的数据，所以整体属于 MIMD，单个核心也可以配备 SIMD 单元。
+  SMP 是对称多处理（Symmetric Multiprocessing），各处理器地位对等，在同一操作系统下共享一个物理地址空间。
+  共享地址空间的系统可以按访存延迟区分 UMA（各处理器访问主存的延迟基本一致）和 NUMA（访问本地内存通常比远端内存快）。分布式内存集群的各节点有各自的内存，节点间要通过网络通信。
+
+  \paragraph{答案与复盘}
+  本题做对，选 \textbf{C}。硬件多线程让一个核心维护多个线程的硬件上下文（如各自的程序计数器和寄存器状态），共享核心的执行资源，单核也可以实现。多核看有几个物理核心，硬件多线程看一个核心可以维护几个线程上下文。
+
+\end{review}
