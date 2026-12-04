@@ -1,0 +1,124 @@
+% !TeX root = ../main.tex
+% 来源：《计算机网络冲刺背诵手册》，印刷页 108–111（PDF 第 113–116 页）。
+\section{TCP 连接管理}
+
+\noindent{\small\textcolor{noteblue}{考点 65\quad \(\star\star\star\)}}
+
+TCP 是面向连接的协议。通信分为连接建立、数据传送和连接释放三个阶段，连接管理负责建立和释放连接。主动发起连接的应用进程称为客户，被动等待连接的应用进程称为服务器。
+
+\tikzset{
+  tcp timeline/.style={gray,densely dashed,-{Stealth[length=1.6mm]}},
+  tcp message/.style={noteblue,semithick,-{Stealth[length=2mm]}},
+  tcp message label/.style={midway,above=1pt,fill=white,inner sep=1pt,font=\small},
+  tcp state/.style={font=\scriptsize\ttfamily,fill=white,inner sep=1.5pt}
+}
+
+\subsection*{1.\enspace TCP 连接建立}
+
+TCP 连接的建立通常称为\textbf{三次握手}。服务器被动打开，进入 \texttt{LISTEN} 状态，等待客户的连接请求。以下以前两段不携带数据为例。
+
+\noindent\textbf{（1）客户向服务器发送连接请求。}
+
+客户置 \(\mathrm{SYN}=1\)，选取初始序号 \(\mathrm{seq}=x\)。SYN 即使无数据也占用一个序号。发送后，客户进入 \texttt{SYN-SENT} 状态。
+
+\noindent\textbf{（2）服务器同意建立连接，发送 SYN 和确认。}
+
+服务器置 \(\mathrm{SYN}=\mathrm{ACK}=1\)，选取自己的初始序号 \(\mathrm{seq}=y\)，并设置确认号 \(\mathrm{ack}=x+1\)。该 SYN 也占用一个序号。发送后，服务器进入 \texttt{SYN-RECEIVED}（\texttt{SYN-RCVD}）状态。
+
+\noindent\textbf{（3）客户确认服务器的 SYN。}
+
+客户置 \(\mathrm{ACK}=1\)，设置 \(\mathrm{seq}=x+1\)、\(\mathrm{ack}=y+1\)。该报文段可以携带数据。若为纯 ACK，则不占用序号。客户发送该段后进入 \texttt{ESTABLISHED} 状态，服务器收到有效确认后也进入该状态，此时双方可以传送数据。
+
+\textcolor{noteblue}{第三次握手用来确认服务器的初始序号，也避免服务端仅因收到迟到的旧连接请求就完成建连。}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=-0.86cm,font=\small]
+  \node[above] at (0,0) {客户 A};
+  \node[above] at (10.8,0) {服务器 B};
+  \draw[tcp timeline] (0,0) -- (0,5.2);
+  \draw[tcp timeline] (10.8,0) -- (10.8,5.2);
+  \node[tcp state,anchor=east] at (-0.13,0.38) {CLOSED};
+  \node[tcp state,anchor=west] at (10.93,0.38) {CLOSED};
+  \node[tcp state,anchor=west] at (10.93,1.28) {LISTEN};
+  \node[left,font=\footnotesize] at (0,0.96) {主动打开};
+  \node[right,font=\footnotesize] at (10.8,0.83) {被动打开};
+
+  \draw[tcp message] (0,1.25) -- node[tcp message label]
+    {\(\mathrm{SYN}=1,\ \mathrm{seq}=x\)} (10.8,1.93);
+  \node[tcp state,anchor=east] at (-0.13,1.77) {SYN-SENT};
+
+  \draw[tcp message] (10.8,2.23) -- node[tcp message label]
+    {\(\mathrm{SYN}=1,\ \mathrm{ACK}=1,\ \mathrm{seq}=y,\ \mathrm{ack}=x+1\)} (0,2.91);
+  \node[tcp state,anchor=west] at (10.93,2.68) {SYN-RECEIVED};
+
+  \draw[tcp message] (0,3.25) -- node[tcp message label]
+    {\(\mathrm{ACK}=1,\ \mathrm{seq}=x+1,\ \mathrm{ack}=y+1\)} (10.8,3.93);
+  \node[tcp state,anchor=east] at (-0.13,3.69) {ESTABLISHED};
+  \node[tcp state,anchor=west] at (10.93,4.29) {ESTABLISHED};
+  \draw[noteblue,{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}]
+    (0,4.65) -- node[tcp message label] {双向传送数据} (10.8,4.65);
+\end{tikzpicture}
+\captionof*{figure}{图 5.4\quad 三次握手建立 TCP 连接}
+\end{center}
+
+\newpage
+\subsection*{2.\enspace TCP 连接释放}
+
+TCP 的两个传输方向分别关闭。以客户主动关闭、服务器稍后关闭为例，通常依次交换四个报文段。
+
+\noindent\textbf{（1）客户发送 FIN，关闭本端的发送方向。}
+
+FIN 的序号为 \(\mathrm{seq}=u\)，即客户最后一个数据字节的序号加 1。图中 FIN 不携带数据，但仍占用一个序号。客户发送后进入 \texttt{FIN-WAIT-1} 状态。
+
+\noindent\textbf{（2）服务器确认客户的 FIN。}
+
+服务器发出 \(\mathrm{ACK}=1\)、\(\mathrm{ack}=u+1\) 的报文段，其当前发送序号记为 \(v\)，然后进入 \texttt{CLOSE-WAIT} 状态，通知应用进程。客户收到确认后进入 \texttt{FIN-WAIT-2} 状态。此时连接处于半关闭状态，服务器仍可向客户发送剩余数据。
+
+\noindent\textbf{（3）服务器发送 FIN，关闭另一传输方向。}
+
+服务器应用完成发送后，发出 \(\mathrm{FIN}=\mathrm{ACK}=1\)、\(\mathrm{seq}=w\)、\(\mathrm{ack}=u+1\) 的报文段。若在步骤（2）和（3）之间还发送过数据，则 \(w\) 可大于 \(v\)。该 FIN 占用一个序号，发送后服务器进入 \texttt{LAST-ACK} 状态。
+
+\noindent\textbf{（4）客户确认服务器的 FIN。}
+
+客户回复纯 ACK，设置 \(\mathrm{seq}=u+1\)、\(\mathrm{ack}=w+1\)，随后进入 \texttt{TIME-WAIT} 状态。服务器收到确认后进入 \texttt{CLOSED}。客户等待 \(2\,\mathrm{MSL}\) 后进入 \texttt{CLOSED}，其中 MSL 是最长报文段寿命。
+
+\textcolor{noteblue}{若最后一个 ACK 丢失，服务器会重传 FIN。客户在 TIME-WAIT 中仍能重新确认，并重新开始等待。等待也给旧连接的报文段留出消失的时间。}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=-0.77cm,font=\small]
+  \node[above] at (0,0) {客户 A（主动关闭）};
+  \node[above] at (10.8,0) {服务器 B（被动关闭）};
+  \draw[tcp timeline] (0,0) -- (0,7.05);
+  \draw[tcp timeline] (10.8,0) -- (10.8,5.98);
+  \node[tcp state,anchor=east] at (-0.13,0.49) {ESTABLISHED};
+  \node[tcp state,anchor=west] at (10.93,0.49) {ESTABLISHED};
+  \draw[noteblue,{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}]
+    (0,0.58) -- node[tcp message label] {双向传送数据} (10.8,0.58);
+
+  \draw[tcp message] (0,1.14) -- node[tcp message label]
+    {\(\mathrm{FIN}=1,\ \mathrm{seq}=u\)} (10.8,1.72);
+  \node[tcp state,anchor=east] at (-0.13,1.58) {FIN-WAIT-1};
+
+  \draw[tcp message] (10.8,2.04) -- node[tcp message label]
+    {\(\mathrm{ACK}=1,\ \mathrm{seq}=v,\ \mathrm{ack}=u+1\)} (0,2.62);
+  \node[tcp state,anchor=west] at (10.93,2.44) {CLOSE-WAIT};
+  \node[tcp state,anchor=east] at (-0.13,2.99) {FIN-WAIT-2};
+
+  \draw[tcp message,densely dashed] (10.8,3.02) --
+    node[tcp message label] {服务器仍可发送剩余数据} (0,3.48);
+  \draw[tcp message] (10.8,3.9) -- node[tcp message label]
+    {\(\mathrm{FIN}=1,\ \mathrm{ACK}=1,\ \mathrm{seq}=w,\ \mathrm{ack}=u+1\)} (0,4.46);
+  \node[tcp state,anchor=west] at (10.93,4.36) {LAST-ACK};
+
+  \draw[tcp message] (0,4.82) -- node[tcp message label]
+    {\(\mathrm{ACK}=1,\ \mathrm{seq}=u+1,\ \mathrm{ack}=w+1\)} (10.8,5.4);
+  \node[tcp state,anchor=east] at (-0.13,5.19) {TIME-WAIT};
+  \node[tcp state,anchor=west] at (10.93,5.71) {CLOSED};
+  \draw[gray] (0.12,5.07) -- (0.32,5.07) -- (0.32,6.57) -- (0.12,6.57);
+  \node[right,font=\footnotesize] at (0.32,5.82) {等待 \(2\,\mathrm{MSL}\)};
+  \node[tcp state,anchor=east] at (-0.13,6.76) {CLOSED};
+\end{tikzpicture}
+\captionof*{figure}{图 5.5\quad 四次挥手释放 TCP 连接（部分 ACK 字段从略）}
+\end{center}
+
+\textcolor{noteblue}{若服务器收到 FIN 时已无数据要发送，而且本端也准备关闭，可把第二步的 ACK 与第三步的 FIN 合在同一段中发送。}
