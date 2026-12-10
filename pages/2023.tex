@@ -82,3 +82,29 @@
   先看阶码，再检查尾数域 \(f\) 是否全零。阶码全 0 对应带符号的零或非规格化数，阶码全 1 对应无穷大或 NaN。非规格化数的有效数为 \((0.f)_2\)，实际指数为 \(1-\text{偏置值}\)。
 
 \end{review}
+
+\clearpage
+\begin{review}{16}{计算机组成原理}{加减法的溢出标志 OF 与进位／借位标志 CF}
+
+  \paragraph{题目}
+  \(x,y\) 均为 \texttt{int}。当 \(x=100,y=200\) 时，指令 \(x-y\) 得到 \(\mathrm{OF}=0,\mathrm{CF}=1\)。当 \(x=10,y=-20\) 时，同一指令的 OF、CF 分别是多少？
+  \par A.\ 0、0\qquad B.\ 0、1\qquad C.\ 1、0\qquad D.\ 1、1
+
+  \paragraph{判定公式}
+  设最高位（符号位）为第 \(n\) 位，\(C_n\) 是进入该位的进位，\(C_{n+1}\) 是该位产生的原始进位。\(\mathrm{Sub}\) 在加法时为 0、减法时为 1，\(\oplus\) 表示异或。
+  \[
+    \boxed{\mathrm{OF}=C_{n+1}\oplus C_n}
+    \qquad
+    \boxed{\mathrm{CF}=\mathrm{Sub}\oplus C_{n+1}}
+  \]
+  \begin{itemize}
+    \item \textbf{OF 判断有符号溢出。} 符号位的进位和出位不同，OF 为 1。对减法 \(x-y\)，也可判断 \(x,y\) 是否异号，且截断后的结果是否与 \(x\) 异号，两项都满足才溢出。
+    \item \textbf{CF 判断无符号进位或借位。} 加法时 CF 等于最高位进位。减法用加法器计算 \(x+\overline y+1\)，其中 \(\overline y\) 表示逐位取反。若字长为 \(w\)，把两数按无符号解释，该和为 \(2^w+x-y\)。所以 \(x<y\) 时最高位无进位，CF 取反得 1，表示发生借位。
+  \end{itemize}
+
+  \paragraph{本题计算}
+  \(10-(-20)=30\) 在有符号数的表示范围内，所以 \(\mathrm{OF}=0\)。按无符号解释，\(-20\) 的补码对应 \(2^w-20\)，大于 10，所以有借位，\(\mathrm{CF}=1\)。
+
+  用进位公式核对，\(-20\) 的补码逐位取反得到 19，加法器计算 \(10+19+1=30\)。进出符号位的进位均为 0，因此 \(\mathrm{OF}=0\oplus0=0\)，\(\mathrm{CF}=1\oplus0=1\)，选 \textbf{B}。
+
+\end{review}
