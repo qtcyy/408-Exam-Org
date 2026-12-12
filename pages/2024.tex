@@ -264,3 +264,119 @@
   看到“两个不同频率”就想 FSK。看到 QAM 星座图，先数所有可选的点，再取以 2 为底的对数。单看振幅会漏掉到原点距离相同、相位不同的点。
 
 \end{review}
+
+\clearpage
+\begin{review}{36}{计算机网络}{CSMA/CA、隐藏站与 NAV 计算}
+
+  \paragraph{题目}
+  某 802.11 无线局域网采用 CSMA/CA。DIFS 为 \(128\,\mu\mathrm{s}\)，SIFS 为 \(28\,\mu\mathrm{s}\)，RTS、CTS、ACK 帧的发送时延分别为 \(3\,\mu\mathrm{s}\)、\(2\,\mu\mathrm{s}\)、\(2\,\mu\mathrm{s}\)。忽略传播时延。A 要经 \(54\,\mathrm{Mb/s}\) 的无线链路向 AP 发送一个 \(1998\,\mathrm{B}\) 的数据帧。隐藏站 B 收到 AP 发出的 CTS 后，将 NAV 设为多少？
+  \par A.\ \(326\,\mu\mathrm{s}\)\qquad B.\ \(354\,\mu\mathrm{s}\)\qquad C.\ \(385\,\mu\mathrm{s}\)\qquad D.\ \(513\,\mu\mathrm{s}\)
+
+  \paragraph{为什么 B 听不到 A，也要等待？}
+  A、B 都能与无线接入点 AP 通信，却听不到彼此的信号，二者互为\textbf{隐藏站}。A 向 AP 发送数据时，B 可能误以为信道空闲。若 B 也开始发送，两路信号就可能在 AP 处发生碰撞。
+
+  802.11 采用 CSMA/CA（载波监听多路访问／碰撞避免）。本题使用 RTS/CTS 预约信道。A 先向 AP 请求发送，AP 回复允许发送。B 虽然听不到 A 的请求，却能听到 AP 的回复，从中得知还要让出信道多久。
+
+  \paragraph{一次成功的帧交换}
+  时间向下，图中各段长度不按比例。虚线表示 B 监听到发给 A 的 CTS。阴影从 B 收完 CTS 开始，到这次交换的 ACK 结束为止。
+  \begin{center}
+    \definecolor{wifiA}{HTML}{235694}
+    \definecolor{wifiAP}{HTML}{08746D}
+    \definecolor{wifiWait}{HTML}{994309}
+    \begin{tikzpicture}[
+      font=\small, x=1cm, y=-1cm,
+      frame/.style={draw=#1,line width=1pt,-{Stealth[length=2.8mm]}},
+      gap/.style={fill=white,inner sep=2pt,font=\footnotesize,text=black!75}
+    ]
+      \node[wifiA] at (0,0) {\textbf{发送站 A}};
+      \node[wifiAP] at (6.4,0) {\textbf{接入点 AP}};
+      \node[wifiWait] at (12.6,0) {\textbf{隐藏站 B}};
+      \fill[wifiWait!8] (-.45,3.85) rectangle (13.05,8.15);
+      \foreach \x in {0,6.4,12.6}
+        \draw[black!35,->] (\x,.38) -- (\x,8.57);
+      \node[gap] at (3.2,.55) {等待 DIFS，必要时随机退避};
+      \draw[frame=wifiA] (0,1.53) -- (6.4,2.18)
+        node[midway,sloped,above=2pt,wifiA] {\textbf{RTS}\quad 请求发送};
+      \node[black!65] at (9.5,1.85) {听不到 A 的请求};
+      \node[gap] at (6.4,2.62) {SIFS};
+      \draw[frame=wifiAP] (6.4,3.1) -- (0,3.85)
+        node[midway,sloped,above=2pt,wifiAP] {\textbf{CTS}\quad 允许发送};
+      \draw[frame=wifiAP,dashed] (6.4,3.1) -- (12.6,3.85)
+        node[midway,sloped,above=2pt,wifiAP] {监听到同一个 CTS};
+      \node[gap] at (0,4.5) {SIFS};
+      \draw[frame=wifiA] (0,5.2) -- (6.4,6.05)
+        node[midway,sloped,above=2pt,wifiA] {\textbf{DATA}\quad 发送数据};
+      \node[gap] at (6.4,6.73) {SIFS};
+      \draw[frame=wifiAP] (6.4,7.4) -- (0,8.15)
+        node[midway,sloped,above=2pt,wifiAP] {\textbf{ACK}\quad 确认收到};
+      \draw[wifiWait,line width=1.3pt] (12.6,3.85) -- (12.6,8.15);
+      \foreach \y in {3.85,8.15} \fill[wifiWait] (12.6,\y) circle (2pt);
+      \node[wifiWait,anchor=east] at (12.45,4.22) {设置 NAV};
+      \node[wifiWait,align=center] at (9.62,5.98)
+        {\textbf{B 保持静默}\\[3pt]即使听不到 DATA\\也要等到 ACK 结束};
+      \node[wifiWait,anchor=east] at (12.45,7.8) {NAV 归零};
+    \end{tikzpicture}
+  \end{center}
+
+  \paragraph{物理监听与虚拟监听}
+  物理载波监听靠检测无线信号判断信道是否忙。虚拟载波监听靠\textbf{网络分配向量（NAV）}记录剩余预约时间。B 根据 CTS 的持续时间字段设置倒计时。只要 NAV 大于 0，B 就把信道视为忙。倒计时归零后，B 仍需按规则竞争信道。
+
+  \clearpage
+  \noindent\textbf{\large 第 36 题解析：从收完 CTS 到 ACK 结束}
+
+  \paragraph{区分两种帧间间隔}
+  普通站点发起新一轮竞争时，要先等信道持续空闲一个 DIFS（分布式帧间间隔），必要时还要随机退避。一次交换已经开始后，发送 CTS、DATA 和 ACK 前各等一个 SIFS（短帧间间隔）。因为 SIFS 比 DIFS 短，正在进行的交换能优先继续。
+
+  \paragraph{第一步：算数据帧的发送时延}
+  题目给出的长度单位是字节（B），速率单位是比特每秒（bit/s）。每字节有 8 比特，且 \(1\,\mathrm{Mb/s}=1\,\mathrm{bit}/\mu\mathrm{s}\)，所以链路每微秒可发送 54 比特。
+  \[
+    T_{\mathrm{DATA}}=\frac{\text{帧长（bit）}}{\text{速率（bit/s）}}
+    =\frac{1998\times8}{54\times10^6}\,\mathrm{s}
+    =\frac{15984}{54}\,\mu\mathrm{s}=296\,\mu\mathrm{s}.
+  \]
+
+  \paragraph{第二步：从收完 CTS 的时刻开始计时}
+  令这一时刻为 \(t=0\)。此前的 DIFS、RTS、第一个 SIFS 和 CTS 都已经结束。接下来还有两个 SIFS，分别在发送 DATA 和回复 ACK 之前。
+  \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}clrr@{}}
+      \hline
+      时间段（\(\mu\mathrm{s}\)） & A 与 AP 的操作 & 用时（\(\mu\mathrm{s}\)） & 段末 B 的 NAV（\(\mu\mathrm{s}\)） \\
+      \hline
+      \(0\sim28\) & A 等待 SIFS & 28 & 326 \\
+      \(28\sim324\) & A 向 AP 发送 DATA & 296 & 30 \\
+      \(324\sim352\) & AP 等待 SIFS & 28 & 2 \\
+      \(352\sim354\) & AP 向 A 回复 ACK & 2 & 0 \\
+      \hline
+    \end{tabular}
+  \end{center}
+  因此，B 收完 CTS 时要设置的初始值为
+  \[
+    \mathrm{NAV}=\underbrace{28}_{\mathrm{SIFS}}+
+    \underbrace{296}_{\mathrm{DATA}}+\underbrace{28}_{\mathrm{SIFS}}+
+    \underbrace{2}_{\mathrm{ACK}}=\boxed{354\,\mu\mathrm{s}},\qquad\text{选 \textbf{B}。}
+  \]
+  选项 A 的 \(326\,\mu\mathrm{s}\) 是 A 刚开始发送 DATA 时的剩余时间，漏掉了 CTS 与 DATA 之间的 SIFS。
+
+  \paragraph{换个起点怎么算？}
+  假设旁听站能听到相应的帧，且只有本次单帧交换。从刚收完的帧往后数，直到 ACK 结束。
+  \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{@{}llr@{}}
+      \hline
+      刚收完的帧 & 剩余过程 & 剩余时间（\(\mu\mathrm{s}\)） \\
+      \hline
+      RTS & SIFS、CTS，再接下行的全部过程 & \(28+2+354=384\) \\
+      CTS & SIFS、DATA、SIFS、ACK & \(28+296+28+2=354\) \\
+      DATA & SIFS、ACK & \(28+2=30\) \\
+      ACK & 本次交换结束 & \(0\) \\
+      \hline
+    \end{tabular}
+  \end{center}
+
+  \paragraph{复盘}
+  这次没想起四种帧的发送顺序。下次先写出 RTS、CTS、DATA、ACK，在相邻两帧间各填一个 SIFS。划掉题目说已经收完的帧及其之前的部分，再把剩余时间相加。
+
+\end{review}
