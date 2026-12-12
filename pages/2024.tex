@@ -380,3 +380,48 @@
   这次没想起四种帧的发送顺序。下次先写出 RTS、CTS、DATA、ACK，在相邻两帧间各填一个 SIFS。划掉题目说已经收完的帧及其之前的部分，再把剩余时间相加。
 
 \end{review}
+
+\clearpage
+\begin{review}{39}{计算机网络}{UDP 校验和与反码加法}
+
+  \paragraph{题目}
+  计算 UDP 校验和时，中间结果为 \texttt{1011 1001 1011 0110}，还需加最后一个 16 位数 \texttt{0110 0101 1100 0101}。最终校验和是多少？
+  \par A.\ \texttt{0001 1111 0111 1011}\qquad B.\ \texttt{0001 1111 0111 1100}
+  \par C.\ \texttt{1110 0000 1000 0011}\qquad D.\ \texttt{1110 0000 1000 0100}
+
+  \paragraph{UDP 校验哪些内容？}
+  UDP 用 16 位校验和检测传输差错。发送端先把 UDP 首部中的校验和字段置零，再将\textbf{伪首部、UDP 首部和数据}按每 16 位一组求和。若最后只剩 1 字节，就在其右侧补 1 个零字节，仅用于计算。
+
+  IPv4 伪首部含源和目的 IP 地址、全零字节、协议号（UDP 为 17）及 UDP 长度。双方各自构造它来校验地址等信息，无需额外传输。
+
+  \paragraph{反码加法怎么做？}
+  先做二进制加法，将超出 16 位的进位加回最低位，称为\textbf{进位回卷}。所有分组加完并处理好进位后，再\textbf{逐位取反}，即 0 变 1、1 变 0。
+
+  \paragraph{第一步：加上最后一个数}
+  题中的中间和还未取反，直接加上最后一个数。
+  \begin{center}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{@{}lrc@{\quad}ccccr@{}}
+      & & 进位 & \multicolumn{4}{c}{低 16 位} & 十六进制 \\
+      \hline
+      中间和 & & & \texttt{1011} & \texttt{1001} & \texttt{1011} & \texttt{0110} & \texttt{B9B6H} \\
+      最后一个数 & \(+\) & & \texttt{0110} & \texttt{0101} & \texttt{1100} & \texttt{0101} & \texttt{65C5H} \\
+      \hline
+      相加结果 & & \textcolor{orange!65!black}{\textbf{1}} & \texttt{0001} & \texttt{1111} & \texttt{0111} & \texttt{1011} & \texttt{11F7BH} \\
+      回卷进位 & \(+\) & & \texttt{0000} & \texttt{0000} & \texttt{0000} & \texttt{000}\textcolor{orange!65!black}{\texttt{1}} & \texttt{0001H} \\
+      \hline
+      回卷后的和 & & & \texttt{0001} & \texttt{1111} & \texttt{0111} & \texttt{1100} & \texttt{1F7CH} \\
+      \textbf{取反后的校验和} & & & \texttt{1110} & \texttt{0000} & \texttt{1000} & \texttt{0011} & \texttt{E083H} \\
+    \end{tabular}
+  \end{center}
+
+  \paragraph{第二步：回卷后再取反}
+  将进位 1 加回，最低四位由 \(\mathtt{1011}+1\) 变为 \(\mathtt{1100}\)。对回卷后的和逐位取反，得到 \texttt{1110 0000 1000 0011}，选 \textbf{C}。
+
+  \paragraph{接收端如何验算？}
+  接收端连同收到的校验和一起做反码加法，结果为 16 个 1 就通过校验。本题中，回卷后的和与校验和逐位互补，\(\mathtt{1F7CH}+\mathtt{E083H}=\mathtt{FFFFH}\)。
+
+  \paragraph{复盘}
+  选 A 是只保留低 16 位，选 B 是回卷后忘了取反，选 D 是丢掉进位直接取反。记住\textbf{进位加回最低位，最后取反一次}。取反后无需再加 1。
+
+\end{review}
