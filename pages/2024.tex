@@ -1,0 +1,266 @@
+% !TeX root = ../main.tex
+\clearpage
+\section{2024 年真题}
+
+\begin{review}{21}{计算机组成原理}{中断响应优先级与中断处理优先级}
+
+  \paragraph{题目}
+  关于中断 I/O，哪项说法有误？
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{\Alph{enumi}.}
+    \item 中断屏蔽字用于确定中断响应的优先级。
+    \item 断点与程序状态字的保存发生在中断响应阶段。
+    \item 保存通用寄存器和设置新中断屏蔽字由软件实现。
+    \item 单重中断处理中 CPU 处于关中断状态。
+  \end{enumerate}
+
+  \paragraph{答案与解析}
+  本题要求选出错误的说法，我误选了 \textbf{C}，正确答案是 \textbf{A}。将 A 中的“响应”改为“处理”，说法就正确了。
+  \begin{itemize}
+    \item \textbf{响应优先级决定先响应谁。} 多个未被屏蔽的中断请求同时到达时，硬件按响应优先级选出一个。屏蔽字可以排除某些请求，但不会改变其余请求之间的硬件优先次序。
+    \item \textbf{处理优先级决定谁能打断谁。} 在多重中断中，中断服务程序设置新的屏蔽字并重新开中断后，只有未被屏蔽的可屏蔽中断才有机会打断当前服务程序。为各级中断设置不同的屏蔽字，就能调整中断处理优先级。
+  \end{itemize}
+
+  \paragraph{为什么 C 正确}
+  B 和 C 描述的是两个阶段。响应中断时，硬件保存断点和程序状态字。进入中断服务程序后，软件通过指令保存需要用到的通用寄存器，并设置新的中断屏蔽字。单重中断不允许嵌套，处理期间保持关中断，所以 D 也正确。
+
+  \paragraph{错因与复盘}
+  这次混淆了响应优先级和处理优先级。下次看到多个请求同时到达，先看硬件如何判优。看到正在执行的中断服务程序能否被打断，就看它设置的中断屏蔽字。
+
+\end{review}
+
+\clearpage
+\begin{review}{25}{操作系统}{进程切换时需要更新的寄存器}
+
+  \paragraph{题目}
+  在支持页式存储管理的系统中，进程切换时操作系统需要执行哪些操作？
+  \par I. 更新程序计数器\quad II. 更新栈基址寄存器\quad III. 更新页表基址寄存器
+  \par A.\ 仅 III\qquad B.\ 仅 I、II\qquad C.\ 仅 I、III\qquad D.\ I、II、III
+
+  \paragraph{我的思路}
+  我选了 \textbf{C}。栈是线程私有的，我以为只有线程切换才需要更新栈基址寄存器，所以排除了 II。
+
+  \paragraph{答案与解析}
+  选 \textbf{D}。\textbf{切换到另一个进程时，CPU 上运行的线程也换了。}
+  程序计数器和栈基址寄存器都属于线程的执行现场。恢复程序计数器，才能从该线程上次停下的位置继续执行。恢复栈基址寄存器，才能按原来的栈帧访问局部变量等数据。因此，选 I 的理由同样适用于 II。
+
+  \paragraph{两种切换的对比}
+  设进程 \(P_1\) 有线程 \(T_1\)、\(T_2\)，进程 \(P_2\) 有线程 \(T_3\)。从 \(T_1\) 出发，比较两种切换需要更新的寄存器。
+  \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{@{}lccc@{}}
+      \hline
+      切换情形 & I. 程序计数器 & II. 栈基址寄存器 & III. 页表基址寄存器 \\
+      \hline
+      同一进程内 \(T_1 \to T_2\) & 更新 & 更新 & 无需更新 \\
+      跨进程 \(T_1 \to T_3\) & 更新 & 更新 & 更新 \\
+      \hline
+    \end{tabular}
+  \end{center}
+  \(T_1\) 和 \(T_2\) 共享 \(P_1\) 的地址空间，可以沿用同一张页表。切换到 \(T_3\) 时，还要装入 \(P_2\) 的页表基址，让 CPU 按 \(P_2\) 的页表转换虚拟地址，所以 III 也要选。
+
+  \paragraph{错因与复盘}
+  我把“线程私有”误解成了“进程切换时不用管”。下次分两步判断。先看运行的线程换了没有，换了就恢复执行现场（I、II）。再看地址空间换了没有，换了就更新页表基址（III）。
+
+\end{review}
+
+\clearpage
+\begin{review}{28}{操作系统}{同一进程内线程的共享资源与私有资源}
+
+  \paragraph{题目}
+  进程 \(P\) 中的 \(T\) 打开文件得到 \texttt{fd}，再创建线程 \(T_a\)、\(T_b\)。二者可共享哪些资源？
+  \par I. 进程 \(P\) 的地址空间\quad II. 线程 \(T\) 的栈\quad III. 文件描述符 \texttt{fd}
+  \par A.\ 仅 I\qquad B.\ 仅 I、III\qquad C.\ 仅 II、III\qquad D.\ I、II、III
+
+  \paragraph{我的思路}
+  我认为 \texttt{fd} 存在 \(T\) 的栈上，其他线程得靠 \(T\) 传参才能使用它。既然栈是线程私有的，为什么 III 还能共享？
+
+  \paragraph{答案与解析}
+  选 \textbf{B（仅 I、III）}。三个线程共享进程 \(P\) 的地址空间和文件描述符表，各自维护独立的调用栈。III 考查的是\textbf{文件描述符表项的共享}。
+
+  \paragraph{传参传的是什么？}
+  假设 \(T\) 把 \texttt{open()} 返回的编号 3 存在栈上的局部变量 \texttt{fd} 中。按值传参时，\(T_a\) 得到编号的副本。两个线程用 3 读文件时，内核查的是同一个表项。
+  \[
+    \underbrace{\texttt{fd}=3}_{T\text{ 的局部变量}}
+    \xrightarrow{\text{按值传参}}
+    \underbrace{\texttt{n}=3}_{T_a\text{ 的局部变量}}
+    \xrightarrow{\texttt{read(n, \ldots)}}
+    \underbrace{\text{文件描述符表中编号为 3 的表项}}_{\text{同一进程的线程共享}}
+  \]
+  传参只是告知编号。\(T_a\) 从其他途径得知编号也能使用该描述符。若 \(T\) 将 \texttt{fd} 赋值为 \(-1\)，\(T_a\) 仍可用 3 读文件。若 \(T\) 成功执行 \texttt{close(3)}，共享表中的这一项就被移除了。
+
+  \paragraph{同一进程内各线程共享什么？}
+  \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}p{23mm}p{65mm}p{61mm}@{}}
+      \hline
+      类别 & \textbf{进程内共享} & \textbf{各线程独立维护} \\
+      \hline
+      标识与状态 & 进程 ID、进程控制块（PCB） & 线程 ID、线程状态、各自的 TCB \\
+      地址与执行 & 虚拟地址空间、页表、代码段 & PC、栈指针、通用寄存器的值 \\
+      数据存储 & 全局变量、静态变量、堆、内存映射 & 调用栈（含栈上的参数和局部变量）、线程局部存储（TLS） \\
+      文件与目录 & 文件描述符表、打开的文件、工作目录 & 栈上保存编号的局部变量 \\
+      \hline
+    \end{tabular}
+  \end{center}
+
+  \paragraph{错因与复盘}
+  我从变量的存放位置推断了资源的归属。下次先分清变量本身和它代表的资源。栈私有指各线程独立维护调用栈。同一进程内，其他线程拿到栈上对象的地址，在对象仍有效且正确同步的前提下，也可以访问它。
+
+\end{review}
+
+\clearpage
+\begin{review}{30}{操作系统}{时间片轮转调度与进程周转时间}
+
+  \paragraph{题目}
+  系统采用时间片轮转调度，时间片为 \(5\,\mathrm{ms}\)。10 个进程初始都在就绪队列中，结束前只处于运行态或就绪态。初始位于\textbf{队尾}的进程 \(P\) 所需 CPU 时间最短，为 \(25\,\mathrm{ms}\)。忽略系统开销，\(P\) 的周转时间是多少？
+  \par A.\ \(200\,\mathrm{ms}\)\qquad B.\ \(205\,\mathrm{ms}\)\qquad C.\ \(250\,\mathrm{ms}\)\qquad D.\ \(295\,\mathrm{ms}\)
+
+  \paragraph{我的思路}
+  我按“队头进、队尾出”理解，让 \(P\) 每轮第一个执行。前 4 轮用时 \(200\,\mathrm{ms}\)，第 5 轮再过 \(5\,\mathrm{ms}\) 就完成了，所以选了 \textbf{B}。
+
+  \paragraph{队尾的进程先执行还是后执行？}
+  队列的左右方向可以画反，但队头和队尾的含义是固定的。调度程序从\textbf{队头}取出下一个进程，时间片用完仍未完成的进程回到\textbf{队尾}。设其余 9 个进程依次为 \(P_1,\ldots,P_9\)。
+  \[
+    \begin{array}{r@{\quad}c@{\quad}l}
+      \text{初始} & \underbrace{P_1}_{\text{队头}},\;P_2,\;\ldots,\;P_9,\;\underbrace{P}_{\text{队尾}} & \text{先调度 }P_1 \\[6pt]
+      \text{第一个时间片结束后} & \underbrace{P_2}_{\text{队头}},\;P_3,\;\ldots,\;P_9,\;P,\;\underbrace{P_1}_{\text{队尾}} & \text{再调度 }P_2
+    \end{array}
+  \]
+  前 9 个进程各执行一次后才轮到 \(P\)，所以 \(P\) 第一次运行的时间段是 \(45\) 到 \(50\,\mathrm{ms}\)。
+
+  \paragraph{答案与解析}
+  \(P\) 需要 \(25/5=5\) 个时间片。由于 \(P\) 所需 CPU 时间最短，其余进程也都至少需要 \(25\,\mathrm{ms}\)，且中途不会阻塞。因此前 5 轮中，每轮在 \(P\) 之前都有 9 个完整的时间片。
+  \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{}lccccc@{}}
+      \hline
+      \(P\) 每次运行的结束时刻（ms） & 第 1 轮 & 第 2 轮 & 第 3 轮 & 第 4 轮 & 第 5 轮 \\
+      \hline
+      假设初始在队头 & 5 & 55 & 105 & 155 & 205（B） \\
+      本题初始在队尾 & 50 & 100 & 150 & 200 & \textbf{250（C）} \\
+      \hline
+    \end{tabular}
+  \end{center}
+  从初始时刻算起，\(P\) 的周转时间为 \(5\times10\times5=250\,\mathrm{ms}\)，选 \textbf{C}。
+
+  \paragraph{错因与复盘}
+  两个答案相差 \(250-205=45\,\mathrm{ms}\)，恰好是 \(P\) 第一次运行前等待的 9 个时间片。下次先标明“队头出、队尾进”，算出第一次运行的结束时刻，再逐轮累加。
+
+\end{review}
+
+\clearpage
+\begin{review}{34}{计算机网络}{数字调制方式与 QAM 星座图}
+
+  \paragraph{题目}
+  哪种二进制数字调制使用两个不同频率的载波？
+  \par A.\ ASK\qquad B.\ PSK\qquad C.\ FSK\qquad D.\ DPSK
+
+  \paragraph{答案与解析}
+  选 \textbf{C}。载波是用来传递信息的波。以正弦波 \(s(t)=A\sin(2\pi ft+\varphi)\) 为例，振幅 \(A\) 决定波有多高，频率 \(f\) 决定每秒振动多少次，初相位 \(\varphi\) 决定波从周期中的哪个位置开始。数字调制用这些参数的不同取值或变化来表示数据。二进制 FSK 用两个频率分别表示 0 和 1。
+
+  \paragraph{五种调制方式}
+  前四项中的 SK 都表示 Shift Keying（键控），重点记前面的字母。
+  \begin{center}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{@{}llll@{}}
+      \hline
+      缩写 & 中文名称 & 英文全称 & 判断依据 \\
+      \hline
+      ASK & 振幅键控 & Amplitude Shift Keying & 振幅大小 \\
+      PSK & 相移键控 & Phase Shift Keying & 相对于参考载波的相位 \\
+      \textbf{FSK} & \textbf{频移键控} & \textbf{Frequency} Shift Keying & \textbf{频率高低} \\
+      DPSK & 差分相移键控 & Differential Phase Shift Keying & 相邻码元的相位差 \\
+      QAM & 正交振幅调制 & Quadrature Amplitude Modulation & 振幅和相位的组合 \\
+      \hline
+    \end{tabular}
+  \end{center}
+
+  \paragraph{同一串比特的四种波形}
+  图中每格发送一个码元，表示 1 比特。ASK 用小振幅表示 0，大振幅表示 1。若用无载波表示 0、有载波表示 1，就称为开关键控（OOK）。FSK 则在相同时间内用 2 个周期表示 0，4 个周期表示 1。
+  \begin{center}
+    \begin{tikzpicture}[x=2.45cm,y=1cm,font=\small]
+      \foreach \i in {0,...,5}
+        \draw[gray!50,dashed] (\i,0.43) -- (\i,-4.76);
+      \node[anchor=east] at (-0.08,0.72) {比特};
+      \foreach \y/\name/\ink in {0/ASK/teal!75!black,-1.25/PSK/violet!80!black,
+                                  -2.5/FSK/blue!70!black,-3.75/DPSK/orange!70!black}{
+        \draw[gray!40] (0,\y) -- (5,\y);
+        \node[anchor=east,text=\ink,font=\small\bfseries] at (-0.08,\y) {\name};
+      }
+      % 各列依次为码元序号（从 0 起）、比特值、差分编码后的相位。
+      \foreach \i/\b/\phase in {0/0/0,1/1/180,2/1/0,3/0/0,4/1/180}{
+        \begin{scope}[xshift=\i*2.45cm]
+          \node[font=\bfseries] at (0.5,0.72) {\b};
+          \draw[teal!75!black,thick] plot[domain=0:1,samples=65] (\x,{(0.12+0.24*\b)*sin(720*\x)});
+          \draw[violet!80!black,thick] plot[domain=0:1,samples=65] (\x,{-1.25+0.36*sin(720*\x+180*\b)});
+          \draw[blue!70!black,thick] plot[domain=0:1,samples=97] (\x,{-2.5+0.36*sin(720*(1+\b)*\x)});
+          \draw[orange!70!black,thick] plot[domain=0:1,samples=65] (\x,{-3.75+0.36*sin(720*\x+\phase)});
+          \node[font=\footnotesize] at (0.5,-1.88) {\ifnum\b=0 \(0^\circ\)\else \(180^\circ\)\fi};
+          \node[font=\footnotesize] at (0.5,-4.47) {\ifnum\b=0 不变\else 翻转\fi\ (\(\phase^\circ\))};
+        \end{scope}
+      }
+    \end{tikzpicture}
+  \end{center}
+
+  \paragraph{PSK 和 DPSK 怎么区分？}
+  看第 2、3 位连续的两个 1。图中 PSK 约定 1 对应 \(180^\circ\)，所以两格都是 \(180^\circ\)。DPSK 从 \(0^\circ\) 开始，约定 0 保持相位、1 翻转 \(180^\circ\)，所以连续两个 1 使相位从 \(0^\circ\) 变为 \(180^\circ\)，再回到 \(0^\circ\)。
+
+  \clearpage
+  \noindent\textbf{\large 第 34 题拓展：正交振幅调制（QAM）}
+
+  \paragraph{“正交”是什么意思？}
+  QAM 用两路频率相同、相位相差 \(90^\circ\) 的载波，一路为余弦波，一路为正弦波。这两路载波相互正交。发送端分别调节同相分量 \(I\) 和正交分量 \(Q\) 的取值，再把两路信号相加。例如，采用下列相位约定时，
+  \[
+    s(t)=I\cos(2\pi ft)-Q\sin(2\pi ft)=A\cos(2\pi ft+\varphi).
+  \]
+  把每一种 \((I,Q)\) 组合画成平面上的一个点，就得到\textbf{星座图}。点到原点的距离表示振幅 \(A\)，从 \(I\) 轴正方向到该点方向的角度表示相位 \(\varphi\)。
+
+  \paragraph{如何读 16-QAM 星座图？}
+  下图中，\(I\) 和 \(Q\) 各有 \(-3,-1,1,3\) 四种取值。两路独立组合，共有 \(4\times4=16\) 个点，每个点代表一种可发送的码元。
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+      \foreach \v in {-3,-1,1,3}{
+        \draw[gray!40,dashed] (\v,-3.25) -- (\v,3.25);
+        \draw[gray!40,dashed] (-3.25,\v) -- (3.25,\v);
+        \node[below,fill=white,inner sep=2pt] at (\v,0) {\(\v\)};
+        \node[left,fill=white,inner sep=2pt] at (0,\v) {\(\v\)};
+      }
+      \draw[->] (-3.55,0) -- (3.7,0) node[right] {\(I\)};
+      \draw[->] (0,-3.55) -- (0,3.7) node[above] {\(Q\)};
+      \foreach \i/\ib in {-3/00,-1/01,1/11,3/10}{
+        \foreach \q/\qb in {-3/00,-1/01,1/11,3/10}{
+          \fill[blue!65!black] (\i,\q) circle (2.5pt);
+          \node[above=3pt,fill=white,inner sep=1.5pt,font=\small\ttfamily] at (\i,\q) {\ib\qb};
+        }
+      }
+      \draw[teal!80!black,very thick,->] (0,0) -- (2.9,0.967) node[midway,above] {\(A\)};
+      \draw[teal!80!black,thick] (1.7,0) arc (0:18.435:1.7);
+      \node[teal!80!black] at (2.07,0.32) {\(\varphi\)};
+      \fill[teal!80!black] (3,1) circle (3.5pt);
+      \node[above=3pt,fill=white,inner sep=1.5pt,font=\small\ttfamily\bfseries,text=teal!80!black] at (3,1) {1011};
+      \node[anchor=west,align=left,text width=5.8cm] at (4.22,1.8)
+        {\textbf{读出比特}\\[4pt]本例用前两位表示 \(I\)，后两位表示 \(Q\)。两轴从小到大均按 \texttt{00}、\texttt{01}、\texttt{11}、\texttt{10} 编码。};
+      \node[anchor=west,align=left,text width=5.8cm] at (4.22,-1.5)
+        {\textbf{以 \(\boldsymbol{(3,1)}\) 为例}\\[4pt]\(I=3\) 对应 \texttt{10}，\(Q=1\) 对应 \texttt{11}，合起来是 \texttt{1011}。\\[5pt]振幅 \(A=\sqrt{3^2+1^2}=\sqrt{10}\)，相位 \(\varphi=\arctan(1/3)\approx18.4^\circ\)。};
+    \end{tikzpicture}
+  \end{center}
+
+  \paragraph{一个码元能表示多少比特？}
+  \(k\) 比特能组成 \(2^k\) 种不同的比特串。若有 \(M=2^k\) 个星座点，每个点对应一个长度为 \(k\) 的比特串，因此每个码元表示 \(\log_2 M\) 比特。16-QAM 对应 4 比特，64-QAM 对应 6 比特，256-QAM 对应 8 比特。
+
+  \paragraph{例题}
+  若码元速率为 \(2400\,\mathrm{Baud}\)，采用 16-QAM，忽略编码开销，求比特率。
+  \[
+    R_b=R_s\log_2 M=2400\times\log_2 16=9600\,\mathrm{bit/s}.
+  \]
+
+  \paragraph{复盘}
+  看到“两个不同频率”就想 FSK。看到 QAM 星座图，先数所有可选的点，再取以 2 为底的对数。单看振幅会漏掉到原点距离相同、相位不同的点。
+
+\end{review}
