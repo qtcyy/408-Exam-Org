@@ -2,6 +2,195 @@
 \clearpage
 \section{2024 年真题}
 
+\begin{review}{6}{数据结构}{KMP 的 next、nextval 数组与模式串右移距离}
+
+  \paragraph{题目}
+  使用修正后的 \texttt{next} 数组做 KMP 匹配，模式串为 \texttt{aabaab}。主串字符与模式串字符失配时，模式串一次最多向右滑动几位？
+  \par A.\ 5\qquad B.\ 4\qquad C.\ 3\qquad D.\ 2
+
+  \paragraph{先想清楚能保留几个字符}
+  本题的模式串 \(P\) 从 1 开始编号。若第 \(j\) 位失配，前 \(j-1\) 位已经匹配成功。主串指针停在失配处，模式串向右滑动。要想少移几位，就要让已匹配部分的\textbf{后缀}尽量多地与模式串的\textbf{前缀}重合。
+
+  例如第 6 位失配，设主串当前字符为 \(x\ne\mathtt b\)。已经匹配了 \texttt{aabaa}。末尾的 \texttt{aa} 恰好也是模式串开头的 \texttt{aa}，所以保留这两位，从模式串第 3 位继续比较。
+  \begin{center}
+    \definecolor{kmpKeep}{HTML}{08746D}
+    \definecolor{kmpBad}{HTML}{A44A09}
+    \begin{tikzpicture}[x=.99cm,y=-.72cm,font=\small]
+      \fill[kmpKeep!12] (3.5,-.4) rectangle (5.5,2.4);
+      \draw[kmpBad,dashed] (6,-.6) -- (6,2.52);
+      \foreach \y/\name in {0/主串,1/失配前的对齐,2/按 next 右移 3 位}
+        \node[anchor=east] at (.32,\y) {\name};
+      \foreach \i/\ch in {1/a,2/a,3/b,4/a,5/a,6/b}{
+        \node[font=\ttfamily] at (\i,1) {\ch};
+        \node[font=\ttfamily] at (\i+3,2) {\ch};
+        \ifnum\i<6 \node[font=\ttfamily] at (\i,0) {\ch};\fi
+      }
+      \node[fill=white,text=kmpBad] at (6,0) {\(x\)};
+      \node[fill=white,text=kmpBad,font=\ttfamily] at (6,1) {b};
+      \node[fill=white,text=kmpKeep,font=\ttfamily] at (6,2) {b};
+      \node[below,text=kmpKeep] at (4.5,2.45) {复用两位};
+      \node[anchor=west,text=kmpBad] at (6.45,.45) {第 6 位失配};
+      \node[anchor=west] at (6.35,2.96) {第 3 位对齐 \(x\)};
+    \end{tikzpicture}
+  \end{center}
+
+  \paragraph{手算普通 next}
+  真前缀从首字符开始，真后缀到末字符结束，两者都不能取整个串，但可以重叠。例如 \texttt{aaaa} 的最长相等真前后缀是 \texttt{aaa}。若没有非空的相等真前后缀，长度记为 0。
+  \[
+    \mathrm{next}[1]=0,\qquad
+    \boxed{\mathrm{next}[j]=\underbrace{P[1\,..\,j-1]\text{ 的最长相等真前后缀长度}}_{\text{能复用的字符数}}+1}
+    \quad (j\ge 2).
+  \]
+  \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{@{}ccclcc@{}}
+      \hline
+      \(j\) & 失配字符 & 已匹配的部分 & 最长相等真前后缀 & 复用长度 & \(\mathrm{next}[j]\) \\
+      \hline
+      1 & \texttt{a} & 空 & 无已匹配字符 & --- & 0（约定） \\
+      2 & \texttt{a} & \texttt{a} & 空串 & 0 & 1 \\
+      3 & \texttt{b} & \texttt{aa} & \texttt{a} & 1 & 2 \\
+      4 & \texttt{a} & \texttt{aab} & 空串 & 0 & 1 \\
+      5 & \texttt{a} & \texttt{aaba} & \texttt{a} & 1 & 2 \\
+      6 & \texttt{b} & \texttt{aabaa} & \texttt{aa} & 2 & 3 \\
+      \hline
+    \end{tabular}
+  \end{center}
+
+  \paragraph{容易记混的两种下标}
+  前缀函数 \(\pi[j]\) 统计的是\textbf{包含第 \(j\) 位}的前缀 \(P[1\,..\,j]\) 的最长相等真前后缀长度。本题 \(\pi=(0,1,0,1,2,3)\)。求 \(\mathrm{next}\) 时先将这行右移一位，舍去末项，首位填 0，其余各项加 1，得到 \(\mathrm{next}=(0,1,2,1,2,3)\)。
+
+  \clearpage
+  \noindent\textbf{\large 第 6 题解析：修正后的 next 数组与最大右移距离}
+
+  \paragraph{为什么还要修正？}
+  看第 5 位失配的情况。此时已经匹配了 \texttt{aaba}，主串当前字符 \(x\ne\mathtt a\)。普通 \(\mathrm{next}[5]=2\)，要拿模式串第 2 位与 \(x\) 比较。可第 2 位也是 \texttt{a}，一定失配。再退到第 1 位，仍是 \texttt{a}。这两次比较都可以省掉。
+  \begin{center}
+    \definecolor{kmpSkip}{HTML}{A44A09}
+    \definecolor{kmpGo}{HTML}{08746D}
+    \begin{tikzpicture}[x=.87cm,y=-.86cm,font=\small]
+      \fill[kmpSkip!10] (4.53,-.42) rectangle (5.47,3.42);
+      \fill[kmpGo!14] (5.53,3.56) rectangle (6.47,4.44);
+      \foreach \y/\name in {0/主串,1/原位置,2/右移 3 位,3/右移 4 位,4/右移 5 位}
+        \node[anchor=east] at (.36,\y) {\name};
+      \foreach \i/\ch in {1/a,2/a,3/b,4/a,5/a,6/b}{
+        \ifnum\i<5 \node[font=\ttfamily] at (\i,0) {\ch};\fi
+        \foreach \y/\offset in {1/0,2/3,3/4,4/5}
+          \node[font=\ttfamily] at (\i+\offset,\y) {\ch};
+      }
+      \node[text=kmpSkip] at (5,0) {\(x\)};
+      \node at (6,0) {\(y\)};
+      \node[anchor=west] at (11.55,0) {\(x\ne\mathtt a\)};
+      \foreach \y/\j in {1/5,2/2,3/1}
+        \node[anchor=west,text=kmpSkip] at (11.55,\y) {第 \j\ 位失配};
+      \node[anchor=west,text=kmpGo] at (11.55,4) {首位对齐 \(y\)};
+    \end{tikzpicture}
+  \end{center}
+  普通回退路径为 \(5\to2\to1\to0\)。修正后直接从 5 跳到 0。这里的 0 是特殊标记，表示跳过当前主串字符 \(x\)，用模式串第 1 位与主串下一字符 \(y\) 比较。
+
+  \paragraph{怎样从 next 得到 nextval？}
+  从左到右填表。设 \(k=\mathrm{next}[j]\)，比较模式串中的 \(P[j]\) 和 \(P[k]\)。两者不同，就保留 \(k\)。两者相同，就沿用第 \(k\) 位已经算出的修正值。
+  \[
+    \mathrm{nextval}[j]=
+    \begin{cases}
+      0,& k=0,\\
+      k,& k>0\text{ 且 }P[j]\ne P[k],\\
+      \mathrm{nextval}[k],& k>0\text{ 且 }P[j]=P[k].
+    \end{cases}
+  \]
+  \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.27}
+    \begin{tabular}{@{}ccclcc@{}}
+      \hline
+      \(j\) & \(P[j]\) & \(k=\mathrm{next}[j]\) & 修正依据 & \(\mathrm{nextval}[j]\) & 右移位数 \\
+      \hline
+      1 & \texttt{a} & 0 & 首位失配 & 0 & 1 \\
+      2 & \texttt{a} & 1 & \(\mathtt a=\mathtt a\)，取 \(\mathrm{nextval}[1]\) & 0 & 2 \\
+      3 & \texttt{b} & 2 & \(\mathtt b\ne\mathtt a\)，保留 2 & 2 & 1 \\
+      4 & \texttt{a} & 1 & \(\mathtt a=\mathtt a\)，取 \(\mathrm{nextval}[1]\) & 0 & 4 \\
+      5 & \texttt{a} & 2 & \(\mathtt a=\mathtt a\)，取 \(\mathrm{nextval}[2]\) & 0 & \textbf{5} \\
+      6 & \texttt{b} & 3 & \(\mathtt b=\mathtt b\)，取 \(\mathrm{nextval}[3]\) & 2 & 4 \\
+      \hline
+    \end{tabular}
+  \end{center}
+
+  \paragraph{为什么第 6 位只移动 4 位？}
+  第 6 位和第 3 位都是 \texttt{b}，失配后可跳过第 3 位。但第 2 位是 \texttt{a}，仍有可能匹配，所以回退到 2。相同字符只能说明可以继续回退，不能直接把修正值填成 0。
+
+  \paragraph{本题答案}
+  同一主串字符原来对齐第 \(j\) 位，回退后对齐第 \(k\) 位，模式串就右移 \(j-k\) 位。回退到 0 时右移 \(j\) 位。因此本题用 \(j-\mathrm{nextval}[j]\)，最大值为 \(5-0=\boxed{5}\)，选 \textbf{A}。若误用普通 \(\mathrm{next}\)，单次最大右移量只有 3，恰好是选项 C。
+
+  \clearpage
+  \noindent\textbf{\large 第 6 题拓展：如何在线性时间内求 next 数组}
+
+  \paragraph{从已有的结果往后推}
+  设已经求出 \(\mathrm{next}[i]=j>0\)。这说明在 \(P[i]\) 之前，能复用的最长前后缀长度为 \(j-1\)。求 \(\mathrm{next}[i+1]\) 时，要把新字符 \(P[i]\) 加进来，看原来相等的两段能否各延长一位。
+  \begin{itemize}
+    \item \textbf{若 \(P[i]=P[j]\)}，复用长度由 \(j-1\) 增至 \(j\)，所以下一个比较位置为 \(j+1\)，即 \(\mathrm{next}[i+1]=j+1\)。
+    \item \textbf{若 \(P[i]\ne P[j]\)}，保持 \(i\) 不动，令 \(j=\mathrm{next}[j]\)，用更短的候选前缀继续试。因为原来的前缀和后缀完全相同，能继续复用的较短部分也必须是这段前缀自己的后缀。
+    \item \textbf{若 \(j=0\)}，没有候选字符可以再试，\(\mathrm{next}[i+1]=1\)。同样的规则也用于从 \(\mathrm{next}[1]=0\) 推出 \(\mathrm{next}[2]=1\)。
+  \end{itemize}
+
+  \paragraph{对照代码手推 \texttt{aabaab}}
+  模式串存放在 \texttt{P[1]} 到 \texttt{P[m]}，\(m\geq 1\)。先判断 \texttt{j == 0}，利用短路求值避免访问 \texttt{P[0]}。右表列出每轮循环开始时的 \(i,j\)。
+
+  \medskip
+  \noindent\begin{minipage}[t]{.49\linewidth}
+  \footnotesize
+  \vspace{0pt}
+\begin{verbatim}
+void get_next(const char P[], int m,
+              int next[]) {
+    int i = 1, j = 0;
+    next[1] = 0;
+    while (i < m) {
+        if (j == 0 || P[i] == P[j]) {
+            ++i;
+            ++j;
+            next[i] = j;
+        } else {
+            j = next[j];
+        }
+    }
+}
+\end{verbatim}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.49\linewidth}
+    \vspace{0pt}
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.34}
+    \begin{tabular}{@{}ccll@{}}
+      \hline
+      \(i\) & \(j\) & 判断 & 本轮结果 \\
+      \hline
+      1 & 0 & \(j=0\) & \(\mathrm{next}[2]=1\) \\
+      2 & 1 & \(\mathtt a=\mathtt a\) & \(\mathrm{next}[3]=2\) \\
+      3 & 2 & \(\mathtt b\ne\mathtt a\) & \(j=\mathrm{next}[2]=1\) \\
+      3 & 1 & \(\mathtt b\ne\mathtt a\) & \(j=\mathrm{next}[1]=0\) \\
+      3 & 0 & \(j=0\) & \(\mathrm{next}[4]=1\) \\
+      4 & 1 & \(\mathtt a=\mathtt a\) & \(\mathrm{next}[5]=2\) \\
+      5 & 2 & \(\mathtt a=\mathtt a\) & \(\mathrm{next}[6]=3\) \\
+      \hline
+    \end{tabular}
+  \end{minipage}
+
+  \paragraph{为什么 \(i=3\) 出现了三次？}
+  这三轮的新字符一直是 \texttt{b}，依次与第 2 位和第 1 位的 \texttt{a} 比较，都无法延长。\(j\) 从 2 退到 1，再退到 0。此时才推进 \(i\)，写入 \(\mathrm{next}[4]=1\)。
+
+  \paragraph{时间复杂度}
+  \(i\) 最多前进 \(m-1\) 次，每次只让 \(j\) 增加 1。每次回退都让 \(j\) 至少减 1，且 \(j\) 始终非负，因此回退总次数也不超过 \(m-1\)，总耗时为 \(O(m)\)。
+
+  \paragraph{遮住答案自测}
+  换成模式串 \texttt{ababaa}，求 \(\mathrm{next}\)、\(\mathrm{nextval}\) 和修正后的最大右移距离。忘记公式时，先问自己：\textbf{失配位置之前的末尾，有几个字符能直接当作模式串的开头？}
+
+  \textbf{核对}\quad \(\mathrm{next}=(0,1,1,2,3,4)\)，\(\mathrm{nextval}=(0,1,0,1,0,4)\)。第 5 位失配时，回退路径为 \(5\to3\to1\to0\)，一次最多右移 5 位。
+
+\end{review}
+
+\clearpage
 \begin{review}{21}{计算机组成原理}{中断响应优先级与中断处理优先级}
 
   \paragraph{题目}
