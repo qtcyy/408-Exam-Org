@@ -205,27 +205,60 @@
     \item[交替传号反转（AMI）] 0 用零电平表示，连续出现的各个 1 按正、负极性依次交替。正负脉冲相互抵消直流分量，长串 0 时缺少跳变。
   \end{description}
 
-  \paragraph{同一比特串的波形示例}
-  下图统一编码 \texttt{100110}。虚线为位边界，NRZI 和差分曼彻斯特开始前的电平取低，曼彻斯特沿用本题参考答案的方向约定。
+  \paragraph{波形对比}
+  竖虚线为位边界，橙点为判读点。NRZI 和差分曼彻斯特从低电平开始。
 
   \begin{center}
-    \begin{tikzpicture}[x=1.25cm,y=.23cm,font=\small]
-      \foreach \i in {0,...,6} \draw[densely dashed,gray] (\i,-1.4)--(\i,21.5);
+    \definecolor{lineBlue}{HTML}{235694}
+    \definecolor{lineTeal}{HTML}{08746D}
+    \definecolor{lineInk}{HTML}{263D55}
+    \definecolor{lineMark}{HTML}{DB651C}
+    \begin{tikzpicture}[
+      x=1.5cm,y=.295cm,font=\small,inner sep=0pt,
+      % 围绕各行中线放大振幅，保留位边界和跳变标记的位置。
+      wave/.style={draw=lineBlue,line width=1.15pt,line cap=round,
+                   shift={(0,#1)},yscale=1.45,shift={(0,-#1)}},
+      transition/.style={fill=lineMark,draw=white,line width=.45pt}
+    ]
+      % 输入为 1 的列加底色，方便沿同一位比较六种波形。
+      \foreach \x in {0,3,4}
+        \fill[lineBlue!5] (\x,-2) rectangle (\x+1,22);
+      \fill[lineBlue!10] (-2.06,22) rectangle (8.44,24.4);
+      \node[lineInk] at (-1.03,23.2) {\textbf{编码方式}};
+      \node[lineInk] at (7.22,23.2) {\textbf{本例规则}};
       \foreach \x/\bit in {.5/1,1.5/0,2.5/0,3.5/1,4.5/1,5.5/0}
-        \node at (\x,22.2) {\bit};
-      \foreach \y/\labeltext in {20/NRZ-L,16/NRZI,12/极性 RZ,8/曼彻斯特,4/差分曼彻斯特,0/AMI}
-        \node[anchor=east] at (-.12,\y) {\labeltext};
-      \draw[thick] (0,21)--(1,21)--(1,19)--(3,19)--(3,21)--(5,21)--(5,19)--(6,19);
-      \draw[thick] (0,15)--(1,15)--(1,17)--(2,17)--(2,15)--(5,15)--(5,17)--(6,17);
-      \draw[thick] (0,13)--(.5,13)--(.5,12)--(1,12)--(1,11)--(1.5,11)--(1.5,12)
+        \node[lineBlue,font=\sffamily\bfseries] at (\x,23.2) {\bit};
+      \foreach \x in {0,...,6}
+        \draw[lineInk!45,dashed,line width=.45pt] (\x,-2) -- (\x,22);
+      \foreach \y in {-2,2,...,22}
+        \draw[lineInk!15] (-2.06,\y) -- (8.44,\y);
+      \foreach \y/\name/\ruletext in {
+        20/NRZ-L/1 高，0 低,
+        16/NRZI/0 翻转，1 保持,
+        12/极性 RZ/后半位归零,
+        8/曼彻斯特/位中 \(\uparrow\) 为 0，\(\downarrow\) 为 1,
+        4/差分曼彻斯特/位首跳变为 0,
+        0/AMI/1 的极性交替}{
+        \node[lineInk] at (-1.03,\y) {\name};
+        \node[lineInk,font=\footnotesize] at (7.22,\y) {\ruletext};
+      }
+      % 三电平编码以中线为零电平。
+      \foreach \y in {12,0} \draw[lineInk!30,densely dotted] (0,\y) -- (6,\y);
+      \draw[wave=20] (0,21)--(1,21)--(1,19)--(3,19)--(3,21)--(5,21)--(5,19)--(6,19);
+      \draw[wave=16] (0,15)--(1,15)--(1,17)--(2,17)--(2,15)--(5,15)--(5,17)--(6,17);
+      \draw[wave=12] (0,13)--(.5,13)--(.5,12)--(1,12)--(1,11)--(1.5,11)--(1.5,12)
         --(2,12)--(2,11)--(2.5,11)--(2.5,12)--(3,12)--(3,13)--(3.5,13)--(3.5,12)
         --(4,12)--(4,13)--(4.5,13)--(4.5,12)--(5,12)--(5,11)--(5.5,11)--(5.5,12)--(6,12);
-      \draw[thick] (0,9)--(.5,9)--(.5,7)--(1.5,7)--(1.5,9)--(2,9)--(2,7)--(2.5,7)
+      \draw[wave=8,draw=lineTeal] (0,9)--(.5,9)--(.5,7)--(1.5,7)--(1.5,9)--(2,9)--(2,7)--(2.5,7)
         --(2.5,9)--(3.5,9)--(3.5,7)--(4,7)--(4,9)--(4.5,9)--(4.5,7)--(5.5,7)--(5.5,9)--(6,9);
-      \draw[thick] (0,3)--(.5,3)--(.5,5)--(1,5)--(1,3)--(1.5,3)--(1.5,5)--(2,5)
+      \draw[wave=4,draw=lineTeal] (0,3)--(.5,3)--(.5,5)--(1,5)--(1,3)--(1.5,3)--(1.5,5)--(2,5)
         --(2,3)--(2.5,3)--(2.5,5)--(3.5,5)--(3.5,3)--(4.5,3)--(4.5,5)--(5,5)
         --(5,3)--(5.5,3)--(5.5,5)--(6,5);
-      \draw[thick] (0,1)--(1,1)--(1,0)--(3,0)--(3,-1)--(4,-1)--(4,1)--(5,1)--(5,0)--(6,0);
+      \draw[wave=0] (0,1)--(1,1)--(1,0)--(3,0)--(3,-1)--(4,-1)--(4,1)--(5,1)--(5,0)--(6,0);
+      % NRZI 和差分曼彻斯特看位首，曼彻斯特看位中。
+      \foreach \x in {1,2,5}
+        \foreach \y in {16,4} \draw[transition] (\x,\y) circle (2.1pt);
+      \foreach \x in {.5,1.5,...,5.5} \draw[transition] (\x,8) circle (2.1pt);
     \end{tikzpicture}
   \end{center}
 
@@ -248,6 +281,9 @@
           不考虑替换等开销，求 BP 的 CPU 执行时间。
   \end{enumerate}
 
+  % 适当收紧公式间距，让下一题的标题与题干同页。
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
   \paragraph{第（1）问：时钟周期和总线带宽}
   时钟周期等于频率的倒数，分别使用 CPU 和总线各自的频率：
   \[

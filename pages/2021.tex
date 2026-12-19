@@ -162,38 +162,70 @@
   C.\ \texttt{FIN\_WAIT\_1} \qquad D.\ \texttt{FIN\_WAIT\_2}
 
   \paragraph{四次挥手}
-  图中时间从上到下，每条箭头两侧标的是相应报文发出或收到后的状态。
+  时间从上往下。斜线起点表示发送时刻，箭头尖端表示接收时刻。
   \begin{center}
+    \vspace{.7em}
+    \definecolor{tcpClient}{HTML}{235694}
+    \definecolor{tcpServer}{HTML}{08746D}
+    \definecolor{tcpNote}{HTML}{48596B}
+    \definecolor{tcpWait}{HTML}{A44A09}
     \begin{tikzpicture}[
-      x=1.35cm,
-      font=\small,
-      client/.style={anchor=east, align=right, inner xsep=8pt, inner ysep=5pt},
-      server/.style={anchor=west, align=left, inner xsep=8pt, inner ysep=5pt},
-      packet/.style={-{Latex[length=2.5mm]}, thick},
-      lifeline/.style={densely dashed, gray}
+      font=\small, inner sep=0pt,
+      state/.style={font=\ttfamily\bfseries, text=#1},
+      note/.style={font=\footnotesize, text=tcpNote},
+      packet/.style={draw=#1, line width=1pt, -{Stealth[length=3mm,width=2.2mm]}},
+      step/.style={circle, fill=#1, text=white, minimum size=4.6mm,
+                   font=\sffamily\bfseries\footnotesize}
     ]
-      \node[client] at (0,0) {\textbf{客户端（主动关闭）}\\\texttt{ESTABLISHED}};
-      \node[server] at (5.6,0) {\textbf{服务端（被动关闭）}\\\texttt{ESTABLISHED}};
-      \draw[lifeline] (0,0.25) -- (0,-6);
-      \draw[lifeline] (5.6,0.25) -- (5.6,-6);
+      % 时间向下，各状态与触发该状态的发送点或接收点对齐。
+      \def\rail{3.45}
+      \def\col{5.65}
+      \node[tcpClient] at (-\col,0) {\textbf{客户端}\quad 主动关闭};
+      \node[tcpServer] at ( \col,0) {\textbf{服务端}\quad 被动关闭};
+      \node[note] at (0,0) {报文时序};
+      \draw[tcpNote!35] (-7.8,-.43) -- (7.8,-.43);
+      \fill[tcpServer!6,rounded corners=3pt] (-7.8,-5.1) rectangle (7.8,-7.7);
+      \draw[tcpClient!55,line width=.9pt] (-\rail,-.8) -- (-\rail,-10.35);
+      \draw[tcpServer!55,line width=.9pt] ( \rail,-.8) -- ( \rail,-11.75);
+      \node[state=tcpClient] at (-\col,-1.06) {ESTABLISHED};
+      \node[state=tcpServer] at ( \col,-1.06) {ESTABLISHED};
 
-      \draw[packet] (0,-1.2) -- node[above] {1.\ FIN} (5.6,-1.2);
-      \node[client] at (0,-1.2) {\texttt{FIN\_WAIT\_1}\\等自己的 FIN 被确认};
-      \node[server] at (5.6,-1.2) {\texttt{CLOSE\_WAIT}\\等本端应用关闭};
+      % 左右方向相反时，沿斜线反向排列标注，保持文字从左向右读。
+      \foreach \num/\sent/\recv/\from/\side/\flag/\desc in {
+        1/-1.95/-3.35/-\rail/tcpClient/FIN/客户端请求关闭,
+        2/-4.10/-5.50/ \rail/tcpServer/ACK/确认客户端的 FIN,
+        3/-8.15/-9.55/ \rail/tcpServer/FIN/服务端请求关闭,
+        4/-10.35/-11.75/-\rail/tcpClient/ACK/确认服务端的 FIN}{
+        \fill[\side] (\from,\sent) circle (1.7pt);
+        \draw[packet=\side] (\from,\sent) -- ({-\from},\recv)
+          node[midway,sloped,above=4pt] {
+            \tikz[baseline=(n.base)]\node[step=\side] (n) {\num};\enspace
+            \textcolor{\side}{\textsf{\textbf{\flag}}}\quad\desc};
+      }
 
-      \draw[packet] (5.6,-2.4) -- node[above] {2.\ ACK（确认客户端 FIN）} (0,-2.4);
-      \node[client] at (0,-2.4) {\texttt{FIN\_WAIT\_2}\\等服务端发 FIN};
-      \node[server] at (5.6,-2.4) {\texttt{CLOSE\_WAIT}\\仍可向客户端发数据};
+      \node[state=tcpClient] at (-\col,-1.95) {FIN\_WAIT\_1};
+      \node[note] at (-\col,-2.49) {等待对方确认 FIN};
+      \node[state=tcpServer] at (\col,-3.35) {CLOSE\_WAIT};
+      \node[note] at (\col,-4.10) {回送 ACK};
 
-      \draw[packet] (5.6,-3.6) -- node[above] {3.\ FIN（本端应用关闭）} (0,-3.6);
-      \node[client] at (0,-3.6) {\texttt{TIME\_WAIT}\\收到 FIN，回送 ACK};
-      \node[server] at (5.6,-3.6) {\texttt{LAST\_ACK}\\等自己的 FIN 被确认};
+      \node[state=tcpClient] at (-\col,-5.50) {FIN\_WAIT\_2};
+      \node[note] at (-\col,-6.04) {等待服务端的 FIN};
+      \node[state=tcpServer] at (\col,-5.50) {CLOSE\_WAIT};
+      \node[note] at (\col,-6.04) {等待本端应用关闭};
+      \draw[packet=tcpServer,dashed,line width=.7pt] (\rail,-6.0) -- (-\rail,-7.4)
+        node[midway,sloped,above=4pt,tcpServer] {\textbf{半关闭}\quad 仅服务端可发送数据};
 
-      \draw[packet] (0,-4.8) -- node[above] {4.\ ACK（确认服务端 FIN）} (5.6,-4.8);
-      \node[client] at (0,-4.8) {\texttt{TIME\_WAIT}\\等待 \(2\mathrm{MSL}\)};
-      \node[server] at (5.6,-4.8) {\texttt{CLOSED}};
+      \node[tcpClient] at (-\col,-9.55) {收到服务端的 FIN};
+      \node[state=tcpServer] at (\col,-8.15) {LAST\_ACK};
+      \node[note] at (\col,-8.69) {等待最后的 ACK};
 
-      \node[client] at (0,-6) {\texttt{CLOSED}\\计时到期后};
+      % 等待从客户端发出最后一个 ACK 时开始。
+      \draw[packet=tcpWait] (-\rail,-10.44) -- (-\rail,-13.05);
+      \node[state=tcpWait,fill=orange!13,rounded corners=3pt,
+            inner xsep=12pt,inner ysep=6pt] at (-\col,-10.35) {TIME\_WAIT};
+      \node[tcpWait] at (-\col,-11.75) {等待 \(2\,\mathrm{MSL}\)};
+      \node[state=tcpClient] at (-\col,-13.05) {CLOSED};
+      \node[state=tcpServer] at (\col,-11.75) {CLOSED};
     \end{tikzpicture}
   \end{center}
 
